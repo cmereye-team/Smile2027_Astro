@@ -17,9 +17,10 @@ interface Props {
   tdkKey?: TDKKeys; // 接收如 "home" 或 "about"
   seo?: any; // 兼容某些特殊页面手动传入完整的 SEO 对象
   showClinicSchema?: boolean;
+  immediateGtm?: boolean; // 特殊頁面（如 404）免除延遲立即載入 GTM
 }
 
-const { tdkKey, seo, showClinicSchema = true } = Astro.props;
+const { tdkKey, seo, showClinicSchema = true, immediateGtm = false } = Astro.props;
 const { dict, lang } = useI18n(Astro.url);
 let finalSeo = seo || dict.tdk.home;
 if (tdkKey && dict.tdk[tdkKey]) {
@@ -54,34 +55,52 @@ if (tdkKey && dict.tdk[tdkKey]) {
       lang={lang}
     />
 
-    <!-- Google Tag Manager (GTM-5M8VLLM) [手勢互動/延遲 4s 載入，遵循 Agents.md 第 7 節零 TBT 阻塞規範] -->
-    <script is:inline>
-      (function () {
-        let gtmLoaded = false;
-        function loadGTM() {
-          if (gtmLoaded) return;
-          gtmLoaded = true;
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-          const f = document.getElementsByTagName("script")[0];
-          const j = document.createElement("script");
+    <!-- Google Tag Manager (GTM-5M8VLLM) [一般頁面手勢/延遲 4s 載入；404 等錯誤頁支援 immediateGtm 立即載入] -->
+    {immediateGtm ? (
+      <script is:inline>
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          const f = d.getElementsByTagName(s)[0];
+          const j = d.createElement(s);
           j.async = true;
-          j.src = "https://www.googletagmanager.com/gtm.js?id=GTM-5M8VLLM";
+          j.src = "https://www.googletagmanager.com/gtm.js?id=" + i;
           if (f && f.parentNode) {
             f.parentNode.insertBefore(j, f);
           } else {
-            document.head.appendChild(j);
+            d.head.appendChild(j);
+          }
+        })(window, document, "script", "dataLayer", "GTM-5M8VLLM");
+      </script>
+    ) : (
+      <script is:inline>
+        (function () {
+          let gtmLoaded = false;
+          function loadGTM() {
+            if (gtmLoaded) return;
+            gtmLoaded = true;
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+            const f = document.getElementsByTagName("script")[0];
+            const j = document.createElement("script");
+            j.async = true;
+            j.src = "https://www.googletagmanager.com/gtm.js?id=GTM-5M8VLLM";
+            if (f && f.parentNode) {
+              f.parentNode.insertBefore(j, f);
+            } else {
+              document.head.appendChild(j);
+            }
+            ["scroll", "mousemove", "touchstart", "click"].forEach(function (e) {
+              window.removeEventListener(e, loadGTM, { passive: true });
+            });
           }
           ["scroll", "mousemove", "touchstart", "click"].forEach(function (e) {
-            window.removeEventListener(e, loadGTM, { passive: true });
+            window.addEventListener(e, loadGTM, { passive: true, once: true });
           });
-        }
-        ["scroll", "mousemove", "touchstart", "click"].forEach(function (e) {
-          window.addEventListener(e, loadGTM, { passive: true, once: true });
-        });
-        setTimeout(loadGTM, 4000);
-      })();
-    </script>
+          setTimeout(loadGTM, 4000);
+        })();
+      </script>
+    )}
 
     <!-- Schema.org 診所實體標記 (Local SEO / E-E-A-T) -->
     {showClinicSchema && (

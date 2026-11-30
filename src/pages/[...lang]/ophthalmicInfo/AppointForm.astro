@@ -753,9 +753,34 @@ const whatsappWG01Url = buildWhatsAppUrl("我想預約(W-G01) 術前檢查/矯�
                 ? result.data.trim()
                 : formValidation.submitFailed;
             showSubmitError(serverMsg);
+            try {
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({
+                event: "form_submission_error",
+                form_name: "lecture_booking",
+                error_type: "server_rejected",
+                error_message: String(serverMsg).slice(0, 120)
+              });
+            } catch (_trackErr) {
+              // 忽略追蹤異常
+            }
           }
         } catch (_error) {
           showSubmitError(formValidation.submitFailed);
+          try {
+            window.dataLayer = window.dataLayer || [];
+            const errMsg = _error && _error.name === "AbortError"
+              ? "timeout_15s"
+              : (_error && _error.message ? String(_error.message) : "network_error");
+            window.dataLayer.push({
+              event: "form_submission_error",
+              form_name: "lecture_booking",
+              error_type: "http_or_network",
+              error_message: errMsg.slice(0, 120)
+            });
+          } catch (_trackErr) {
+            // 忽略追蹤異常
+          }
         } finally {
           window.clearTimeout(timeoutId);
           if (submitBtn) {
