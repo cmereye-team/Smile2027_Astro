@@ -36,7 +36,21 @@ const quickLinks = [
 ];
 ---
 
-<BaseLayout seo={seo} showClinicSchema={false}>
+<BaseLayout seo={seo} showClinicSchema={false} immediateGtm={true}>
+  <script is:inline>
+    (function () {
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "page_404",
+          broken_path: window.location.pathname + window.location.search,
+          referrer: document.referrer || ""
+        });
+      } catch (_e) {
+        // 忽略追蹤異常
+      }
+    })();
+  </script>
   <section class="not-found-page" aria-labelledby="not-found-heading">
     <div class="site-container">
       <div class="not-found-card">
