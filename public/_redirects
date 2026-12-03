@@ -21,8 +21,14 @@
 /en/contact-us/* /contact-us/ 301
 /en/charge-details /fee/ 301
 /en/charge-details/* /fee/ 301
-/en/book-now /booking/ 301
-/en/book-now/* /booking/ 301
+/en/book-now /ophthalmicInfo/AppointForm/ 301
+/en/book-now/* /ophthalmicInfo/AppointForm/ 301
+
+# 預約總入口已下線並合併至講座預約專頁
+/booking /ophthalmicInfo/AppointForm/ 301
+/booking/ /ophthalmicInfo/AppointForm/ 301
+/cn/booking /cn/ophthalmicInfo/AppointForm/ 301
+/cn/booking/ /cn/ophthalmicInfo/AppointForm/ 301
 /en/eye-checkup /patient-info/ 301
 /en/eye-checkup/* /patient-info/ 301
 /en-medical-service-medicalOptometry /vision-correction/relex-smile/ 301
