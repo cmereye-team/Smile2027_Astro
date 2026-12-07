@@ -2,6 +2,12 @@
  * @Description: 常見問題 FAQ 數據字典 (100% 官方官網與 2024 舊站逐字對齊，無任何竄改)
  */
 
+export type FAQSectionId =
+  | "faq-smile"
+  | "faq-lasik"
+  | "faq-icl"
+  | "faq-presbyopia";
+
 export interface FAQItem {
   id: string;
   title: string;
@@ -21,6 +27,34 @@ export interface FAQPageData {
     faq: string;
   };
   sections: FAQSection[];
+}
+
+/** 將單條 FAQ 列表轉為 SchemaFAQ 所需的純文本結構 */
+export function toSchemaFaqs(
+  items: FAQItem[]
+): Array<{ question: string; answer: string }> {
+  return items.map((item) => ({
+    question: item.title,
+    answer: item.content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+  }));
+}
+
+/** 依語系與業務分類 ID 讀取單一真值常見問題區塊 */
+export function getFaqSection(
+  sectionId: FAQSectionId,
+  lang: string
+): FAQSection | undefined {
+  const dict = lang === "zh-cn" ? FAQ_ZH_CN : FAQ_ZH_HK;
+  return dict.sections.find((s) => s.id === sectionId);
+}
+
+/** 直接取得指定業務分類的 SchemaFAQ JSON-LD 項目 */
+export function getFaqSchemaItems(
+  sectionId: FAQSectionId,
+  lang: string
+): Array<{ question: string; answer: string }> {
+  const section = getFaqSection(sectionId, lang);
+  return section ? toSchemaFaqs(section.items) : [];
 }
 
 export const FAQ_ZH_HK: FAQPageData = {

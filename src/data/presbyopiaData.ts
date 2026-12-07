@@ -73,13 +73,6 @@ export interface PresbyopiaSuitItem {
   html: string;
 }
 
-export interface PresbyopiaFaqItem {
-  id: string;
-  qNum: string;
-  question: string;
-  answer: string;
-}
-
 export interface PresbyopiaFeeItem {
   title: string;
   prices: string[];
@@ -174,10 +167,6 @@ export interface PresbyopiaData {
     items: PresbyopiaSuitItem[];
     feeBtnText: string;
     feeBtnHref: string;
-  };
-  faq: {
-    title: string;
-    items: PresbyopiaFaqItem[];
   };
   share: {
     title: string;
@@ -504,47 +493,6 @@ export const PRESBYOPIA_ZH_HK: PresbyopiaData = {
     feeBtnText: "了解老花矯視價格",
     feeBtnHref: "/fee/",
   },
-  faq: {
-    title: "常見問題",
-    items: [
-      {
-        id: "collapseOne",
-        qNum: "Q1",
-        question: "如何判斷哪種老花矯視方式適合我？",
-        answer: "醫生會為你進行全面的檢查與溝通，來評估何種老花矯視是否適合你。",
-      },
-      {
-        id: "collapseTwo",
-        qNum: "Q2",
-        question: "有近視就不會出現老花？",
-        answer: "老花是眼睛機能衰退的自然現象，由於眼睛晶體逐漸硬化及眼內肌肉老化令晶體的變焦功能衰退所致，令人看近物時難以聚焦，模糊視野。一般人約在40至50歲左右就會開始出現老花症狀，故有近視的人也會有老花。",
-      },
-      {
-        id: "collapseThree",
-        qNum: "Q3",
-        question: "何時做三焦晶體植入術比較好？",
-        answer: "三焦晶體主要用於40至50歲老花眼人群。如客人覺得老花眼已經影響正常生活或閱讀，需配戴老花眼鏡，此時，三焦晶體便是矯正遠中近視力的不錯選擇。而最合適自己的老花矯視方案，還是需由醫生進行全面檢查後制定。",
-      },
-      {
-        id: "collapseFour",
-        qNum: "Q4",
-        question: "老花等於遠視嗎？",
-        answer: "在光學上，老花是遠視的一種，但它們的成因不同。遠視主要成因是眼球過短，令景物聚焦了在視網膜後面。至於老花，則是由於晶體退化變硬，失去彈性及連繫著晶狀體的韌帶老化，令晶體的偏置功能下降，使看近物時難以聚焦，出現模糊感。",
-      },
-      {
-        id: "collapseFive",
-        qNum: "Q5",
-        question: "老花可以預防嗎？",
-        answer: "現時尚未有有效的方法去防止其出現或惡化，但保持良好的用眼習慣有助減輕老花的徵狀和所造成的困擾。",
-      },
-      {
-        id: "collapseSix",
-        qNum: "Q6",
-        question: "術後視力多久可以恢復？",
-        answer: "治療完成後第二天你就可以獲得良好的近距離視力，不戴老花鏡也可以輕鬆閱讀。中、遠距離的視力恢復通常在術後一週達到。之後經過數周，你的視力將會進一步改善，並逐步適應多焦視覺狀態。",
-      },
-    ],
-  },
   share: {
     title: "同朋友分享一下啦！",
   },
@@ -869,47 +817,6 @@ export const PRESBYOPIA_ZH_CN: PresbyopiaData = {
     ],
     feeBtnText: "了解老花矫视价格",
     feeBtnHref: "/cn/fee/",
-  },
-  faq: {
-    title: "常见问题",
-    items: [
-      {
-        id: "collapseOne",
-        qNum: "Q1",
-        question: "如何判断哪种老花矫视方式适合我？",
-        answer: "医生会为你进行全面的检查与沟通，来评估何种老花矫视是否适合你。",
-      },
-      {
-        id: "collapseTwo",
-        qNum: "Q2",
-        question: "有近视就不会出现老花？",
-        answer: "老花是眼睛机能衰退的自然现象，由于眼睛晶体逐渐硬化及眼内肌肉老化令晶体的变焦功能衰退所致，令人看近物时难以聚焦，模糊视野。一般人约在40至50岁左右就会开始出现老花症状，故有近视的人也会有老花。",
-      },
-      {
-        id: "collapseThree",
-        qNum: "Q3",
-        question: "何时做三焦晶体植入术比较好？",
-        answer: "三焦晶体主要用于40至50岁老花眼人群。如客人觉得老花眼已经影响正常生活或阅读，需配戴老花眼镜，此时，三焦晶体便是矫正远中近视力的不错选择。而最合适自己的老花矫视方案，还是需由医生进行全面检查后制定。",
-      },
-      {
-        id: "collapseFour",
-        qNum: "Q4",
-        question: "老花等于远视吗？",
-        answer: "在光学上，老花是远视的一种，但它们的成因不同。远视主要成因是眼球过短，令景物聚焦了在视网膜后面。至于老花，则是由于晶体退化变硬，失去弹性及连系着晶状体的韧带老化，令晶体的偏置功能下降，使看近物时难以聚焦，出现模糊感。",
-      },
-      {
-        id: "collapseFive",
-        qNum: "Q5",
-        question: "老花可以预防吗？",
-        answer: "现时尚未有有效的方法去防止其出现或恶化，但保持良好的用眼习惯有助减轻老花的症状和所造成的困扰。",
-      },
-      {
-        id: "collapseSix",
-        qNum: "Q6",
-        question: "术后视力多久可以恢复？",
-        answer: "治疗完成后第二天你就可以获得良好的近距离视力，不戴老花镜也可以轻松阅读。中、远距离的视力恢复通常在术后一周达到。之后经过数周，你的视力将会进一步改善，并逐步适应多焦视觉状态。",
-      },
-    ],
   },
   share: {
     title: "同朋友分享一下啦！",

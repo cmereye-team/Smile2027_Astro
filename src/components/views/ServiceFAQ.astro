@@ -1,0 +1,91 @@
+---
+/**
+ * ServiceFAQ.astro
+ * 全站單一真值常見問題 FAQ 手風琴組件（資料統一讀取 src/data/faqData.ts）
+ * 支援原生 <details>/<summary> 互斥展開與 Schema.org Question/Answer Microdata
+ */
+import { getFaqSection, type FAQSectionId } from "@/data/faqData";
+
+interface Props {
+  sectionId: FAQSectionId;
+  lang: string;
+  id?: string;
+  title?: string;
+  useSectionTitle?: boolean;
+  accordionName?: string;
+  container?: boolean;
+  className?: string;
+  headingId?: string;
+  openFirst?: boolean;
+}
+
+const {
+  sectionId,
+  lang,
+  id,
+  title,
+  useSectionTitle = false,
+  accordionName,
+  container = true,
+  className = "",
+  headingId,
+  openFirst = true,
+} = Astro.props;
+
+const isCn = lang === "zh-cn";
+const section = getFaqSection(sectionId, lang);
+const domId = id ?? section?.id ?? sectionId;
+const resolvedHeadingId = headingId ?? `title-${domId}`;
+const resolvedTitle =
+  title ?? (useSectionTitle ? section?.title : isCn ? "常见问题" : "常見問題");
+const resolvedName = accordionName ?? section?.id ?? sectionId;
+---
+
+{
+  section && section.items.length > 0 && (
+    <section
+      id={domId}
+      class:list={["faq-section", container ? "site-container" : "", className]}
+      aria-labelledby={resolvedHeadingId}
+    >
+      <h2 id={resolvedHeadingId} class="section-title">
+        {resolvedTitle}
+      </h2>
+
+      <div class="faq-accordion-list">
+        {section.items.map((item, index) => {
+          const isOpen = openFirst && index === 0;
+          return (
+            <details
+              id={item.id}
+              name={resolvedName}
+              class="faq-item"
+              open={isOpen}
+              itemscope
+              itemtype="https://schema.org/Question"
+            >
+              <summary class="faq-header">
+                <div class="faq-header-text" itemprop="name">
+                  {item.title}
+                </div>
+                <span class="faq-toggle-indicator" aria-hidden="true" />
+              </summary>
+              <div
+                class="faq-content"
+                itemscope
+                itemprop="acceptedAnswer"
+                itemtype="https://schema.org/Answer"
+              >
+                <div
+                  class="faq-answer"
+                  itemprop="text"
+                  set:html={item.content}
+                />
+              </div>
+            </details>
+          );
+        })}
+      </div>
+    </section>
+  )
+}

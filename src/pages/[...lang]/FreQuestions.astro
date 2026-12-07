@@ -6,8 +6,14 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SchemaBreadcrumb from "@/components/seo/SchemaBreadcrumb.astro";
 import SchemaFAQ from "@/components/seo/SchemaFAQ.astro";
+import ServiceFAQ from "@/components/views/ServiceFAQ.astro";
 import { i18nPaths, getLangFromUrl } from "@/i18n/utils";
-import { FAQ_ZH_HK, FAQ_ZH_CN } from "@/data/faqData";
+import {
+  FAQ_ZH_HK,
+  FAQ_ZH_CN,
+  toSchemaFaqs,
+  type FAQSectionId,
+} from "@/data/faqData";
 
 export function getStaticPaths() {
   return [...i18nPaths];
@@ -19,10 +25,7 @@ const content = isCn ? FAQ_ZH_CN : FAQ_ZH_HK;
 
 // 匯總全站 39 條常見問題作為 Schema.org FAQPage 結構化數據 (保留現有 FAQPage ld+json 不變)
 const allSchemaFaqs = content.sections.flatMap((section) =>
-  section.items.map((item) => ({
-    question: item.title,
-    answer: item.content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
-  }))
+  toSchemaFaqs(section.items)
 );
 
 const breadcrumbItems = [
@@ -62,39 +65,12 @@ const faqQuickLinks = [
     </nav>
     {
       content.sections.map((section) => (
-        <section id={section.id} class="faq-section" aria-labelledby={`title-${section.id}`}>
-          <h2 id={`title-${section.id}`} class="section-title">
-            {section.title}
-          </h2>
-
-          <div class="faq-accordion-list">
-            {section.items.map((item, index) => {
-              const isOpen = index === 0;
-              return (
-                <details
-                  name={section.id}
-                  class="faq-item"
-                  open={isOpen}
-                  itemscope
-                  itemtype="https://schema.org/Question"
-                >
-                  <summary class="faq-header">
-                    <div class="faq-header-text" itemprop="name">{item.title}</div>
-                    <span class="faq-toggle-indicator" aria-hidden="true" />
-                  </summary>
-                  <div
-                    class="faq-content"
-                    itemscope
-                    itemprop="acceptedAnswer"
-                    itemtype="https://schema.org/Answer"
-                  >
-                    <div class="faq-answer" itemprop="text" set:html={item.content} />
-                  </div>
-                </details>
-              );
-            })}
-          </div>
-        </section>
+        <ServiceFAQ
+          sectionId={section.id as FAQSectionId}
+          lang={currentLang}
+          useSectionTitle={true}
+          container={false}
+        />
       ))
     }
   </div>
