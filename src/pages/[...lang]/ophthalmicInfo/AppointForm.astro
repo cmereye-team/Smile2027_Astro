@@ -39,8 +39,6 @@ const whatsappWG01Url = buildWhatsAppUrl("我想預約(W-G01) 術前檢查/矯�
   />
 
   <div class="appoint-form-page font-hk text-desc relative overflow-x-clip">
-    <h1 class="sr-only">{content.banner.title}</h1>
-
     {/* 1. 頂部橫幅 Hero Banner (CMS slides API: gid=2&pageSize=5) */}
     <BookingBanner title={content.banner.title} gid={2} pageSize={5} />
 
@@ -50,7 +48,7 @@ const whatsappWG01Url = buildWhatsAppUrl("我想預約(W-G01) 術前檢查/矯�
         <div class="site-container">
           <div class="lecture-content">
             <div class="text-center">
-              <h2
+              <h1
                 id="lecture-title-heading"
                 class="text-[clamp(18px,4.44vw,26px)] font-bold text-primary leading-relaxed"
                 set:html={content.appointForm.title}
