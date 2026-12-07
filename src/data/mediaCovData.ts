@@ -1,6 +1,6 @@
 /*
  * @FilePath: /src/data/mediaCovData.ts
- * @Description: 媒體報導專頁真值數據字典 (100% 精確對齊舊站 pages/ophthalmicInfo/mediaCov/index.vue 及 mediaCov 組件)
+ * @Description: 媒體報導專頁數據字典 (對齊新版 Blog 卡片模板 + 繁簡雙語)
  */
 
 export interface MediaCovArticle {
@@ -18,33 +18,24 @@ export interface MediaCovData {
   };
   banner: {
     title: string;
-    bgDesktop: string;
-    bgMobile: string;
+    subtitle: string;
   };
   sectionTitle: string;
+  moreLabel: string;
   articles: MediaCovArticle[];
-  moreText: string;
-  mobileCta: {
-    href: string;
-    icon: string;
-    label: string;
-    phone: string;
-  };
 }
 
 export const MEDIA_COV_ZH_HK: MediaCovData = {
   breadcrumb: {
-    home: "主頁",
+    home: "首頁",
     current: "媒體報導",
   },
   banner: {
     title: "媒體報導",
-    bgDesktop:
-      "https://static.cmermedical.com.hk/smile/assets/imgs/2023/04/2994861390bba46b.jpg",
-    bgMobile:
-      "https://static.cmermedical.com.hk/smile/assets/imgs/2023/04/57f11ecb499e2b25.jpg",
+    subtitle: "media",
   },
   sectionTitle: "媒體報導",
+  moreLabel: "更多",
   articles: [
     {
       href: "https://urbanlifehk.com/article/33149/%E7%9F%AF%E8%A6%96-%E4%BB%BB%E4%BD%95%E4%BA%BA%E9%83%BD%E9%81%A9%E5%90%88%E7%9F%AF%E8%A6%96-%E6%89%8B%E8%A1%93%E6%9C%89%E9%A2%A8%E9%9A%AA%E5%97%8E-%E4%B8%80%E6%96%87%E4%BA%86%E8%A7%A3smile%E5%BE%AE%E7%AC%91%E6%BF%80%E5%85%89%E7%9F%AF%E8%A6%96%E6%89%8B%E8%A1%93%E9%81%8E%E7%A8%8B-%E9%A2%A8%E9%9A%AA",
@@ -70,28 +61,19 @@ export const MEDIA_COV_ZH_HK: MediaCovData = {
       title: "香港人易啲深近視？做完激光矯視都可能有嚴重眼疾",
     },
   ],
-  moreText: "更多文章",
-  mobileCta: {
-    href: "#",
-    icon: "https://static.cmermedical.com.hk/smile/assets/imgs/2022/12/f3fcc54f4a9b0108.png",
-    label: "立即預約/查詢",
-    phone: "6940 8569",
-  },
 };
 
 export const MEDIA_COV_ZH_CN: MediaCovData = {
   breadcrumb: {
-    home: "主页",
+    home: "首页",
     current: "媒体报导",
   },
   banner: {
     title: "媒体报导",
-    bgDesktop:
-      "https://static.cmermedical.com.hk/smile/assets/imgs/2023/04/2994861390bba46b.jpg",
-    bgMobile:
-      "https://static.cmermedical.com.hk/smile/assets/imgs/2023/04/57f11ecb499e2b25.jpg",
+    subtitle: "media",
   },
   sectionTitle: "媒体报导",
+  moreLabel: "更多",
   articles: [
     {
       href: "https://urbanlifehk.com/article/33149/%E7%9F%AF%E8%A6%96-%E4%BB%BB%E4%BD%95%E4%BA%BA%E9%83%BD%E9%81%A9%E5%90%88%E7%9F%AF%E8%A6%96-%E6%89%8B%E8%A1%93%E6%9C%89%E9%A2%A8%E9%9A%AA%E5%97%8E-%E4%B8%80%E6%96%87%E4%BA%86%E8%A7%A3smile%E5%BE%AE%E7%AC%91%E6%BF%80%E5%85%89%E7%9F%AF%E8%A6%96%E6%89%8B%E8%A1%93%E9%81%8E%E7%A8%8B-%E9%A2%A8%E9%9A%AA",
@@ -117,11 +99,4 @@ export const MEDIA_COV_ZH_CN: MediaCovData = {
       title: "香港人易啲深近视？做完激光矫视都可能有严重眼疾",
     },
   ],
-  moreText: "更多文章",
-  mobileCta: {
-    href: "#",
-    icon: "https://static.cmermedical.com.hk/smile/assets/imgs/2022/12/f3fcc54f4a9b0108.png",
-    label: "立即预约/查询",
-    phone: "6940 8569",
-  },
 };

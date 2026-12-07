@@ -1,11 +1,19 @@
 /sitemap-index.xml /sitemap.xml 301
 
 # 精確路徑 301 跳轉（置於萬用字元規則前以提升邊緣匹配效能）
-# 1. 預約總入口已下線並合併至講座預約專頁
+# 1. 預約總入口與已合併之流程/護理舊頁 301 重定向
 /booking /ophthalmicInfo/AppointForm/ 301
 /booking/ /ophthalmicInfo/AppointForm/ 301
 /cn/booking /cn/ophthalmicInfo/AppointForm/ 301
 /cn/booking/ /cn/ophthalmicInfo/AppointForm/ 301
+/flow-of-vision-correction /patient-info/#inJiaoShi 301
+/flow-of-vision-correction/ /patient-info/#inJiaoShi 301
+/cn/flow-of-vision-correction /cn/patient-info/#inJiaoShi 301
+/cn/flow-of-vision-correction/ /cn/patient-info/#inJiaoShi 301
+/post-corrective-care /patient-info/#afterJiaoShi 301
+/post-corrective-care/ /patient-info/#afterJiaoShi 301
+/cn/post-corrective-care /cn/patient-info/#afterJiaoShi 301
+/cn/post-corrective-care/ /cn/patient-info/#afterJiaoShi 301
 
 # 2. 舊英文精確路徑
 /en/vision-correction-icl /vision-correction-icl/ 301

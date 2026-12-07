@@ -924,6 +924,103 @@ html[lang="zh-cn"] .media-card .media-card-excerpt {
 }
 
 /* -------------------------------------------------------------------------- */
+/* 專欄與媒體報導列表頁共享佈局與分欄標題 (.blog-page / Blog & MediaCov 共享) */
+/* -------------------------------------------------------------------------- */
+.blog-page {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.blog-heading {
+  text-align: center;
+  position: relative;
+  border: none;
+  margin: 0 auto 36px;
+}
+
+.blog-heading::before {
+  content: none;
+  border: none;
+}
+
+.blog-heading span {
+  color: #4570b6;
+  font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.blog-heading::after {
+  content: "";
+  background: #a6e1d6;
+  height: 5px;
+  border-radius: 3px;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+
+.blog-box {
+  margin-bottom: 64px;
+}
+
+.blog-page .blog-status-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #6d6e71;
+  font-size: 18px;
+  font-weight: 400;
+  padding: 48px 16px;
+  margin: 0 auto;
+}
+
+@media screen and (min-width: 768px) {
+  .blog-box {
+    margin-bottom: 85px;
+  }
+
+  .blog-heading {
+    padding-bottom: 32px;
+  }
+
+  .blog-heading span {
+    font-size: 30px;
+    line-height: 30px;
+    letter-spacing: 7.5px;
+    padding-left: 5px;
+  }
+
+  .blog-heading::after {
+    width: 39px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .blog-heading {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 25px;
+    margin-bottom: 28px;
+  }
+
+  .blog-heading span {
+    text-align: center;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 5px;
+  }
+
+  .blog-heading::after {
+    width: 37px;
+  }
+}
+
+html[lang="zh-cn"] .blog-heading span {
+  font-family: var(--font-sc), "Noto Sans SC", sans-serif;
+}
+
+/* -------------------------------------------------------------------------- */
 /* 全站主要 CTA（預約諮詢 / WhatsApp 膠囊按鈕）柔光脈衝動效 (Single Source)  */
 /* 僅動畫化 transform 與 opacity；prefers-reduced-motion 下完全關閉          */
 /* -------------------------------------------------------------------------- */
