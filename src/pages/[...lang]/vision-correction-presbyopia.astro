@@ -24,11 +24,11 @@ export function getStaticPaths() {
 const lang = getLangFromUrl(Astro.url);
 const isCn = lang === "zh-cn";
 const content = isCn ? PRESBYOPIA_ZH_CN : PRESBYOPIA_ZH_HK;
-const feeUrl = getLocalizedHref("/fee", lang);
-const appointFormUrl = getLocalizedHref("/ophthalmicInfo/AppointForm", lang);
+const feeUrl = getLocalizedHref("/fee/", lang);
+const appointFormUrl = getLocalizedHref("/ophthalmicInfo/AppointForm/", lang);
 const currentUrl = isCn
-  ? "/cn/vision-correction-presbyopia"
-  : "/vision-correction-presbyopia";
+  ? "/cn/vision-correction-presbyopia/"
+  : "/vision-correction-presbyopia/";
 
 const mainSchemes = content.schemes.items.filter((item) => !item.isSimple);
 const simpleSchemes = content.schemes.items.filter((item) => item.isSimple);
@@ -272,7 +272,7 @@ const simpleSchemes = content.schemes.items.filter((item) => item.isSimple);
 
         <div class="mt-8 md:mt-12 flex flex-col items-center relative z-20">
           <a
-            href={isCn ? "/cn/fee#table1" : "/fee#table1"}
+            href={isCn ? "/cn/fee/#table1" : "/fee/#table1"}
             class="md:w-auto bg-[#4570B6] hover:bg-[#345c99] transition-colors text-white px-8 py-3.5 md:py-5 md:px-[100px] rounded-full text-[20px] md:text-4xl font-bold flex items-center justify-center gap-2.5 md:gap-3 cta-pulse relative z-20 cursor-pointer"
             data-cta="fee"
             title={content.fee.btnText}

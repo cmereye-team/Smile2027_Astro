@@ -7,6 +7,8 @@
  * - 社交分享 OpenGraph & Twitter Card
  * - 嚴格剔除無效的 geo.position 垃圾標籤
  */
+import { resolveRouteAlternates } from "@/config/blogAlternates";
+
 interface Props {
   title?: string;
   description?: string;
@@ -27,20 +29,17 @@ const {
 
 const siteUrl = Astro.site?.origin || "https://smile.hkcmereye.com";
 const pathname = Astro.url.pathname;
+const alternates = resolveRouteAlternates(pathname);
 
-// 剝離可能已有的語言前綴以獲取乾淨的路徑
-const cleanPath = pathname.replace(/^\/cn(?=\/|$)/, "") || "/";
-
-const is404 = /^\/404(\.html|\/)?$/.test(cleanPath);
-const isBlogArticleShell = /^\/blog-article\/?$/.test(cleanPath);
+const { is404, isBlogArticleShell } = alternates;
 const robotsContent =
   robots ??
   (is404 ? "noindex, nofollow" : isBlogArticleShell ? "noindex, follow" : "index, follow");
 
-const canonicalUrl = new URL(pathname, siteUrl).href;
-const hkUrl = new URL(cleanPath, siteUrl).href;
-const cnUrl = new URL(`/cn${cleanPath}`, siteUrl).href;
-const defaultUrl = hkUrl;
+const canonicalUrl = new URL(alternates.canonicalPath, siteUrl).href;
+const hkUrl = alternates.hreflangHk ? new URL(alternates.hreflangHk, siteUrl).href : null;
+const cnUrl = alternates.hreflangCn ? new URL(alternates.hreflangCn, siteUrl).href : null;
+const defaultUrl = alternates.hreflangDefault ? new URL(alternates.hreflangDefault, siteUrl).href : null;
 
 const ogLocale = lang === "zh-cn" ? "zh_CN" : "zh_HK";
 const ogSiteName =
@@ -63,9 +62,9 @@ const ogImage = image.startsWith("http") ? image : new URL(image, siteUrl).href;
       <link rel="canonical" href={canonicalUrl} />
 
       <!-- 多語言 Hreflang 雙向宣告 (Google SEO 國際化標準) -->
-      <link rel="alternate" hreflang="zh-HK" href={hkUrl} />
-      <link rel="alternate" hreflang="zh-CN" href={cnUrl} />
-      <link rel="alternate" hreflang="x-default" href={defaultUrl} />
+      {hkUrl && <link rel="alternate" hreflang="zh-HK" href={hkUrl} />}
+      {cnUrl && <link rel="alternate" hreflang="zh-CN" href={cnUrl} />}
+      {defaultUrl && <link rel="alternate" hreflang="x-default" href={defaultUrl} />}
     </>
   )
 }

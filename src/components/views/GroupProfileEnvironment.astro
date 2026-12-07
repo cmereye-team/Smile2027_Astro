@@ -16,22 +16,32 @@ const slides = [
   {
     src: "https://static.cmermedical.com.hk/smile/assets/group-profile/env-01.webp",
     alt: isCn ? "香港希玛微笑矫视中心中环中建大厦旗舰店舒适候诊空间" : "香港希瑪微笑矯視中心中環中建大廈旗艦店舒適候診空間",
+    width: 840,
+    height: 560,
   },
   {
     src: "https://static.cmermedical.com.hk/smile/assets/group-profile/env-02.webp",
     alt: isCn ? "香港希玛微笑矫视中心旺角雅兰中心旗舰店独立咨询室" : "香港希瑪微笑矯視中心旺角雅蘭中心旗艦店獨立諮詢室",
+    width: 840,
+    height: 560,
   },
   {
     src: "https://static.cmermedical.com.hk/smile/assets/group-profile/env-03.webp",
     alt: isCn ? "德国蔡司 SMILE Pro 国际高规格层流无菌手术室" : "德國蔡司 SMILE Pro 國際高規格層流無菌手術室",
+    width: 538,
+    height: 360,
   },
   {
     src: "https://static.cmermedical.com.hk/smile/assets/group-profile/env-04.webp",
     alt: isCn ? "香港希玛微笑矫视中心 VIP 贵宾休息大堂" : "香港希瑪微笑矯視中心 VIP 貴賓休息大堂",
+    width: 840,
+    height: 560,
   },
   {
     src: "https://static.cmermedical.com.hk/smile/assets/group-profile/env-05.webp",
     alt: isCn ? "全套德国蔡司屈光专科术前精密检验室" : "全套德國蔡司屈光專科術前精密檢驗室",
+    width: 840,
+    height: 563,
   },
 ];
 ---
@@ -48,6 +58,8 @@ const slides = [
               src={slide.src}
               alt={slide.alt}
               title={slide.alt}
+              width={slide.width}
+              height={slide.height}
               loading="lazy"
               decoding="async"
               class="gp-env-main-img"
@@ -66,6 +78,8 @@ const slides = [
               src={slide.src}
               alt={slide.alt}
               title={slide.alt}
+              width={slide.width}
+              height={slide.height}
               loading="lazy"
               decoding="async"
               class="gp-env-thumb-img"

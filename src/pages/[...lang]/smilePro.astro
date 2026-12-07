@@ -35,8 +35,8 @@ const whatsappUrl = buildWhatsAppUrl(
   "我想預約(W-05) SMILE Pro矯視術前檢查及諮詢"
 );
 
-const feeUrl = getLocalizedHref("/fee#table1", lang);
-const careUrl = getLocalizedHref("/smileProCare", lang);
+const feeUrl = getLocalizedHref("/fee/#table1", lang);
+const careUrl = getLocalizedHref("/smileProCare/", lang);
 const smallTitleLines = content.fourFeature.smallTitle.split("\n");
 const userRatingSlides = [...content.userRating.list, ...content.userRating.list];
 ---
@@ -245,7 +245,7 @@ const userRatingSlides = [...content.userRating.list, ...content.userRating.list
         <span>&nbsp;&gt;&nbsp;</span>
         <span>{content.breadcrumb.service}</span>
         <span>&nbsp;&gt;&nbsp;</span>
-        <a href={isCn ? "/cn/smilePro" : "/smilePro"} title={content.breadcrumb.current}>
+        <a href={isCn ? "/cn/smilePro/" : "/smilePro/"} title={content.breadcrumb.current}>
           {content.breadcrumb.current}
         </a>
       </nav>

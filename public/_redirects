@@ -1,36 +1,27 @@
 /sitemap-index.xml /sitemap.xml 301
 
-# 科普文章詳情動態兜底（兼容帶尾斜線與無尾斜線，修復語系切換 404）
-/cn/blog/:id/ /cn/blog-article/ 200
-/cn/blog/:id /cn/blog-article/ 200
-/blog/:id/ /blog-article/ 200
-/blog/:id /blog-article/ 200
+# 精確路徑 301 跳轉（置於萬用字元規則前以提升邊緣匹配效能）
+# 1. 預約總入口已下線並合併至講座預約專頁
+/booking /ophthalmicInfo/AppointForm/ 301
+/booking/ /ophthalmicInfo/AppointForm/ 301
+/cn/booking /cn/ophthalmicInfo/AppointForm/ 301
+/cn/booking/ /cn/ophthalmicInfo/AppointForm/ 301
 
-# 舊英文路徑 301 精準跳轉（救回 Google CPC 與歷史外鏈）
+# 2. 舊英文精確路徑
 /en/vision-correction-icl /vision-correction-icl/ 301
-/en/vision-correction-icl/* /vision-correction-icl/ 301
 /en/vision-correction/lasik /vision-correction-lasik/ 301
-/en/vision-correction/lasik/* /vision-correction-lasik/ 301
 /en/medical-equipment /medical-equipment/ 301
-/en/medical-equipment/* /medical-equipment/ 301
 /en/our-medical-team /our-medical-team/ 301
-/en/our-medical-team/* /our-medical-team/ 301
 /en/group-profile /group-profile/ 301
-/en/group-profile/* /group-profile/ 301
 /en/contact-us /contact-us/ 301
-/en/contact-us/* /contact-us/ 301
 /en/charge-details /fee/ 301
-/en/charge-details/* /fee/ 301
-/en/book-now /booking/ 301
-/en/book-now/* /booking/ 301
+/en/book-now /ophthalmicInfo/AppointForm/ 301
 /en/eye-checkup /patient-info/ 301
-/en/eye-checkup/* /patient-info/ 301
 /en-medical-service-medicalOptometry /vision-correction/relex-smile/ 301
 /en / 301
 /en/ / 301
-/en/* / 301
 
-# 歷史大寫短鏈與舊站路徑 301 跳轉
+# 3. 歷史大寫短鏈與舊站精確路徑
 /SMILE /vision-correction/relex-smile/ 301
 /SMILE/ /vision-correction/relex-smile/ 301
 /LASIK /vision-correction-lasik/ 301
@@ -43,6 +34,18 @@
 /cn/media/ /cn/video/ 301
 /disclaim111 /disclaimer/ 301
 /disclaim111/ /disclaimer/ 301
+
+# 萬用字元舊路徑 301 兜底跳轉
+/en/vision-correction-icl/* /vision-correction-icl/ 301
+/en/vision-correction/lasik/* /vision-correction-lasik/ 301
+/en/medical-equipment/* /medical-equipment/ 301
+/en/our-medical-team/* /our-medical-team/ 301
+/en/group-profile/* /group-profile/ 301
+/en/contact-us/* /contact-us/ 301
+/en/charge-details/* /fee/ 301
+/en/book-now/* /ophthalmicInfo/AppointForm/ 301
+/en/eye-checkup/* /patient-info/ 301
+/en/* / 301
 /kpzs/* /blog/ 301
 /news/* /blog/ 301
 /cjwt/* /FreQuestions/ 301

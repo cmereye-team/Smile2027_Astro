@@ -36,11 +36,19 @@ const currentPath = idParam ? `${blogListPath}${idParam}/` : blogListPath;
 const siteUrl = Astro.site?.origin || "https://smile.hkcmereye.com";
 const knowledgeTdk = isCn ? ui["zh-cn"].tdk.knowledge : ui["zh-hk"].tdk.knowledge;
 
+const CMS_ORIGIN = "https://admin.hkcmereye.com";
+
+function cleanArticleUrl(raw?: string): string {
+  if (!raw) return "";
+  const trimmed = raw.trim();
+  const deduped = trimmed.replace(/^\/?(https?:\/\/admin\.hkcmereye\.com)+/gi, CMS_ORIGIN);
+  if (/^https?:\/\//i.test(deduped)) return deduped;
+  if (deduped.startsWith("/")) return `${CMS_ORIGIN}${deduped}`;
+  return deduped;
+}
+
 function resolveMediaUrl(rawPath?: string): string {
-  if (!rawPath) return "";
-  return rawPath.startsWith("http")
-    ? rawPath
-    : `https://admin.hkcmereye.com${rawPath}`;
+  return cleanArticleUrl(rawPath);
 }
 
 function toIsoDate(raw?: string): string | undefined {
@@ -56,10 +64,13 @@ function normalizeArticleHtml(html: string, fallbackTitle: string): string {
   const safeAlt = fallbackTitle.replace(/"/g, "&quot;");
   return html
     .replace(/<(\/?)h1(\b[^>]*)>/gi, "<$1h2$2>")
-    .replace(/src="(\/[^"]+)"/gi, 'src="https://admin.hkcmereye.com$1"')
+    .replace(/src="([^"]+)"/gi, (_m, srcVal: string) => `src="${cleanArticleUrl(srcVal)}"`)
     .replace(/<img\b([^>]*)>/gi, (_m, attrs: string) => {
       let next = attrs;
-      if (!/\balt=/i.test(next) && safeAlt) next += ` alt="${safeAlt}"`;
+      const existingAlt = next.match(/\balt=(["'])([\s\S]*?)\1/i)?.[2]?.trim();
+      const resolvedLabel = existingAlt ? existingAlt.replace(/"/g, "&quot;") : safeAlt;
+      if (!/\balt=/i.test(next) && resolvedLabel) next += ` alt="${resolvedLabel}"`;
+      if (!/\btitle=/i.test(next) && resolvedLabel) next += ` title="${resolvedLabel}"`;
       if (!/\bloading=/i.test(next)) next += ' loading="lazy"';
       if (!/\bdecoding=/i.test(next)) next += ' decoding="async"';
       return `<img${next}>`;
@@ -413,6 +424,7 @@ const initialBlogPostingSchema = {
         if (bodyEl) {
           bodyEl.innerHTML = (data.content || "")
             .replace(/<(\/?)h1(\b[^>]*)>/gi, "<$1h2$2>")
+            .replace(/src="\/?(https?:\/\/admin\.hkcmereye\.com)+/gi, 'src="https://admin.hkcmereye.com')
             .replace(/src="(\/[^"]+)"/gi, 'src="https://admin.hkcmereye.com$1"');
           bodyEl.querySelectorAll("img").forEach((img) => {
             const fallback = img.getAttribute("alt")?.trim() || data.title || "";

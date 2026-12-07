@@ -29,7 +29,7 @@ const content = isCn ? PATIENT_INFO_ZH_CN : PATIENT_INFO_ZH_HK;
       { name: content.breadcrumb.home, url: isCn ? "/cn/" : "/" },
       {
         name: content.breadcrumb.current,
-        url: isCn ? "/cn/patient-info" : "/patient-info",
+        url: isCn ? "/cn/patient-info/" : "/patient-info/",
       },
     ]}
   />
@@ -66,7 +66,7 @@ const content = isCn ? PATIENT_INFO_ZH_CN : PATIENT_INFO_ZH_HK;
         aria-label={isCn ? "面包屑导航" : "麵包屑導航"}
       >
         <a href={isCn ? "/cn/" : "/"} title={content.breadcrumb.home}>{content.breadcrumb.home} &gt; </a>
-        <a href={isCn ? "/cn/patient-info" : "/patient-info"} title={content.breadcrumb.current}
+        <a href={isCn ? "/cn/patient-info/" : "/patient-info/"} title={content.breadcrumb.current}
           >{content.breadcrumb.current}</a
         >
       </nav>

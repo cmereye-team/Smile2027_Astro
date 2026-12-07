@@ -25,7 +25,7 @@ const fee = isCn ? FEE_ZH_CN : FEE_ZH_HK;
   <SchemaBreadcrumb
     items={[
       { name: fee.breadcrumb.home, url: isCn ? "/cn/" : "/" },
-      { name: fee.breadcrumb.current, url: isCn ? "/cn/fee" : "/fee" },
+      { name: fee.breadcrumb.current, url: isCn ? "/cn/fee/" : "/fee/" },
     ]}
   />
 
@@ -39,7 +39,7 @@ const fee = isCn ? FEE_ZH_CN : FEE_ZH_HK;
             <h1>{fee.banner.title}</h1>
             <p>
               <a href={isCn ? "/cn/" : "/"} title={fee.breadcrumb.home}>{fee.breadcrumb.home} &gt; </a>
-              <a href={isCn ? "/cn/fee" : "/fee"} title={fee.breadcrumb.current}>{fee.breadcrumb.current}</a>
+              <a href={isCn ? "/cn/fee/" : "/fee/"} title={fee.breadcrumb.current}>{fee.breadcrumb.current}</a>
             </p>
           </div>
         </div>
