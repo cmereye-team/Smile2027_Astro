@@ -331,7 +331,7 @@ export const PRESBYOPIA_ZH_HK: PresbyopiaData = {
       },
     ],
     btnText: "查看矯視費用詳情",
-    btnLink: "/fee#table1",
+    btnLink: "/fee/#table1",
     footnotes: [
       "此為香港價錢",
       "矯視費用已包括術前檢查費用港幣$100（若沒有預約進行矯視，需另外繳付術前檢查費用）",
@@ -470,7 +470,7 @@ export const PRESBYOPIA_ZH_HK: PresbyopiaData = {
   },
   appointment: {
     lectureText: "預約老花講座",
-    lectureHref: "/ophthalmicInfo/AppointForm",
+    lectureHref: "/ophthalmicInfo/AppointForm/",
     lectureIcon: "https://static.cmermedical.com.hk/smile/assets/clear-visionV2/clearAppointment/laohua.svg",
     consultText: "預約諮詢",
     consultHref: WHATSAPP_W06_URL,
@@ -502,7 +502,7 @@ export const PRESBYOPIA_ZH_HK: PresbyopiaData = {
       },
     ],
     feeBtnText: "了解老花矯視價格",
-    feeBtnHref: "/fee",
+    feeBtnHref: "/fee/",
   },
   faq: {
     title: "常見問題",

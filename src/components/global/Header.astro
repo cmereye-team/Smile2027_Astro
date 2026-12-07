@@ -7,31 +7,32 @@
  */
 import { useI18n, getLocalizedHref } from "@/i18n/utils";
 import { getHeaderNavigation } from "@/config/navigation";
+import { resolveRouteAlternates } from "@/config/blogAlternates";
 import { buildWhatsAppUrl } from "@/utils/whatsapp";
 
 const currentPath = Astro.url.pathname;
 const { dict, lang } = useI18n(Astro.url);
 const menuList = getHeaderNavigation(dict);
 const whatsappW15Url = buildWhatsAppUrl("我想預約(W-15)矯視前檢查及諮詢");
+const alternates = resolveRouteAlternates(currentPath);
 
 const langList = [
   {
     code: "zh-hk",
     label: "繁體中文",
-    href: getLocalizedHref(currentPath, "zh-hk"),
+    href: alternates.switchHk,
     title: "切換為繁體中文",
   },
   {
     code: "zh-cn",
     label: "简体中文",
-    href: getLocalizedHref(currentPath, "zh-cn"),
+    href: alternates.switchCn,
     title: "切换为简体中文",
   },
 ];
 
 // 移動端直接切換目標語言
-const targetLang = lang === "zh-hk" ? "zh-cn" : "zh-hk";
-const targetLangHref = getLocalizedHref(currentPath, targetLang);
+const targetLangHref = lang === "zh-hk" ? alternates.switchCn : alternates.switchHk;
 const targetLangLabel = lang === "zh-hk" ? "简" : "繁";
 const targetLangTitle = lang === "zh-hk" ? "切换为简体中文" : "切換為繁體中文";
 

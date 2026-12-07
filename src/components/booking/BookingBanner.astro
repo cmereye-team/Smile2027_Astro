@@ -6,7 +6,7 @@
  * @Description: 預約系列動態 Hero Banner 組件 (SSG 預渲染防 CLS + 固定比例骨架 + 支援單張靜態 / 多張 5s 自動輪播 + 雙端自適應 + 智慧鏈接轉換)
  */
 import "@/styles/swiper-base.css";
-import { getLangFromUrl } from "@/i18n/utils";
+import { getLangFromUrl, getLocalizedHref } from "@/i18n/utils";
 
 interface Props {
   title?: string;
@@ -45,7 +45,7 @@ const FALLBACK_BOOKING_SLIDES: SlideItem[] = [
     id: "booking-fallback-1",
     pic: "https://static.cmermedical.com.hk/smile/uploads/2026/11/18/08jmcjkr_lR3PIur7npSXHinNAtDNB4Cw0UEdpCVHoGAKzMe1tesvAA_192.webp",
     pic_mobile: "https://static.cmermedical.com.hk/smile/uploads/2026/11/18/6tocmu7m_lR3PItzFpAF9HinNA-jNA-iwcuVXGShR_lMKzMe1tesvAQ_100.webp",
-    link: "/ophthalmicInfo/AppointForm",
+    link: "/ophthalmicInfo/AppointForm/",
     title: "希瑪老花LBV專場矯視講座",
     subtitle: "立即免費報名LBV專場矯視講座",
   },
@@ -66,10 +66,7 @@ function resolveSlideLink(rawLink: string | undefined, cn: boolean): string {
   if (!rawLink || rawLink === "#") return "";
   const trimmed = rawLink.replace(/&amp;/g, "&").trim();
   if (isExternalUrl(trimmed)) return trimmed;
-  if (cn && trimmed.startsWith("/") && !trimmed.startsWith("/cn")) {
-    return `/cn${trimmed}`;
-  }
-  return trimmed;
+  return getLocalizedHref(trimmed, cn ? "zh-cn" : "zh-hk");
 }
 
 function normalizeSlides(raw: SlideItem[], cn: boolean): ResolvedSlide[] {
@@ -383,12 +380,20 @@ const ssgSignature = slides.map((s) => `${s.id}:${s.desktopImg}`).join("|");
   function resolveSlideLink(rawLink?: string): string {
     if (!rawLink || rawLink === "#") return "";
     const trimmed = rawLink.replace(/&amp;/g, "&").trim();
-    if (isExternalUrl(trimmed)) return trimmed;
+    if (isExternalUrl(trimmed) || trimmed.startsWith("?")) return trimmed;
+    const suffixIndex = trimmed.search(/[?#]/);
+    const pathPart = suffixIndex === -1 ? trimmed : trimmed.slice(0, suffixIndex);
+    const suffix = suffixIndex === -1 ? "" : trimmed.slice(suffixIndex);
     const isCn = window.location.pathname.startsWith("/cn");
-    if (isCn && trimmed.startsWith("/") && !trimmed.startsWith("/cn")) {
-      return "/cn" + trimmed;
+    let fullPath = pathPart.startsWith("/") ? pathPart : `/${pathPart}`;
+    if (isCn && !/^\/cn(?=\/|$)/.test(fullPath)) {
+      fullPath = `/cn${fullPath}`;
     }
-    return trimmed;
+    fullPath = fullPath.replace(/\/+/g, "/");
+    if (!fullPath.endsWith("/") && !/\.[a-z0-9]+$/i.test(fullPath)) {
+      fullPath = `${fullPath}/`;
+    }
+    return `${fullPath}${suffix}`;
   }
 
   function renderSlideElement(slide: SlideItem, index: number): HTMLElement {

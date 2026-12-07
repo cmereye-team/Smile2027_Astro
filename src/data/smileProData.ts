@@ -314,7 +314,7 @@ export const SMILE_PRO_ZH_HK: SmileProData = {
       ],
       preCheckTitle: "術前檢查費用",
       preCheckPrice: "HK$100",
-      feeLink: "/fee#table1",
+      feeLink: "/fee/#table1",
       feeLinkText: "查看矯視費用詳情",
     },
     card1: {
@@ -328,7 +328,7 @@ export const SMILE_PRO_ZH_HK: SmileProData = {
       epsPrice: "HK$23,000",
       preCheckTitle: "術前檢查費用",
       preCheckPrice: "HK$100",
-      feeLink: "/fee#table1",
+      feeLink: "/fee/#table1",
       feeLinkText: "查看矯視費用詳情",
     },
     notes: [
@@ -604,7 +604,7 @@ export const SMILE_PRO_ZH_CN: SmileProData = {
       ],
       preCheckTitle: "术前检查费用",
       preCheckPrice: "HK$100",
-      feeLink: "/fee#table1",
+      feeLink: "/fee/#table1",
       feeLinkText: "查看矫视费用详情",
     },
     card1: {
@@ -618,7 +618,7 @@ export const SMILE_PRO_ZH_CN: SmileProData = {
       epsPrice: "HK$23,000",
       preCheckTitle: "术前检查费用",
       preCheckPrice: "HK$100",
-      feeLink: "/fee#table1",
+      feeLink: "/fee/#table1",
       feeLinkText: "查看矫视费用详情",
     },
     notes: [

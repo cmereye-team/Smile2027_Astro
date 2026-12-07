@@ -25,7 +25,7 @@ export function getStaticPaths() {
 const lang = getLangFromUrl(Astro.url);
 const isCn = lang === "zh-cn";
 const content = isCn ? VISION_CORRECTION_ICL_ZH_CN : VISION_CORRECTION_ICL_ZH_HK;
-const feeUrl = getLocalizedHref("/fee#table1", lang);
+const feeUrl = getLocalizedHref("/fee/#table1", lang);
 ---
 
 <BaseLayout tdkKey="icl">
@@ -59,11 +59,11 @@ const feeUrl = getLocalizedHref("/fee#table1", lang);
       { name: content.breadcrumb.home, url: isCn ? "/cn/" : "/" },
       {
         name: content.breadcrumb.service,
-        url: isCn ? "/cn/vision-correction-icl" : "/vision-correction-icl",
+        url: isCn ? "/cn/vision-correction-icl/" : "/vision-correction-icl/",
       },
       {
         name: content.breadcrumb.current,
-        url: isCn ? "/cn/vision-correction-icl" : "/vision-correction-icl",
+        url: isCn ? "/cn/vision-correction-icl/" : "/vision-correction-icl/",
       },
     ]}
   />
@@ -109,7 +109,7 @@ const feeUrl = getLocalizedHref("/fee#table1", lang);
           <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
           <span class="breadcrumb-mid">{content.breadcrumb.service}</span>
           <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
-          <a href={isCn ? "/cn/vision-correction-icl" : "/vision-correction-icl"} class="breadcrumb-curr" title={content.breadcrumb.current}>{content.breadcrumb.current}</a>
+          <a href={isCn ? "/cn/vision-correction-icl/" : "/vision-correction-icl/"} class="breadcrumb-curr" title={content.breadcrumb.current}>{content.breadcrumb.current}</a>
         </nav>
       </div>
       <div class="w-full smile-newCenter-content">

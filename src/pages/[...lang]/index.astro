@@ -38,27 +38,27 @@ const serverList = [
   {
     title: "SMILE<br/>PRO 2.0",
     text: isCn ? ["适合", "担心眼睛无法", "对焦太久"] : ["適合", "擔心眼睛無法", "對焦太久"],
-    link: "/smilePro",
+    link: "/smilePro/",
   },
   {
     title: "SMILE",
     text: isCn ? ["适合", "1000度以下近视", "500度以下散光"] : ["適合", "1000度以下近視", "500度以下散光"],
-    link: "/vision-correction/relex-smile",
+    link: "/vision-correction/relex-smile/",
   },
   {
     title: "ICL",
     text: isCn ? ["适合", "1800度以下近视", "1000度以下远视", "600度以下散光"] : ["適合", "1800度以下近視", "1000度以下遠視", "600度以下散光"],
-    link: "/vision-correction-icl",
+    link: "/vision-correction-icl/",
   },
   {
     title: isCn ? "老花矫视" : "老花矯視",
     text: isCn ? ["适合", "39岁以上有老花", "同时有近视/远视/散光问题"] : ["適合", "39歲以上有老花", "同時有近視/遠視/散光問題"],
-    link: "/vision-correction-presbyopia",
+    link: "/vision-correction-presbyopia/",
   },
   {
     title: "LASIK",
     text: isCn ? ["适合", "1400度以下近视", "600度以下远视", "600度以下散光"] : ["適合", "1400度以下近視", "600度以下遠視", "600度以下散光"],
-    link: "/vision-correction-lasik",
+    link: "/vision-correction-lasik/",
   },
 ];
 ---
@@ -141,7 +141,7 @@ const serverList = [
           </div>
           <div class="centerSevice-btn-List">
             <a
-              href={getLocalizedHref("/patient-info", lang)}
+              href={getLocalizedHref("/patient-info/", lang)}
               class="centerSevice-btn"
               data-cta="patient_info"
               title="查看診症須知與術前術後注意事項"
