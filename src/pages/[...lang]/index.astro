@@ -76,11 +76,6 @@ const serverList = [
       />
     )}
   </Fragment>
-  <!-- 全域唯一 <h1> (無障礙與 SEO/GEO 核心實體標籤) -->
-  <h1 class="sr-only">
-      {lang === "zh-cn" ? "香港希玛微笑矫视中心 (CMER Smile) - SMILE Pro 2.0 / ICL / 激光矫视" : "香港希瑪微笑矯視中心 (CMER Smile) - SMILE Pro 2.0 / ICL / 激光矯視"}
-    </h1>
-
     <!-- 頂部首屏輪播 Banner 區 -->
     <BannerSwiper />
 
@@ -90,9 +85,9 @@ const serverList = [
         <img draggable="false" class="centerSevice-svg-top" src="https://static.cmermedical.com.hk/smile/assets/home/deco/aiming-circle.svg" alt="" title={dict.home.title} width="278" height="278" aria-hidden="true" loading="lazy" decoding="async" />
         <img draggable="false" class="centerSevice-svg-bottom" src="https://static.cmermedical.com.hk/smile/assets/home/deco/lens-path.svg" alt="" title={dict.home.title} width="299" height="285" aria-hidden="true" loading="lazy" decoding="async" />
         <div class="centerIntroBox-top">
-          <h2 class="centerIntroBox-top-title">
+          <h1 class="centerIntroBox-top-title">
             {dict.home.title}
-          </h2>
+          </h1>
           <span class="centerIntroBox-top-divider" aria-hidden="true"></span>
           <p class="centerIntroBox-top-subtitle">{dict.home.subtitle}</p>
         </div>
