@@ -1,0 +1,1489 @@
+---
+/*
+ * @Author: Antigravity AI
+ * @Date: 2026-11-10
+ * @FilePath: /src/pages/[...lang]/fee2.astro
+ * @Description: 收費詳情頁面 v2 實驗版本 (Ads 強轉化價目設計 + 官方色號 + 差異高亮 + 條款浮層 + 老花 Tab)
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SchemaFeeCatalog from "@/components/seo/SchemaFeeCatalog.astro";
+import SchemaBreadcrumb from "@/components/seo/SchemaBreadcrumb.astro";
+import { i18nPaths, getLangFromUrl } from "@/i18n/utils";
+import { FEE_ZH_HK, FEE_ZH_CN } from "@/data/feeData";
+import {
+  getFeeComparePlans,
+  getFeeComparePresets,
+  getFeeFootnoteMap,
+  withInteractiveFootnotes,
+  type FeeComparePlan,
+} from "@/data/feeCompareData";
+import "@/styles/pages/fee2.scss";
+
+export function getStaticPaths() {
+  return [...i18nPaths];
+}
+
+const lang = getLangFromUrl(Astro.url);
+const isCn = lang === "zh-cn";
+const fee = isCn ? FEE_ZH_CN : FEE_ZH_HK;
+
+const rawComparePlans = getFeeComparePlans(fee, lang);
+const comparePlans: FeeComparePlan[] = rawComparePlans.map((plan) => ({
+  ...plan,
+  priceMainHtml: withInteractiveFootnotes(plan.priceMainHtml, lang),
+  priceSubHtml: withInteractiveFootnotes(plan.priceSubHtml, lang),
+  followupHtml: withInteractiveFootnotes(plan.followupHtml, lang),
+}));
+
+const comparePresets = getFeeComparePresets(lang);
+const footnoteMap = getFeeFootnoteMap(fee);
+
+const defaultColIds: [string, string, string] = [
+  "pro2-care",
+  "pro2",
+  "pro1-care",
+];
+const defaultPlans: FeeComparePlan[] = defaultColIds.map(
+  (id) => comparePlans.find((p) => p.id === id) || comparePlans[0]
+);
+
+const successIcon = "https://static.cmermedical.com.hk/smile/assets/feeV2/success.svg";
+const errorIcon = "https://static.cmermedical.com.hk/smile/assets/feeV2/error.svg";
+const includeAlt = "包括";
+const excludeAlt = "不包括";
+
+function renderCheckIcon(included: boolean) {
+  return included ? successIcon : errorIcon;
+}
+
+function renderCheckAlt(included: boolean) {
+  return included ? includeAlt : excludeAlt;
+}
+
+const comparePayload = {
+  plans: comparePlans,
+  presets: comparePresets,
+  footnotes: footnoteMap,
+  labels: {
+    included: includeAlt,
+    excluded: excludeAlt,
+    showAllPresby: isCn ? "展开同时查看全部 3 款老花方案" : "展開同時查看全部 3 款老花方案",
+    collapsePresby: isCn ? "收起为分页切换" : "收起為分頁切換",
+  },
+  icons: {
+    success: successIcon,
+    error: errorIcon,
+  },
+};
+---
+
+<BaseLayout tdkKey="fee">
+  <SchemaFeeCatalog fee={fee} lang={lang} />
+  <SchemaBreadcrumb
+    items={[
+      { name: fee.breadcrumb.home, url: isCn ? "/cn/" : "/" },
+      { name: fee.breadcrumb.current, url: isCn ? "/cn/fee2/" : "/fee2/" },
+    ]}
+  />
+
+  <div class="fee">
+    <div class="fee-wrap">
+      {/* 1. 頂部橫幅 Hero Banner */}
+      <section class="fee-Banner overflow-hidden">
+        <div class="fee-Banner-Box site-container">
+          <div class="fee-Banner-Box-Title">
+            <span>{fee.banner.category}</span>
+            <h1>{fee.banner.title}</h1>
+            <p>
+              <a href={isCn ? "/cn/" : "/"} title={fee.breadcrumb.home}>
+                {fee.breadcrumb.home} &gt;{" "}
+              </a>
+              <a href={isCn ? "/cn/fee/" : "/fee/"} title={fee.breadcrumb.current}>
+                {fee.breadcrumb.current}
+              </a>
+            </p>
+          </div>
+        </div>
+        <div class="fee-img">
+          <div class="fee-img-Box site-container">
+            <div class="fee-img-Box-image">
+              <div class="fee-img-Box-image-tip">{fee.banner.tip}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. 主價目區：前半區激光/ICL下拉對比 + 後半區老花Tab */}
+      <div id="table1" class="feeV2-Bg scroll-mt-20 md:scroll-mt-32">
+        <nav
+          class="fee-quick-nav site-container"
+          aria-label={isCn ? "收费分类快速跳转" : "收費分類快速跳轉"}
+        >
+          <a href="#compare" class="fee-quick-link is-active">
+            {isCn ? "激光 / ICL 矫视" : "激光 / ICL 矯視"}
+          </a>
+          <a href="#table2" class="fee-quick-link">
+            {fee.table2.title}
+          </a>
+        </nav>
+
+        {/* 前半區：Apple Compare 式方案下拉對比器 */}
+        <section id="compare" class="fee-compare scroll-mt-20 md:scroll-mt-32" aria-labelledby="fee-compare-heading">
+          <div class="site-container">
+            <header class="fee-compare-header">
+              <h2 id="fee-compare-heading">
+                {isCn ? "激光 / ICL 矫视收费对比" : "激光 / ICL 矯視收費對比"}
+              </h2>
+              <p>
+                {isCn
+                  ? "自由切换对比不同矫视方案，点击符号图标可即时查看条款细则"
+                  : "自由切換對比不同矯視方案，點擊符號圖標可即時查看條款細則"}
+              </p>
+            </header>
+
+            <div class="fee-compare-toolbar">
+              <div class="fee-compare-presets" role="group" aria-label={isCn ? "常见对比组合" : "常見對比組合"}>
+                {
+                  comparePresets.map((preset, idx) => (
+                    <button
+                      type="button"
+                      class={`fee-preset-chip ${idx === 0 ? "is-active" : ""}`}
+                      data-preset-id={preset.id}
+                    >
+                      {preset.label}
+                    </button>
+                  ))
+                }
+              </div>
+
+              <button
+                type="button"
+                class="fee-diff-toggle"
+                id="fee-diff-toggle"
+                aria-pressed="false"
+              >
+                {isCn ? "只看差异项目" : "只看差異項目"}
+              </button>
+            </div>
+          </div>
+
+          <div class="fee-compare-sentinel" aria-hidden="true" />
+
+          {/* Sticky 吸頂列：原方案色條下拉選單 + 特大字號價錢 + EPS 醒目提示 + 預約 CTA */}
+          <div class="fee-compare-sticky" id="fee-compare-sticky">
+            <div class="fee-compare-sticky-grid site-container">
+              <div class="fee-compare-corner">
+                <div set:html={fee.table1.originNote} />
+                <span>{fee.footnotes.text1}</span>
+              </div>
+
+              {
+                defaultPlans.map((plan, colIdx) => (
+                  <div
+                    class="fee-compare-col-head"
+                    data-col={colIdx}
+                    style={`--col-accent: ${plan.accentColor}; --col-bg: ${plan.bodyBg};`}
+                  >
+                    <div class="fee-col-select-band">
+                      <div class="fee-select-wrap">
+                        <select
+                          class="fee-compare-select"
+                          data-col-select={colIdx}
+                          aria-label={isCn ? `选择第 ${colIdx + 1} 栏对比方案` : `選擇第 ${colIdx + 1} 欄對比方案`}
+                        >
+                          {
+                            comparePlans.map((opt) => (
+                              <option value={opt.id} selected={opt.id === plan.id}>
+                                {opt.selectLabel}
+                              </option>
+                            ))
+                          }
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="fee-col-price-stage">
+                      <div class="fee-col-price-wrap">
+                        <span class="fee-col-price-tag">{fee.table1.rows.priceTitle}</span>
+                        <div
+                          class="fee-col-price-main"
+                          data-price-main={colIdx}
+                          set:html={plan.priceMainHtml}
+                        />
+                        <div
+                          class="fee-col-price-sub"
+                          data-price-sub={colIdx}
+                          set:html={plan.priceSubHtml}
+                        />
+                      </div>
+
+                      <div class="fee-col-actions">
+                        <a
+                          href={plan.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="fee-col-book-btn"
+                          data-col-book={colIdx}
+                          data-cta="fee-whatsapp"
+                          data-gtm-cta={plan.whatsappCta}
+                        >
+                          {isCn ? "立即预约" : "立即預約"}
+                        </a>
+                        <a
+                          href={plan.detailUrl}
+                          class="fee-col-detail-link"
+                          data-col-detail={colIdx}
+                        >
+                          {isCn ? "了解更多 >" : "了解更多 >"}
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          {/* 並排對比明細列（完全沿用 fee.table1.rows 條目，自動標註差異列） */}
+          <div class="site-container">
+            <div class="fee-compare-rows" id="fee-compare-rows" aria-live="polite">
+              {/* Row 1: 術前檢查費用 */}
+              <div class="fee-compare-row" data-compare-row="examPrice">
+                <div class="fee-row-label">
+                  <span set:html={fee.table1.rows.examTitle} />
+                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
+                </div>
+                <div class="fee-row-cells">
+                  {
+                    defaultPlans.map((plan, colIdx) => (
+                      <div
+                        class="fee-row-cell"
+                        data-col={colIdx}
+                        data-row-field="examPrice"
+                        style={`--col-bg: ${plan.bodyBg};`}
+                      >
+                        {plan.examPrice}
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              {/* Row 2: 眼睛水潤護理 */}
+              <div class="fee-compare-row" data-compare-row="hydration">
+                <div class="fee-row-label">
+                  <span set:html={fee.table1.rows.hydrationTitle} />
+                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
+                </div>
+                <div class="fee-row-cells">
+                  {
+                    defaultPlans.map((plan, colIdx) => (
+                      <div
+                        class="fee-row-cell"
+                        data-col={colIdx}
+                        data-row-field="hydration"
+                        style={`--col-bg: ${plan.bodyBg};`}
+                      >
+                        {typeof plan.hydration === "string" ? (
+                          plan.hydration
+                        ) : (
+                          <img
+                            src={renderCheckIcon(plan.hydration)}
+                            width="26"
+                            height="26"
+                            alt={renderCheckAlt(plan.hydration)}
+                            title={renderCheckAlt(plan.hydration)}
+                            draggable="false"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        )}
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              {/* Row 3: 術後眼部彩光護理 */}
+              <div class="fee-compare-row is-diff" data-compare-row="ipl">
+                <div class="fee-row-label">
+                  <span set:html={fee.table1.rows.iplTitle} />
+                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
+                </div>
+                <div class="fee-row-cells">
+                  {
+                    defaultPlans.map((plan, colIdx) => (
+                      <div
+                        class={`fee-row-cell ${typeof plan.ipl === "string" ? "is-standout" : ""}`}
+                        data-col={colIdx}
+                        data-row-field="ipl"
+                        style={`--col-bg: ${plan.bodyBg};`}
+                      >
+                        {typeof plan.ipl === "string" ? (
+                          plan.ipl
+                        ) : (
+                          <img
+                            src={renderCheckIcon(plan.ipl)}
+                            width="26"
+                            height="26"
+                            alt={renderCheckAlt(plan.ipl)}
+                            title={renderCheckAlt(plan.ipl)}
+                            draggable="false"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        )}
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              {/* Row 4: 眼科專科醫生檢查 */}
+              <div class="fee-compare-row" data-compare-row="doctorExam">
+                <div class="fee-row-label">
+                  <span set:html={fee.table1.rows.doctorExamTitle} />
+                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
+                </div>
+                <div class="fee-row-cells">
+                  {
+                    defaultPlans.map((plan, colIdx) => (
+                      <div
+                        class="fee-row-cell"
+                        data-col={colIdx}
+                        data-row-field="doctorExam"
+                        style={`--col-bg: ${plan.bodyBg};`}
+                      >
+                        <img
+                          src={renderCheckIcon(plan.doctorExam)}
+                          width="26"
+                          height="26"
+                          alt={renderCheckAlt(plan.doctorExam)}
+                          title={renderCheckAlt(plan.doctorExam)}
+                          draggable="false"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              {/* Row 5: 一年內免費覆診（由醫生進行） */}
+              <div class="fee-compare-row is-diff" data-compare-row="followupHtml">
+                <div class="fee-row-label">
+                  <span set:html={fee.table1.rows.followupTitle} />
+                  <span class="fee-row-note">{fee.table1.rows.followupDoctorNote}</span>
+                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
+                </div>
+                <div class="fee-row-cells">
+                  {
+                    defaultPlans.map((plan, colIdx) => (
+                      <div
+                        class={`fee-row-cell ${plan.followupHtml.includes("5次") || plan.followupHtml.includes("6次") ? "is-standout" : ""}`}
+                        data-col={colIdx}
+                        data-row-field="followupHtml"
+                        style={`--col-bg: ${plan.bodyBg};`}
+                      >
+                        <span class="fee-cell-inline" set:html={plan.followupHtml} />
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              {/* Row 6: 增進手術 */}
+              <div class="fee-compare-row" data-compare-row="enhancement">
+                <div class="fee-row-label">
+                  <span>{fee.table1.rows.enhancementTitle}</span>
+                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
+                </div>
+                <div class="fee-row-cells">
+                  {
+                    defaultPlans.map((plan, colIdx) => (
+                      <div
+                        class="fee-row-cell"
+                        data-col={colIdx}
+                        data-row-field="enhancement"
+                        style={`--col-bg: ${plan.bodyBg};`}
+                      >
+                        <img
+                          src={renderCheckIcon(plan.enhancement)}
+                          width="26"
+                          height="26"
+                          alt={renderCheckAlt(plan.enhancement)}
+                          title={renderCheckAlt(plan.enhancement)}
+                          draggable="false"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              {/* Row 7: 無限視光檢查 */}
+              <div class="fee-compare-row" data-compare-row="optometry">
+                <div class="fee-row-label">
+                  <span set:html={fee.table1.rows.optometryTitle} />
+                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
+                </div>
+                <div class="fee-row-cells">
+                  {
+                    defaultPlans.map((plan, colIdx) => (
+                      <div
+                        class="fee-row-cell"
+                        data-col={colIdx}
+                        data-row-field="optometry"
+                        style={`--col-bg: ${plan.bodyBg};`}
+                      >
+                        <img
+                          src={renderCheckIcon(plan.optometry)}
+                          width="26"
+                          height="26"
+                          alt={renderCheckAlt(plan.optometry)}
+                          title={renderCheckAlt(plan.optometry)}
+                          draggable="false"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 完整 8 欄價目總覽（原生 <details> 保留全表靜態 DOM 與 SEO 語意） */}
+          <details class="fee-full-catalog site-container">
+            <summary class="fee-full-catalog-summary">
+              {isCn ? "展开全部 8 项激光 / ICL 收费完整一览表" : "展開全部 8 項激光 / ICL 收費完整一覽表"}
+            </summary>
+            <div class="fee-full-catalog-body">
+              <table class="custom-comparison-table fee-full-table">
+                <caption class="sr-only">
+                  {isCn ? "激光及 ICL 矫视收费详情（香港价钱）" : "激光及 ICL 矯視收費詳情（香港價錢）"}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" set:html={fee.table1.originNote} />
+                    <th scope="col" set:html={fee.table1.headers.pro1Care} />
+                    <th scope="col" set:html={fee.table1.headers.pro1} />
+                    <th scope="col" set:html={fee.table1.headers.pro2Care} />
+                    <th scope="col" set:html={fee.table1.headers.pro2} />
+                    <th scope="col" set:html={fee.table1.headers.iclV4c} />
+                    <th scope="col" set:html={fee.table1.headers.iclV5} />
+                    <th scope="col" set:html={fee.table1.headers.smile} />
+                    <th scope="col" set:html={fee.table1.headers.lasik} />
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{fee.table1.rows.priceTitle}</td>
+                    <td set:html={withInteractiveFootnotes(fee.table1.rows.pro1CarePrice, lang)} />
+                    <td set:html={withInteractiveFootnotes(fee.table1.rows.pro1Price, lang)} />
+                    <td set:html={withInteractiveFootnotes(fee.table1.rows.pro2CarePrice, lang)} />
+                    <td set:html={withInteractiveFootnotes(fee.table1.rows.pro2Price, lang)} />
+                    <td set:html={withInteractiveFootnotes(fee.table1.rows.iclV4cPrice, lang)} />
+                    <td set:html={withInteractiveFootnotes(fee.table1.rows.iclV5Price, lang)} />
+                    <td set:html={withInteractiveFootnotes(fee.table1.rows.smilePrice, lang)} />
+                    <td set:html={withInteractiveFootnotes(fee.table1.rows.lasikPrice, lang)} />
+                  </tr>
+                  <tr>
+                    <td set:html={fee.table1.rows.examTitle} />
+                    <td>{fee.table1.rows.examPrice100}</td>
+                    <td>{fee.table1.rows.examPrice100}</td>
+                    <td>{fee.table1.rows.examPrice100}</td>
+                    <td>{fee.table1.rows.examPrice100}</td>
+                    <td>{fee.table1.rows.examPrice500}</td>
+                    <td>{fee.table1.rows.examPrice500}</td>
+                    <td>{fee.table1.rows.examPrice100}</td>
+                    <td>{fee.table1.rows.examPrice100}</td>
+                  </tr>
+                  <tr>
+                    <td set:html={fee.table1.rows.hydrationTitle} />
+                    <td>{fee.table1.rows.hydrationTimes}</td>
+                    <td>{fee.table1.rows.hydrationTimes}</td>
+                    <td>{fee.table1.rows.hydrationTimes}</td>
+                    <td>{fee.table1.rows.hydrationTimes}</td>
+                    <td>
+                      <img src={errorIcon} width="26" height="26" alt={excludeAlt} title={excludeAlt} draggable="false" loading="lazy" decoding="async" />
+                    </td>
+                    <td>
+                      <img src={errorIcon} width="26" height="26" alt={excludeAlt} title={excludeAlt} draggable="false" loading="lazy" decoding="async" />
+                    </td>
+                    <td>{fee.table1.rows.hydrationTimes}</td>
+                    <td>{fee.table1.rows.hydrationTimes}</td>
+                  </tr>
+                  <tr>
+                    <td set:html={fee.table1.rows.iplTitle} />
+                    <td>{fee.table1.rows.iplTimes}</td>
+                    <td>
+                      <img src={errorIcon} width="26" height="26" alt={excludeAlt} title={excludeAlt} draggable="false" loading="lazy" decoding="async" />
+                    </td>
+                    <td>{fee.table1.rows.iplTimes}</td>
+                    <td>
+                      <img src={errorIcon} width="26" height="26" alt={excludeAlt} title={excludeAlt} draggable="false" loading="lazy" decoding="async" />
+                    </td>
+                    <td>
+                      <img src={errorIcon} width="26" height="26" alt={excludeAlt} title={excludeAlt} draggable="false" loading="lazy" decoding="async" />
+                    </td>
+                    <td>
+                      <img src={errorIcon} width="26" height="26" alt={excludeAlt} title={excludeAlt} draggable="false" loading="lazy" decoding="async" />
+                    </td>
+                    <td>
+                      <img src={errorIcon} width="26" height="26" alt={excludeAlt} title={excludeAlt} draggable="false" loading="lazy" decoding="async" />
+                    </td>
+                    <td>
+                      <img src={errorIcon} width="26" height="26" alt={excludeAlt} title={excludeAlt} draggable="false" loading="lazy" decoding="async" />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td set:html={fee.table1.rows.doctorExamTitle} />
+                    {Array.from({ length: 8 }).map(() => (
+                      <td>
+                        <img src={successIcon} width="26" height="26" alt={includeAlt} title={includeAlt} draggable="false" loading="lazy" decoding="async" />
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td>
+                      <span set:html={fee.table1.rows.followupTitle} />
+                      <br />
+                      <span class="text-[#6d6e71] text-xs font-normal">
+                        {fee.table1.rows.followupDoctorNote}
+                      </span>
+                    </td>
+                    <td><span set:html={withInteractiveFootnotes(fee.table1.rows.followupTimes5, lang)} /></td>
+                    <td><span set:html={withInteractiveFootnotes(fee.table1.rows.followupTimes3, lang)} /></td>
+                    <td><span set:html={withInteractiveFootnotes(fee.table1.rows.followupTimes5, lang)} /></td>
+                    <td><span set:html={withInteractiveFootnotes(fee.table1.rows.followupTimes3, lang)} /></td>
+                    <td><span set:html={withInteractiveFootnotes(fee.table1.rows.followupTimes6Icl, lang)} /></td>
+                    <td><span set:html={withInteractiveFootnotes(fee.table1.rows.followupTimes6Icl, lang)} /></td>
+                    <td><span set:html={withInteractiveFootnotes(fee.table1.rows.followupTimes3, lang)} /></td>
+                    <td><span set:html={withInteractiveFootnotes(fee.table1.rows.followupTimes3, lang)} /></td>
+                  </tr>
+                  <tr>
+                    <td>{fee.table1.rows.enhancementTitle}</td>
+                    <td><img src={successIcon} width="26" height="26" alt={includeAlt} title={includeAlt} draggable="false" loading="lazy" decoding="async" /></td>
+                    <td><img src={successIcon} width="26" height="26" alt={includeAlt} title={includeAlt} draggable="false" loading="lazy" decoding="async" /></td>
+                    <td><img src={successIcon} width="26" height="26" alt={includeAlt} title={includeAlt} draggable="false" loading="lazy" decoding="async" /></td>
+                    <td><img src={successIcon} width="26" height="26" alt={includeAlt} title={includeAlt} draggable="false" loading="lazy" decoding="async" /></td>
+                    <td><img src={errorIcon} width="26" height="26" alt={excludeAlt} title={excludeAlt} draggable="false" loading="lazy" decoding="async" /></td>
+                    <td><img src={errorIcon} width="26" height="26" alt={excludeAlt} title={excludeAlt} draggable="false" loading="lazy" decoding="async" /></td>
+                    <td><img src={successIcon} width="26" height="26" alt={includeAlt} title={includeAlt} draggable="false" loading="lazy" decoding="async" /></td>
+                    <td><img src={successIcon} width="26" height="26" alt={includeAlt} title={includeAlt} draggable="false" loading="lazy" decoding="async" /></td>
+                  </tr>
+                  <tr>
+                    <td set:html={fee.table1.rows.optometryTitle} />
+                    {Array.from({ length: 8 }).map(() => (
+                      <td>
+                        <img src={successIcon} width="26" height="26" alt={includeAlt} title={includeAlt} draggable="false" loading="lazy" decoding="async" />
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        {/* 獨立板塊：SMILE XTRA 角膜膠原交聯術 */}
+        <div class="smile-xtra-section site-container">
+          <div class="smile-xtra-box">
+            <div class="smile-xtra-header">
+              <span
+                class="smile-xtra-title"
+                data-badge={isCn ? "额外项目" : "額外項目"}
+                set:html={fee.table1.rows.smileXtraTitle}
+              />
+            </div>
+            <div class="smile-xtra-sub">
+              <div>{fee.table1.rows.singleEye}</div>
+              <div>{fee.table1.rows.bothEyes}</div>
+            </div>
+            <div class="smile-xtra-prices">
+              <div>{fee.table1.rows.xtraSinglePrice}</div>
+              <div>{fee.table1.rows.xtraBothPrice}</div>
+            </div>
+          </div>
+        </div>
+
+        {/* 後半區：老花矯視 Bowtie 式 Tab 切換（嚴格沿用 CLEAR-Vision、LBV、ICL V6 表格與原色） */}
+        <section
+          id="table2"
+          class="smilepro-difference smilepro-difference-two scroll-mt-20 md:scroll-mt-32"
+          aria-labelledby="presbyopia-fee-title"
+        >
+          <div class="site-container">
+            <h2 id="presbyopia-fee-title" class="clear-title text-center font-black tracking-wider text-primary">
+              {fee.table2.title}
+            </h2>
+
+            <div class="presby-tabs-wrap" id="presby-tabs-wrap">
+              <div class="presby-tabs-nav" role="tablist" aria-label={fee.table2.title}>
+                <button
+                  type="button"
+                  role="tab"
+                  id="presby-tab-clear"
+                  aria-selected="true"
+                  aria-controls="presby-panel-clear"
+                  data-presby-tab="clear-vision"
+                  class="presby-tab-btn presby-tab-clear"
+                >
+                  <span class="presby-tab-name">CMER CLEAR-Vision</span>
+                  <span class="presby-tab-sub">{isCn ? "人工晶体置换术" : "人工晶體置換術"}</span>
+                  <span class="presby-tab-badge">{isCn ? "单眼 HK$25,000 起" : "單眼 HK$25,000 起"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  id="presby-tab-lbv"
+                  aria-selected="false"
+                  aria-controls="presby-panel-lbv"
+                  data-presby-tab="lbv"
+                  tabindex="-1"
+                  class="presby-tab-btn presby-tab-lbv"
+                >
+                  <span class="presby-tab-name">Presbyond LBV</span>
+                  <span class="presby-tab-sub">{isCn ? "视觉融合老花激光" : "視覺融合老花激光"}</span>
+                  <span class="presby-tab-badge">HK$48,000※</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  id="presby-tab-viva"
+                  aria-selected="false"
+                  aria-controls="presby-panel-viva"
+                  data-presby-tab="icl-viva"
+                  tabindex="-1"
+                  class="presby-tab-btn presby-tab-viva"
+                >
+                  <span class="presby-tab-name">ICL Viva V6</span>
+                  <span class="presby-tab-sub">{isCn ? "植入式隐形眼镜" : "植入式隱形眼鏡"}</span>
+                  <span class="presby-tab-badge">HK$80,000</span>
+                </button>
+              </div>
+
+              <div class="presby-tab-panels">
+                {/* Tab Panel 1: CMER CLEAR-Vision */}
+                <div
+                  role="tabpanel"
+                  id="presby-panel-clear"
+                  aria-labelledby="presby-tab-clear"
+                  data-presby-panel="clear-vision"
+                  class="presby-tab-panel is-active"
+                >
+                  <table class="table table-clear custom-comparison-table presby-table">
+                    <caption class="sr-only">
+                      {isCn
+                        ? "老花矫视 - CMER CLEAR-Vision 人工晶体置换术收费"
+                        : "老花矯視 - CMER CLEAR-Vision 人工晶體置換術收費"}
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" set:html={fee.table1.originNote} />
+                        <th scope="colgroup" colspan="2" class="tablePink">
+                          <h3 set:html={fee.table2.cmerClear.title} />
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="clear-head-tr">
+                        <td class="clear-head"></td>
+                        <td class="clear-head bg-clear-head">{fee.table2.cmerClear.noAstigmatism}</td>
+                        <td class="clear-head bg-clear-head">{fee.table2.cmerClear.withAstigmatism}</td>
+                      </tr>
+                      <tr>
+                        <td set:html={fee.table2.cmerClear.singleFocalTitle} />
+                        <td class="bg-clear-body fee-price-cell">{fee.table2.cmerClear.singleFocalPriceNoAst}</td>
+                        <td class="bg-clear-body fee-price-cell">{fee.table2.cmerClear.singleFocalPriceAst}</td>
+                      </tr>
+                      <tr>
+                        <td set:html={fee.table2.cmerClear.multiFocalTitle} />
+                        <td class="bg-clear-body fee-price-cell">{fee.table2.cmerClear.multiFocalPriceNoAst}</td>
+                        <td class="bg-clear-body fee-price-cell">{fee.table2.cmerClear.multiFocalPriceAst}</td>
+                      </tr>
+                      <tr>
+                        <td set:html={fee.table2.cmerClear.examTitle} />
+                        <td colspan="2" class="bg-clear-body fee-price-cell">{fee.table2.cmerClear.examPrice}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Tab Panel 2: Presbyond LBV */}
+                <div
+                  role="tabpanel"
+                  id="presby-panel-lbv"
+                  aria-labelledby="presby-tab-lbv"
+                  data-presby-panel="lbv"
+                  class="presby-tab-panel"
+                >
+                  <table class="table custom-comparison-table presby-table">
+                    <caption class="sr-only">
+                      {isCn
+                        ? "老花矫视 - Presbyond LBV 视觉融合老花激光手术收费"
+                        : "老花矯視 - Presbyond LBV 視覺融合老花激光手術收費"}
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" set:html={fee.table1.originNote} />
+                        <th scope="colgroup" colspan="2" class="bg-lbv-head">
+                          <h3 set:html={fee.table2.lbv.title} />
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td set:html={fee.table2.lbv.priceTitle} />
+                        <td
+                          class="bg-lbv-body fee-price-cell"
+                          set:html={withInteractiveFootnotes(fee.table2.lbv.priceStandard, lang)}
+                        />
+                        <td
+                          class="bg-lbv-body bl-d0d0d0 fee-price-cell fee-eps-cell"
+                          set:html={withInteractiveFootnotes(fee.table2.lbv.priceEps, lang)}
+                        />
+                      </tr>
+                      <tr>
+                        <td set:html={fee.table2.lbv.examTitle} />
+                        <td colspan="2" class="bg-lbv-body fee-price-cell">{fee.table2.lbv.examPrice}</td>
+                      </tr>
+                      <tr>
+                        <td set:html={fee.table2.lbv.hydrationTitle} />
+                        <td colspan="2" class="bg-lbv-body">{fee.table2.lbv.hydrationTimes}</td>
+                      </tr>
+                      <tr>
+                        <td set:html={fee.table2.lbv.iplTitle} />
+                        <td colspan="2" class="bg-lbv-body">{fee.table2.lbv.iplTimes}</td>
+                      </tr>
+                      <tr>
+                        <td set:html={fee.table2.lbv.doctorExamTitle} />
+                        <td colspan="2" class="bg-lbv-body">
+                          <img src={successIcon} width="26" height="26" alt={includeAlt} title={includeAlt} draggable="false" loading="lazy" decoding="async" />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <span set:html={fee.table2.lbv.followupTitle} />
+                          <br />
+                          <span class="text-[#6d6e71] text-xs font-normal">
+                            {fee.table2.lbv.followupDoctorNote}
+                          </span>
+                        </td>
+                        <td
+                          colspan="2"
+                          class="bg-lbv-body"
+                          set:html={withInteractiveFootnotes(fee.table2.lbv.followupTimes, lang)}
+                        />
+                      </tr>
+                      <tr>
+                        <td>{fee.table2.lbv.enhancementTitle}</td>
+                        <td colspan="2" class="bg-lbv-body">
+                          <img src={successIcon} width="26" height="26" alt={includeAlt} title={includeAlt} draggable="false" loading="lazy" decoding="async" />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td set:html={fee.table2.lbv.optometryTitle} />
+                        <td colspan="2" class="bg-lbv-body">
+                          <img src={successIcon} width="26" height="26" alt={includeAlt} title={includeAlt} draggable="false" loading="lazy" decoding="async" />
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Tab Panel 3: ICL Viva V6 */}
+                <div
+                  role="tabpanel"
+                  id="presby-panel-viva"
+                  aria-labelledby="presby-tab-viva"
+                  data-presby-panel="icl-viva"
+                  class="presby-tab-panel"
+                >
+                  <table class="table custom-comparison-table custom-table-extro presby-table">
+                    <caption class="sr-only">
+                      {isCn
+                        ? "老花矫视 - ICL Viva V6 植入式隐形眼镜收费"
+                        : "老花矯視 - ICL Viva V6 植入式隱形眼鏡收費"}
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" set:html={fee.table1.originNote} />
+                        <th scope="colgroup" class="bg-icl-head">
+                          <h3 set:html={fee.table2.iclViva.title} />
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td set:html={fee.table2.iclViva.priceTitle} />
+                        <td class="bg-icl-body fee-price-cell">{fee.table2.iclViva.price}</td>
+                      </tr>
+                      <tr>
+                        <td set:html={fee.table2.iclViva.examTitle} />
+                        <td class="bg-icl-body fee-price-cell">{fee.table2.iclViva.examPrice}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="presby-show-all-row">
+                <button
+                  type="button"
+                  class="presby-show-all-btn"
+                  id="presby-show-all-btn"
+                  aria-pressed="false"
+                >
+                  {isCn ? "展开同时查看全部 3 款老花方案" : "展開同時查看全部 3 款老花方案"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* WhatsApp 總轉化預約按鈕 (W-14 追蹤代碼) */}
+        <div class="fee-cta-wrap site-container">
+          <a
+            class="meal-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            href={fee.cta.whatsappUrl}
+            title={fee.cta.btnText}
+            data-cta="fee-whatsapp"
+            data-gtm-cta="whatsapp-w-14"
+          >
+            {fee.cta.btnText}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="30"
+              height="29"
+              viewBox="0 0 30 29"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3.19922 26.0597L25.8278 3.43115"
+                stroke="white"
+                stroke-width="5.4"
+                stroke-linecap="round"
+              />
+              <path
+                d="M6.49609 2.71118H26.5987V22.1512"
+                stroke="white"
+                stroke-width="4.86"
+                stroke-linecap="round"
+              />
+            </svg>
+          </a>
+        </div>
+
+        {/* 底部註釋與細則說明（100% 保留官方原始文案與符號對照） */}
+        <div class="ellipse_explain_bg">
+          <div class="ellipse_explain site-container">
+            <p class="fee-fn-lead">{fee.footnotes.text1}</p>
+            <ul class="fee-fn-list">
+              <li>
+                <span class="fn-mark">^</span>
+                <span class="fn-body">
+                  {fee.footnotes.text2}<br />
+                  {fee.footnotes.text2_1}{fee.footnotes.text2_2}
+                </span>
+              </li>
+              <li>
+                <span class="fn-mark">*</span>
+                <span class="fn-body">{fee.footnotes.text2_3}</span>
+              </li>
+              <li>
+                <span class="fn-mark">^^</span>
+                <span class="fn-body">
+                  {fee.footnotes.text3}<br />
+                  {fee.footnotes.text3_1}{fee.footnotes.text3_2}
+                </span>
+              </li>
+              <li>
+                <span class="fn-mark">#</span>
+                <span class="fn-body">{fee.footnotes.text3_3}</span>
+              </li>
+              <li>
+                <span class="fn-mark">##</span>
+                <span class="fn-body">{fee.footnotes.text3_4}</span>
+              </li>
+              <li>
+                <span class="fn-mark">※</span>
+                <span class="fn-body">{fee.footnotes.text3_5}</span>
+              </li>
+              <li>
+                <span class="fn-mark">//</span>
+                <span class="fn-body">{fee.footnotes.text3_6}</span>
+              </li>
+              <li>
+                <span class="fn-mark">###</span>
+                <span class="fn-body">{fee.footnotes.text3_7}</span>
+              </li>
+            </ul>
+            <div class="fee-fn-extra">
+              <p>{fee.footnotes.text4}</p>
+              <p>{fee.footnotes.text5}</p>
+              <p>{fee.footnotes.text6}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* 共用條款細則浮層：PC Hover/Focus 即時顯示，移動端點擊切換 */}
+    <div class="fee-fn-popover" id="fee-fn-popover" role="tooltip" hidden>
+      <div class="fee-fn-popover-head">
+        <span class="fee-fn-popover-mark" id="fee-fn-popover-mark" />
+        <span class="fee-fn-popover-label">
+          {isCn ? "条款与细则说明" : "條款與細則說明"}
+        </span>
+        <button
+          type="button"
+          class="fee-fn-popover-close"
+          id="fee-fn-popover-close"
+          aria-label={isCn ? "关闭说明" : "關閉說明"}
+        >
+          ×
+        </button>
+      </div>
+      <p class="fee-fn-popover-body" id="fee-fn-popover-body" />
+    </div>
+  </div>
+
+  <script
+    type="application/json"
+    id="fee-compare-payload"
+    is:inline
+    set:html={JSON.stringify(comparePayload)}
+  />
+
+  <script>
+    interface ClientComparePlan {
+      id: string;
+      selectLabel: string;
+      accentColor: string;
+      bodyBg: string;
+      priceMainHtml: string;
+      priceSubHtml: string;
+      examPrice: string;
+      hydration: string | boolean;
+      ipl: string | boolean;
+      doctorExam: boolean;
+      followupHtml: string;
+      enhancement: boolean;
+      optometry: boolean;
+      detailUrl: string;
+      whatsappUrl: string;
+      whatsappCta: string;
+    }
+
+    interface ClientComparePreset {
+      id: string;
+      planIds: [string, string, string];
+    }
+
+    interface ClientPayload {
+      plans: ClientComparePlan[];
+      presets: ClientComparePreset[];
+      footnotes: Record<string, string>;
+      labels: {
+        included: string;
+        excluded: string;
+        showAllPresby: string;
+        collapsePresby: string;
+      };
+      icons: {
+        success: string;
+        error: string;
+      };
+    }
+
+    function initFeePage() {
+      const payloadEl = document.getElementById("fee-compare-payload");
+      const compareSection = document.getElementById("compare");
+      const feeRoot = document.querySelector<HTMLElement>(".fee");
+      if (!payloadEl || !compareSection || !feeRoot || feeRoot.dataset.feeBound === "true") return;
+      feeRoot.dataset.feeBound = "true";
+
+      const payload = JSON.parse(payloadEl.textContent || "{}") as ClientPayload;
+      const planMap = new Map<string, ClientComparePlan>(
+        payload.plans.map((p) => [p.id, p])
+      );
+
+      const stickyBar = document.getElementById("fee-compare-sticky");
+      const sentinel = compareSection.querySelector<HTMLElement>(".fee-compare-sentinel");
+      const headerEl = document.getElementById("site-header");
+      const rowsContainer = document.getElementById("fee-compare-rows");
+      const diffToggleBtn = document.getElementById("fee-diff-toggle") as HTMLButtonElement | null;
+
+      // 1. 動態同步頂部導航高度，Sticky 價錢置頂列零縫隙貼合
+      const syncStickyTop = () => {
+        const h = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 70;
+        document.documentElement.style.setProperty("--fee-sticky-top", `${h}px`);
+      };
+      syncStickyTop();
+      if ("ResizeObserver" in window && headerEl) {
+        const ro = new ResizeObserver(syncStickyTop);
+        ro.observe(headerEl);
+      }
+      window.addEventListener("scroll", syncStickyTop, { passive: true });
+
+      if (sentinel && stickyBar && "IntersectionObserver" in window) {
+        const stickyObs = new IntersectionObserver(
+          (entries) => {
+            const topOut = entries[0] ? !entries[0].isIntersecting : false;
+            stickyBar.classList.toggle("is-stuck", topOut);
+          },
+          { threshold: 0 }
+        );
+        stickyObs.observe(sentinel);
+      }
+
+      // 2. Dropdown 對比與自動差異凸顯
+      const selects = Array.from(
+        compareSection.querySelectorAll<HTMLSelectElement>("select[data-col-select]")
+      );
+      const presetBtns = Array.from(
+        compareSection.querySelectorAll<HTMLButtonElement>("button[data-preset-id]")
+      );
+
+      let selectedIds: [string, string, string] = [
+        selects[0]?.value || "pro2-care",
+        selects[1]?.value || "pro2",
+        selects[2]?.value || "pro1-care",
+      ];
+
+      const renderCheckCell = (cellEl: HTMLElement, value: string | boolean) => {
+        if (typeof value === "string") {
+          cellEl.textContent = value;
+          return;
+        }
+        const img = document.createElement("img");
+        img.src = value ? payload.icons.success : payload.icons.error;
+        img.width = 26;
+        img.height = 26;
+        const alt = value ? payload.labels.included : payload.labels.excluded;
+        img.alt = alt;
+        img.title = alt;
+        img.draggable = false;
+        cellEl.replaceChildren(img);
+      };
+
+      const renderColumn = (colIdx: number, planId: string) => {
+        const plan = planMap.get(planId);
+        if (!plan) return;
+
+        const colHead = compareSection.querySelector<HTMLElement>(
+          `.fee-compare-col-head[data-col="${colIdx}"]`
+        );
+        if (colHead) {
+          colHead.style.setProperty("--col-accent", plan.accentColor);
+          colHead.style.setProperty("--col-bg", plan.bodyBg);
+        }
+
+        const priceMain = compareSection.querySelector<HTMLElement>(
+          `[data-price-main="${colIdx}"]`
+        );
+        if (priceMain) priceMain.innerHTML = plan.priceMainHtml;
+
+        const priceSub = compareSection.querySelector<HTMLElement>(
+          `[data-price-sub="${colIdx}"]`
+        );
+        if (priceSub) priceSub.innerHTML = plan.priceSubHtml;
+
+        const bookBtn = compareSection.querySelector<HTMLAnchorElement>(
+          `[data-col-book="${colIdx}"]`
+        );
+        if (bookBtn) {
+          bookBtn.href = plan.whatsappUrl;
+          bookBtn.setAttribute("data-gtm-cta", plan.whatsappCta);
+        }
+
+        const detailLink = compareSection.querySelector<HTMLAnchorElement>(
+          `[data-col-detail="${colIdx}"]`
+        );
+        if (detailLink) {
+          detailLink.href = plan.detailUrl;
+        }
+
+        const rowCells = compareSection.querySelectorAll<HTMLElement>(
+          `.fee-row-cell[data-col="${colIdx}"]`
+        );
+        rowCells.forEach((cell) => {
+          cell.style.setProperty("--col-bg", plan.bodyBg);
+          const field = cell.dataset.rowField as keyof ClientComparePlan | undefined;
+          if (!field) return;
+
+          if (field === "examPrice") {
+            cell.textContent = plan.examPrice;
+          } else if (field === "hydration") {
+            renderCheckCell(cell, plan.hydration);
+          } else if (field === "ipl") {
+            renderCheckCell(cell, plan.ipl);
+          } else if (field === "doctorExam") {
+            renderCheckCell(cell, plan.doctorExam);
+          } else if (field === "followupHtml") {
+            cell.innerHTML = `<span class="fee-cell-inline">${plan.followupHtml}</span>`;
+          } else if (field === "enhancement") {
+            renderCheckCell(cell, plan.enhancement);
+          } else if (field === "optometry") {
+            renderCheckCell(cell, plan.optometry);
+          }
+        });
+      };
+
+      const getCompareKeyAndScore = (plan: ClientComparePlan, field: string) => {
+        if (field === "examPrice") {
+          const num = Number((plan.examPrice.match(/\d+/) || ["0"])[0]);
+          return { key: plan.examPrice, score: -num };
+        }
+        if (field === "hydration" || field === "ipl") {
+          const val = plan[field];
+          return {
+            key: typeof val === "string" ? val : String(val),
+            score: typeof val === "string" ? 1 : 0,
+          };
+        }
+        if (field === "doctorExam" || field === "enhancement" || field === "optometry") {
+          const val = plan[field];
+          return { key: String(val), score: val ? 1 : 0 };
+        }
+        if (field === "followupHtml") {
+          const count = Number((plan.followupHtml.match(/(\d+)/) || ["0"])[1]);
+          return { key: String(count), score: count };
+        }
+        return { key: "", score: 0 };
+      };
+
+      // 依當前顯示欄位（Mobile 2 欄、PC 3 欄）自動判別差異列並標出最高分/優選項
+      const syncDiffHighlights = () => {
+        if (!rowsContainer) return;
+        const activeCols = window.innerWidth >= 992 ? [0, 1, 2] : [0, 1];
+        const activePlans = activeCols.map((c) => planMap.get(selectedIds[c])).filter(Boolean) as ClientComparePlan[];
+        const rowEls = rowsContainer.querySelectorAll<HTMLElement>("[data-compare-row]");
+
+        rowEls.forEach((rowEl) => {
+          const field = rowEl.dataset.compareRow || "";
+          const parsed = activePlans.map((p) => getCompareKeyAndScore(p, field));
+          const uniqueKeys = new Set(parsed.map((x) => x.key));
+          const isDiff = uniqueKeys.size > 1;
+          rowEl.classList.toggle("is-diff", isDiff);
+
+          const maxScore = Math.max(...parsed.map((x) => x.score));
+          activeCols.forEach((colIdx, idx) => {
+            const cell = rowEl.querySelector<HTMLElement>(`.fee-row-cell[data-col="${colIdx}"]`);
+            if (!cell) return;
+            const isStandout = isDiff && parsed[idx] !== undefined && parsed[idx].score === maxScore;
+            cell.classList.toggle("is-standout", isStandout);
+          });
+        });
+      };
+
+      const syncPresetHighlight = () => {
+        presetBtns.forEach((btn) => {
+          const preset = payload.presets.find((p) => p.id === btn.dataset.presetId);
+          if (!preset) return;
+          const isMatch =
+            preset.planIds[0] === selectedIds[0] &&
+            preset.planIds[1] === selectedIds[1] &&
+            (window.innerWidth < 992 || preset.planIds[2] === selectedIds[2]);
+          btn.classList.toggle("is-active", isMatch);
+        });
+      };
+
+      const applyCompareIds = (nextIds: [string, string, string]) => {
+        selectedIds = nextIds;
+        selects.forEach((sel, idx) => {
+          const nextVal = nextIds[idx];
+          if (nextVal && planMap.has(nextVal)) {
+            sel.value = nextVal;
+            renderColumn(idx, nextVal);
+          }
+        });
+        syncDiffHighlights();
+        syncPresetHighlight();
+      };
+
+      const urlCompare = new URLSearchParams(window.location.search).get("compare");
+      if (urlCompare) {
+        const parts = urlCompare.split(",").map((s) => s.trim()).filter((id) => planMap.has(id));
+        if (parts.length > 0) {
+          applyCompareIds([
+            parts[0] || selectedIds[0],
+            parts[1] || selectedIds[1],
+            parts[2] || selectedIds[2],
+          ]);
+        }
+      } else {
+        syncDiffHighlights();
+      }
+
+      selects.forEach((sel, idx) => {
+        sel.addEventListener("change", () => {
+          selectedIds[idx] = sel.value;
+          renderColumn(idx, sel.value);
+          syncDiffHighlights();
+          syncPresetHighlight();
+        });
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const preset = payload.presets.find((p) => p.id === btn.dataset.presetId);
+          if (preset) applyCompareIds([...preset.planIds]);
+        });
+      });
+
+      diffToggleBtn?.addEventListener("click", () => {
+        if (!rowsContainer) return;
+        const nextOnly = diffToggleBtn.getAttribute("aria-pressed") !== "true";
+        diffToggleBtn.setAttribute("aria-pressed", nextOnly ? "true" : "false");
+        rowsContainer.classList.toggle("is-diff-only", nextOnly);
+      });
+
+      window.addEventListener(
+        "resize",
+        () => {
+          syncStickyTop();
+          syncDiffHighlights();
+          syncPresetHighlight();
+        },
+        { passive: true }
+      );
+
+      // 3. 條款符號浮層（PC Hover/Focus 即時提示；移動端點擊展開）
+      const popover = document.getElementById("fee-fn-popover");
+      const popMark = document.getElementById("fee-fn-popover-mark");
+      const popBody = document.getElementById("fee-fn-popover-body");
+      const popClose = document.getElementById("fee-fn-popover-close");
+
+      if (popover && popMark && popBody) {
+        let activeTrigger: HTMLElement | null = null;
+        let hideTimer: number | null = null;
+        let openedByEvent: "hover" | "focus" | "click" | "" = "";
+        let lastOpenTime = 0;
+        const headerEl = document.getElementById("site-header");
+
+        const clearHideTimer = () => {
+          if (hideTimer !== null) {
+            window.clearTimeout(hideTimer);
+            hideTimer = null;
+          }
+        };
+
+        const hidePopover = () => {
+          clearHideTimer();
+          popover.hidden = true;
+          openedByEvent = "";
+          if (activeTrigger) {
+            activeTrigger.setAttribute("aria-expanded", "false");
+            activeTrigger = null;
+          }
+        };
+
+        const positionPopover = (trigger: HTMLElement) => {
+          const rect = trigger.getBoundingClientRect();
+          popover.hidden = false;
+          const popRect = popover.getBoundingClientRect();
+          const pad = 12;
+          const bottomSafe = window.innerWidth < 992 ? 72 : pad;
+          const topSafe = (headerEl?.getBoundingClientRect().bottom ?? 56) + 6;
+          const left = Math.min(
+            Math.max(pad, rect.left + rect.width / 2 - popRect.width / 2),
+            window.innerWidth - popRect.width - pad
+          );
+          const spaceBelow = window.innerHeight - rect.bottom - bottomSafe;
+          let top =
+            spaceBelow >= popRect.height + 10 || rect.top < topSafe + popRect.height + 10
+              ? rect.bottom + 8
+              : rect.top - popRect.height - 8;
+          const maxTop = Math.max(pad, window.innerHeight - popRect.height - bottomSafe);
+          top = Math.min(Math.max(topSafe, top), maxTop);
+
+          popover.style.left = `${Math.round(left)}px`;
+          popover.style.top = `${Math.round(top)}px`;
+        };
+
+        const openPopover = (trigger: HTMLElement, source: "hover" | "focus" | "click") => {
+          clearHideTimer();
+          const key = trigger.dataset.fnTrigger;
+          const text = key ? payload.footnotes[key] : "";
+          if (!key || !text) return;
+
+          const switching = activeTrigger !== trigger || popover.hidden;
+          if (switching) {
+            lastOpenTime = Date.now();
+            openedByEvent = source;
+          } else if (source === "click") {
+            openedByEvent = "click";
+          }
+
+          if (activeTrigger && activeTrigger !== trigger) {
+            activeTrigger.setAttribute("aria-expanded", "false");
+          }
+          activeTrigger = trigger;
+          activeTrigger.setAttribute("aria-expanded", "true");
+          popMark.textContent = key;
+          popBody.textContent = text;
+          positionPopover(trigger);
+        };
+
+        const scheduleHide = () => {
+          clearHideTimer();
+          hideTimer = window.setTimeout(hidePopover, 180);
+        };
+
+        feeRoot.addEventListener("pointerover", (e) => {
+          if ((e as PointerEvent).pointerType === "touch") return;
+          const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-fn-trigger]");
+          if (btn) openPopover(btn, "hover");
+        });
+
+        feeRoot.addEventListener("pointerout", (e) => {
+          if ((e as PointerEvent).pointerType === "touch") return;
+          const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-fn-trigger]");
+          if (btn && !popover.contains(e.relatedTarget as Node | null) && openedByEvent !== "click") {
+            scheduleHide();
+          }
+        });
+
+        popover.addEventListener("mouseenter", clearHideTimer);
+        popover.addEventListener("mouseleave", () => {
+          if (openedByEvent !== "click") scheduleHide();
+        });
+
+        feeRoot.addEventListener("focusin", (e) => {
+          const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-fn-trigger]");
+          if (btn) openPopover(btn, "focus");
+        });
+
+        feeRoot.addEventListener("focusout", (e) => {
+          const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-fn-trigger]");
+          if (
+            btn &&
+            openedByEvent === "focus" &&
+            !popover.contains(e.relatedTarget as Node | null)
+          ) {
+            scheduleHide();
+          }
+        });
+
+        feeRoot.addEventListener("click", (e) => {
+          const target = e.target as HTMLElement | null;
+          const btn = target?.closest<HTMLElement>("[data-fn-trigger]");
+          if (btn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const elapsed = Date.now() - lastOpenTime;
+            if (activeTrigger === btn && !popover.hidden && openedByEvent === "click" && elapsed > 200) {
+              hidePopover();
+            } else {
+              openPopover(btn, "click");
+            }
+            return;
+          }
+          if (!popover.contains(target)) {
+            hidePopover();
+          }
+        });
+
+        popClose?.addEventListener("click", hidePopover);
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (activeTrigger && !popover.hidden) {
+              const r = activeTrigger.getBoundingClientRect();
+              if (r.bottom < 0 || r.top > window.innerHeight) {
+                hidePopover();
+              } else {
+                positionPopover(activeTrigger);
+              }
+            }
+          },
+          { passive: true }
+        );
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") hidePopover();
+        });
+      }
+
+      // 4. 老花矯視 Bowtie 式 Tab 切換與「同時查看全部」展開切換
+      const presbyWrap = document.getElementById("presby-tabs-wrap");
+      if (presbyWrap) {
+        const tabBtns = Array.from(
+          presbyWrap.querySelectorAll<HTMLButtonElement>("[data-presby-tab]")
+        );
+        const panels = Array.from(
+          presbyWrap.querySelectorAll<HTMLElement>("[data-presby-panel]")
+        );
+        const showAllBtn = document.getElementById("presby-show-all-btn") as HTMLButtonElement | null;
+
+        const setPresbyTab = (tabId: string) => {
+          presbyWrap.classList.remove("is-show-all");
+          if (showAllBtn) {
+            showAllBtn.setAttribute("aria-pressed", "false");
+            showAllBtn.textContent = payload.labels.showAllPresby;
+          }
+          tabBtns.forEach((btn) => {
+            const active = btn.dataset.presbyTab === tabId;
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+            btn.tabIndex = active ? 0 : -1;
+          });
+          panels.forEach((panel) => {
+            panel.classList.toggle("is-active", panel.dataset.presbyPanel === tabId);
+          });
+        };
+
+        tabBtns.forEach((btn, idx) => {
+          btn.addEventListener("click", () => {
+            const tabId = btn.dataset.presbyTab;
+            if (tabId) setPresbyTab(tabId);
+          });
+          btn.addEventListener("keydown", (e) => {
+            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+            e.preventDefault();
+            const nextIdx =
+              e.key === "ArrowRight"
+                ? (idx + 1) % tabBtns.length
+                : (idx - 1 + tabBtns.length) % tabBtns.length;
+            const nextBtn = tabBtns[nextIdx];
+            if (nextBtn?.dataset.presbyTab) {
+              setPresbyTab(nextBtn.dataset.presbyTab);
+              nextBtn.focus();
+            }
+          });
+        });
+
+        showAllBtn?.addEventListener("click", () => {
+          const nextShowAll = !presbyWrap.classList.contains("is-show-all");
+          presbyWrap.classList.toggle("is-show-all", nextShowAll);
+          showAllBtn.setAttribute("aria-pressed", nextShowAll ? "true" : "false");
+          showAllBtn.textContent = nextShowAll
+            ? payload.labels.collapsePresby
+            : payload.labels.showAllPresby;
+        });
+
+        const hash = window.location.hash.replace("#", "");
+        if (hash === "clear-vision" || hash === "lbv" || hash === "icl-viva") {
+          setPresbyTab(hash);
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initFeePage);
+    } else {
+      initFeePage();
+    }
+    document.addEventListener("astro:page-load", initFeePage);
+  </script>
+</BaseLayout>

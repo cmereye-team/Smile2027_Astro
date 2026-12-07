@@ -1,0 +1,1934 @@
+// ==========================================================================
+// 希瑪微笑矯視中心 - 收費詳情頁面樣式表 (Fee Page 2026)
+// 100% 採用原本官方方案對應色號，強化廣告落地頁價格主視覺、差異對比與細則彈窗
+// ==========================================================================
+
+.fee {
+  font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+  // 必須為 clip 而非 hidden，避免截斷內部 position: sticky 價錢置頂列
+  overflow-x: clip;
+  position: relative;
+  width: 100%;
+}
+
+.bt-d0d0d0 {
+  border-top: 1px solid #d0d0d0;
+}
+
+.bl-d0d0d0 {
+  border-left: 1px solid #d0d0d0;
+}
+
+.tablePink {
+  background: #cca9dd !important;
+}
+
+.tablePinkZero {
+  background: #fbf4ff !important;
+}
+
+.clear-title {
+  font-size: 22px;
+  margin-bottom: 20px;
+  text-align: center;
+
+  @media screen and (min-width: 992px) {
+    font-size: 34px;
+    margin-bottom: 36px;
+  }
+}
+
+.clear-head {
+  color: #4570b6 !important;
+  height: 36px !important;
+  font-weight: 700 !important;
+
+  @media screen and (min-width: 992px) {
+    height: 58px !important;
+    font-size: 20px !important;
+  }
+}
+
+.bg-clear-head {
+  background-color: #f5e1ff !important;
+}
+
+.bg-clear-body {
+  background-color: #fbf4ff !important;
+}
+
+.bg-lbv-head {
+  background-color: #f89b03 !important;
+}
+
+.bg-lbv-body {
+  background-color: #fff7e0 !important;
+}
+
+.bg-icl-head {
+  background-color: #a9ddd7 !important;
+}
+
+.bg-icl-body {
+  background-color: #e8fffc !important;
+}
+
+.feeV2-Bg {
+  background: linear-gradient(180deg, #f6fafd 0%, rgba(246, 250, 253, 0) 100%);
+}
+
+// --------------------------------------------------------------------------
+// 1. 頁頂 Hero Banner（沿用既有雙端視覺）
+// --------------------------------------------------------------------------
+@media screen and (max-width: 991px) {
+  .d-none {
+    display: none;
+  }
+
+  .fee-Banner {
+    position: relative;
+    height: 300px;
+    z-index: 3;
+
+    &::after {
+      position: absolute;
+      content: "";
+      width: 20.51vw;
+      height: 28.21vw;
+      background: url("https://static.cmermedical.com.hk/smile/assets/feeV2/fee-Banner-after.avif") no-repeat;
+      background-size: 100% auto;
+      right: -8.72vw;
+      top: 0;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -28px;
+      top: 112px;
+      width: 20.51vw;
+      height: 28.21vw;
+      background: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzgiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA3OCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJtMTUuODgyIDE3LjI1LjAwNi0uMDA1LS4wMzEtLjAzNCAzLjA2MS0yLjc0Ni40MzEuNDhjOS4yMTMtNC4zODUgMjMuMzY4LjMzOCAzMy43NTggMTEuOTIzczEzLjU1IDI2LjE3IDguMTkyIDM0Ljg1MmwuMzcuNDEzLTIuMjE4IDEuOTg5cS0uMzkyLjQxMi0uODIxLjc5NmMtOC43NTMgNy44NS0yNS40MiAzLjU0NC0zNy4yMjQtOS42MThDOS42MDEgNDIuMTM3IDcuMTI4IDI1LjEwMiAxNS44ODIgMTcuMjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM0NTcwYjYiIHN0cm9rZS13aWR0aD0iLjczIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiLz48cGF0aCBkPSJNNjEuOTgzIDYxLjg4MmM4Ljc1NC03Ljg1MSA2LjI4LTI0Ljg4Ni01LjUyNC0zOC4wNDlTMjcuOTg3IDYuMzY1IDE5LjIzMyAxNC4yMTZzLTYuMjggMjQuODg2IDUuNTI1IDM4LjA0OCAyOC40NzEgMTcuNDY5IDM3LjIyNSA5LjYxOFoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzQ1NzBiNiIgc3Ryb2tlLXdpZHRoPSIuNzMiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIvPjxwYXRoIGQ9Ik01OS4wNzQgNTguNjM3YzcuNTYyLTYuNzgyIDUuNDI1LTIxLjQ5Ny00Ljc3My0zMi44NjgtMTAuMTk4LTExLjM3LTI0LjU5NS0xNS4wOS0zMi4xNTYtOC4zMDgtNy41NjIgNi43ODEtNS40MjUgMjEuNDk3IDQuNzczIDMyLjg2N3MyNC41OTQgMTUuMDkgMzIuMTU2IDguMzA5WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNDU3MGI2IiBzdHJva2Utd2lkdGg9Ii43MyIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIi8+PHBhdGggZD0iTTUwLjg4NyA0OC45MDFjLTIuMDkxIDEuNTktNC45MDMgMS43NjUtNy4wNSAxLjQ1OGwtLjIwNy0xLjNjMi4wOTQuMjk2IDQuODAzLjIxMyA2Ljc3Ny0xLjU1OCAyLjQ1Ni0yLjIwMyAyLjEyMi01LjIyMS0uMjY3LTcuODg1LTYuNTEyLTcuMjYxLTEyLjY3OCAyLjE2LTE5LjEwNS01LjAwNi0yLjYxNi0yLjkxNy0yLjg1MS02LjUzOS0uODUtOC43OTJsLTMuMS0zLjQ1Ni44Ni0uNzcyIDMuMDcxIDMuNDI1YzEuOTY1LTEuNDc2IDMuOTQxLTEuMzYgNS45ODgtLjk2M2wuMDcgMS4yNTFjLTIuMjMyLS40MDItMy43NzgtLjQ0NS01LjU3NSAxLjE2Ny0yIDEuNzk0LTEuNzE3IDQuODU3LjM4OCA3LjIwNCA1Ljc3MyA2LjQzNyAxMS44NTQtMy4wOCAxOS4xMzMgNS4wMzggMi45NTggMy4yOTcgMi45MzMgNy4wMzguNzI4IDkuNDE3bDMuMSAzLjQ1Ni0uODYuNzcxeiIgZmlsbD0iIzQ1NzBiNiIvPjwvc3ZnPg==") no-repeat;
+    }
+
+    .fee-Banner-Box {
+      padding-top: 9.74vw;
+
+      .fee-Banner-Box-Title {
+        padding-left: 8.21vw;
+
+        span {
+          margin-bottom: 0;
+          text-align: left;
+          color: #4570b6;
+          font-family: "Poppins", sans-serif;
+          font-size: 11.66vw;
+          font-weight: 700;
+          line-height: 109.4%;
+        }
+
+        h1 {
+          color: #4570b6;
+          font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+          font-size: 6.29vw;
+          font-weight: 400;
+          line-height: 109.4%;
+        }
+
+        p {
+          margin-top: 23.08vw;
+          height: 11.28vw;
+
+          a {
+            color: #6d6e71;
+            font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+            font-size: 3.08vw;
+            font-weight: 500;
+            line-height: 362.5%;
+            letter-spacing: 0.09vw;
+          }
+
+          & > a:last-child {
+            color: #4570b6;
+          }
+        }
+      }
+    }
+  }
+
+  .fee-img {
+    background: url("https://static.cmermedical.com.hk/smile/assets/feeV2/fee-banner-m-v1.webp") no-repeat center / cover;
+    width: 100%;
+    height: 332px;
+    position: absolute;
+    top: 2px;
+    z-index: -1;
+
+    .fee-img-Box-image {
+      width: 100%;
+      margin: 0 auto;
+
+      .fee-img-Box-image-tip {
+        position: absolute;
+        bottom: 64px;
+        right: 12px;
+        width: fit-content;
+        padding: 8px 12px;
+        border-radius: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #4570b6;
+        color: #fff;
+        text-align: center;
+        font-size: 3.59vw;
+        font-weight: 400;
+        letter-spacing: 0.9vw;
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 600px) and (max-width: 991px) {
+  .fee-Banner {
+    height: 280px;
+
+    &::before {
+      width: 110px;
+      height: 150px;
+      left: -24px;
+      top: 96px;
+    }
+
+    &::after {
+      width: 110px;
+      height: 150px;
+      right: -28px;
+      top: 0;
+    }
+
+    .fee-Banner-Box {
+      padding-top: 44px;
+
+      .fee-Banner-Box-Title {
+        padding-left: 24px;
+
+        span {
+          font-size: 44px;
+          line-height: 1.1;
+          display: block;
+        }
+
+        h1 {
+          font-size: 30px;
+          line-height: 1.2;
+          margin-top: 4px;
+        }
+
+        p {
+          margin-top: 28px;
+          height: auto;
+
+          a {
+            font-size: 14px;
+            line-height: 1.6;
+            letter-spacing: 0.4px;
+          }
+        }
+      }
+    }
+  }
+
+  .fee-img {
+    height: 280px;
+    top: 0;
+
+    .fee-img-Box-image .fee-img-Box-image-tip {
+      bottom: 28px;
+      right: 20px;
+      font-size: 15px;
+      letter-spacing: 1px;
+      padding: 8px 16px;
+    }
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .d-lg-none {
+    display: none;
+  }
+
+  .d-lg-block {
+    display: block;
+  }
+
+  .fee-Banner {
+    position: relative;
+    z-index: 3;
+    height: clamp(240px, 22vw, 300px);
+
+    &::before {
+      position: absolute;
+      content: "";
+      width: clamp(100px, 10vw, 150px);
+      height: clamp(120px, 12vw, 180px);
+      background: url("https://static.cmermedical.com.hk/smile/assets/feeV2/fee-Banner-beforePc.avif") no-repeat;
+      background-size: 100% auto;
+      left: clamp(-94px, -4.9vw, -47px);
+      top: clamp(24px, 2.5vw, 40px);
+    }
+
+    &::after {
+      position: absolute;
+      content: "";
+      width: clamp(110px, 11vw, 160px);
+      height: clamp(150px, 15vw, 220px);
+      background: url("https://static.cmermedical.com.hk/smile/assets/feeV2/fee-Banner-afterPc.avif") no-repeat;
+      background-size: 100% auto;
+      right: clamp(-106px, -5.52vw, -53px);
+      top: 0;
+    }
+
+    .fee-Banner-Box {
+      padding-top: clamp(28px, 3vw, 44px);
+
+      .fee-Banner-Box-Title {
+        padding-left: clamp(39px, 4.06vw, 78px);
+
+        span {
+          margin-bottom: 0;
+          text-align: left;
+          color: #4570b6;
+          font-family: "Poppins", sans-serif;
+          font-size: clamp(50px, 4.8vw, 72px);
+          font-weight: 700;
+          line-height: 109.4%;
+        }
+
+        h1 {
+          color: #4570b6;
+          font-size: clamp(28px, 2.7vw, 40px);
+          font-weight: 400;
+          line-height: 109.4%;
+        }
+
+        p {
+          margin-top: clamp(16px, 1.8vw, 28px);
+          height: clamp(24px, 2vw, 32px);
+
+          a {
+            color: #6d6e71;
+            font-size: clamp(12px, 1.04vw, 18px);
+            font-weight: 300;
+            line-height: 1.8;
+            letter-spacing: clamp(0.3px, 0.03vw, 0.6px);
+          }
+
+          & > a:last-child {
+            color: #4570b6;
+          }
+        }
+      }
+    }
+  }
+
+  .fee-img {
+    background: url("https://static.cmermedical.com.hk/smile/assets/feeV2/fee-banner-pc-v1.webp") no-repeat 60% / contain;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    z-index: -1;
+    height: clamp(240px, 22vw, 300px);
+
+    .fee-img-Box-image {
+      width: clamp(442px, 46.04vw, 884px);
+      margin-left: auto;
+
+      .fee-img-Box-image-tip {
+        position: absolute;
+        width: fit-content;
+        padding: 6px 16px;
+        right: clamp(72px, calc((100vw - 1320px) / 2 + 1vw), 700px);
+        bottom: clamp(16px, 2vw, 28px);
+        border-radius: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #4570b6;
+        color: #fff;
+        text-align: center;
+        font-size: clamp(10px, 1.04vw, 20px);
+        font-weight: 400;
+        line-height: 150%;
+        letter-spacing: clamp(2.5px, 0.26vw, 5px);
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 2. 頁內快捷分段導航（激光 / ICL 矯視 vs 老花矯視）
+// --------------------------------------------------------------------------
+.fee-quick-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 20px;
+  padding-bottom: 10px;
+
+  .fee-quick-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #4570b6;
+    background: #fff;
+    color: #4570b6;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &.is-active,
+    &:hover {
+      background: #4570b6;
+      color: #fff;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    max-width: 580px;
+    gap: 16px;
+    padding-top: 32px;
+    padding-bottom: 18px;
+
+    .fee-quick-link {
+      padding: 13px 26px;
+      font-size: 19px;
+      border-radius: 12px;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 3. Ads 高轉化方案對比器 (#compare)：原版色帶 + 大字號價錢置頂 + 差異凸顯
+// --------------------------------------------------------------------------
+.fee-compare {
+  padding-top: 10px;
+  padding-bottom: 28px;
+  position: relative;
+  scroll-margin-top: 72px;
+
+  @media screen and (min-width: 992px) {
+    scroll-margin-top: 128px;
+  }
+
+  .fee-compare-header {
+    text-align: center;
+    margin-bottom: 14px;
+
+    h2 {
+      color: #4570b6;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin: 0 0 6px;
+
+      @media screen and (min-width: 992px) {
+        font-size: 34px;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+    }
+
+    p {
+      color: #60605f;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0;
+
+      @media screen and (min-width: 992px) {
+        font-size: 17px;
+      }
+    }
+  }
+
+  .fee-compare-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+
+    @media screen and (min-width: 992px) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+  }
+
+  .fee-compare-presets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+
+    @media screen and (min-width: 992px) {
+      justify-content: flex-start;
+      gap: 10px;
+    }
+  }
+
+  .fee-preset-chip {
+    border: 1.5px solid #8cb3f3;
+    background: #fff;
+    color: #4570b6;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: var(--font-en), var(--font-hk), sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background: #eaf2ff;
+    }
+
+    &.is-active {
+      background: #4570b6;
+      border-color: #4570b6;
+      color: #fff;
+    }
+
+    @media screen and (min-width: 992px) {
+      padding: 8px 18px;
+      font-size: 15px;
+    }
+  }
+
+  .fee-diff-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1.5px solid #ff7e36;
+    background: #fff;
+    color: #ff7e36;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: #fff7e0;
+    }
+
+    &[aria-pressed="true"] {
+      background: #ff7e36;
+      color: #fff;
+    }
+
+    @media screen and (min-width: 992px) {
+      padding: 8px 18px;
+      font-size: 15px;
+    }
+  }
+
+  .fee-compare-sentinel {
+    height: 1px;
+    pointer-events: none;
+  }
+}
+
+// Sticky 方案頭＋價錢＋強轉化按鈕（嚴格複用各方案專屬色帶）
+.fee-compare-sticky {
+  position: sticky;
+  top: var(--fee-sticky-top, 64px);
+  z-index: 30;
+  background: #fff;
+  border-top: 1px solid #d0d0d0;
+  border-bottom: 1px solid #d0d0d0;
+  padding-block: 8px;
+  transition: box-shadow 0.2s ease, padding 0.2s ease;
+
+  &.is-stuck {
+    box-shadow: 0 10px 24px -8px rgba(69, 112, 182, 0.22);
+    padding-block: 6px;
+  }
+
+  @media screen and (min-width: 992px) {
+    padding-block: 12px;
+
+    &.is-stuck {
+      padding-block: 8px;
+    }
+  }
+
+  .fee-compare-sticky-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+
+    @media screen and (min-width: 992px) {
+      grid-template-columns: 200px repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  .fee-compare-corner {
+    display: none;
+
+    @media screen and (min-width: 992px) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #4570b6;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.5;
+      padding: 12px;
+      background: #f4fafc;
+      border: 1px solid #d0d0d0;
+      border-radius: 12px;
+
+      span {
+        font-size: 13px;
+        color: #6d6e71;
+        margin-top: 6px;
+      }
+    }
+  }
+
+  .fee-compare-col-head {
+    background: var(--col-bg, #f1f5fc);
+    border: 1px solid #d0d0d0;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+
+    &[data-col="2"] {
+      display: none;
+
+      @media screen and (min-width: 992px) {
+        display: flex;
+      }
+    }
+  }
+
+  // 上半部使用方案原色條（#3c76cd / #41609e / #8cb4f0 / #719ad8 / #4bc0ab / #86d2c4 / #8fd3ea / #d8bb71）
+  .fee-col-select-band {
+    background: var(--col-accent, #4570b6);
+    padding: 8px;
+
+    @media screen and (min-width: 992px) {
+      padding: 12px 14px;
+    }
+  }
+
+  .fee-select-wrap {
+    position: relative;
+    width: 100%;
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid #4570b6;
+      border-bottom: 2px solid #4570b6;
+      transform: translateY(-65%) rotate(45deg);
+      pointer-events: none;
+    }
+  }
+
+  .fee-compare-select {
+    appearance: none;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    color: #4570b6;
+    font-family: var(--font-en), var(--font-hk), sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.35;
+    padding: 7px 26px 7px 8px;
+    cursor: pointer;
+    text-overflow: ellipsis;
+
+    &:focus-visible {
+      outline: 2px solid #ff7e36;
+      outline-offset: 1px;
+    }
+
+    @media screen and (min-width: 600px) {
+      font-size: 14px;
+      padding: 8px 30px 8px 10px;
+    }
+
+    @media screen and (min-width: 992px) {
+      font-size: 17px;
+      padding: 10px 34px 10px 12px;
+    }
+  }
+
+  .fee-col-price-stage {
+    padding: 10px 8px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex: 1;
+
+    @media screen and (min-width: 992px) {
+      padding: 14px 14px 16px;
+      gap: 10px;
+    }
+  }
+
+  .fee-col-price-wrap {
+    text-align: center;
+  }
+
+  .fee-col-price-tag {
+    display: none;
+
+    @media screen and (min-width: 992px) {
+      display: block;
+      color: #60605f;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+  }
+
+  // 主價錢：大字號、視覺第一焦點
+  .fee-col-price-main {
+    color: #4570b6;
+    font-family: var(--font-en), var(--font-hk), sans-serif;
+    font-size: clamp(20px, 5.4vw, 25px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+
+    @media screen and (min-width: 992px) {
+      font-size: clamp(28px, 2.35vw, 36px);
+    }
+  }
+
+  // EPS 優惠價 / 散光附加：橘色重點提醒 (#ff7e36)
+  .fee-col-price-sub {
+    min-height: 20px;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #ff7e36;
+
+    @media screen and (min-width: 992px) {
+      min-height: 24px;
+      font-size: 16px;
+    }
+  }
+
+  .fee-col-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 12px;
+    width: 100%;
+  }
+
+  .fee-col-book-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #4570b6;
+    color: #fff;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(69, 112, 182, 0.28);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+      background: #3c76cd;
+      transform: translateY(-1px);
+    }
+
+    @media screen and (min-width: 992px) {
+      padding: 10px 24px;
+      font-size: 16px;
+    }
+  }
+
+  .fee-col-detail-link {
+    display: inline-flex;
+    align-items: center;
+    color: #4570b6;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    @media screen and (min-width: 992px) {
+      font-size: 15px;
+    }
+  }
+}
+
+// 吸頂時微收窄內邊距，保持價格與 CTA 仍清晰顯眼
+.fee-compare-sticky.is-stuck {
+  .fee-col-price-tag {
+    display: none;
+  }
+
+  @media screen and (min-width: 992px) {
+    .fee-col-select-band {
+      padding: 8px 12px;
+    }
+
+    .fee-col-price-stage {
+      padding: 8px 12px 10px;
+      gap: 6px;
+    }
+
+    .fee-col-price-main {
+      font-size: clamp(24px, 2vw, 30px);
+    }
+  }
+}
+
+// 對比明細列：與上方色帶嚴格對齊，並標註差異列
+.fee-compare-rows {
+  margin-top: 8px;
+
+  @media screen and (min-width: 992px) {
+    margin-top: 10px;
+  }
+
+  &.is-diff-only .fee-compare-row:not(.is-diff) {
+    display: none;
+  }
+
+  .fee-compare-row {
+    border-bottom: 1px solid #d0d0d0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    @media screen and (min-width: 992px) {
+      display: grid;
+      grid-template-columns: 200px repeat(3, minmax(0, 1fr));
+      column-gap: 14px;
+      align-items: stretch;
+    }
+  }
+
+  .fee-row-label {
+    background: #f6fafd;
+    color: #4570b6;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    padding: 9px 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+
+    .fee-row-note {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #6d6e71;
+    }
+
+    .fee-diff-badge {
+      display: none;
+    }
+
+    @media screen and (min-width: 992px) {
+      background: #fff;
+      border-radius: 0;
+      margin-top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+      font-size: 19px;
+
+      .fee-row-note {
+        display: block;
+        margin-left: 0;
+        margin-top: 4px;
+        font-size: 14px;
+      }
+    }
+  }
+
+  // 當某列在選定方案間存在差異：標出醒目橘色標記 + 提升重點可視度
+  .fee-compare-row.is-diff {
+    .fee-row-label {
+      color: #4570b6;
+
+      .fee-diff-badge {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: #ff7e36;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        vertical-align: middle;
+
+        @media screen and (min-width: 992px) {
+          margin-left: 0;
+          margin-top: 6px;
+          font-size: 12px;
+          padding: 2px 8px;
+        }
+      }
+    }
+
+    .fee-row-cell.is-standout {
+      color: #4570b6;
+      font-weight: 900;
+      box-shadow: inset 0 0 0 1.5px rgba(69, 112, 182, 0.35);
+    }
+  }
+
+  .fee-compare-row:not(.is-diff) .fee-row-cell {
+    color: #60605f;
+  }
+
+  .fee-row-cells {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    @media screen and (min-width: 992px) {
+      display: contents;
+    }
+  }
+
+  .fee-row-cell {
+    background: var(--col-bg, #f1f5fc);
+    color: #333333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 13px 8px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    min-height: 54px;
+    border-radius: 8px;
+    margin-block: 6px;
+
+    &[data-col="2"] {
+      display: none;
+
+      @media screen and (min-width: 992px) {
+        display: flex;
+      }
+    }
+
+    @media screen and (min-width: 992px) {
+      border-radius: 0;
+      margin-block: 0;
+      padding: 22px 14px;
+      font-size: 20px;
+      min-height: 84px;
+    }
+
+    .text-desc {
+      display: block;
+      color: #6d6e71;
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 3px;
+
+      @media screen and (min-width: 992px) {
+        font-size: 14px;
+      }
+    }
+
+    img {
+      width: 22px;
+      height: 22px;
+      display: block;
+      margin: 0 auto;
+
+      @media screen and (min-width: 992px) {
+        width: 26px;
+        height: 26px;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 4. 條款符號互動觸發器與浮層（PC Hover/Focus + Mobile 點擊）
+// --------------------------------------------------------------------------
+.fee-fn-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: 0.22em;
+  margin-left: 3px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  border: 1px solid #4570b6;
+  background: rgba(255, 255, 255, 0.94);
+  color: #4570b6;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &[data-fn-trigger="*"] {
+    padding-top: 3px;
+    font-size: 13px;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[aria-expanded="true"] {
+    background: #4570b6;
+    color: #fff;
+    outline: none;
+  }
+
+  @media screen and (min-width: 992px) {
+    min-width: 19px;
+    height: 19px;
+    font-size: 11px;
+
+    &[data-fn-trigger="*"] {
+      padding-top: 3px;
+      font-size: 14px;
+    }
+  }
+}
+
+.fee-fn-popover {
+  position: fixed;
+  z-index: 95;
+  max-width: min(360px, calc(100vw - 24px));
+  background: #fff;
+  border: 2px solid #4570b6;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 32px rgba(69, 112, 182, 0.24);
+  color: #333333;
+  font-size: 13px;
+  line-height: 1.65;
+  text-align: left;
+
+  &[hidden] {
+    display: none;
+  }
+
+  .fee-fn-popover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #d0d0d0;
+  }
+
+  .fee-fn-popover-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #4570b6;
+    color: #fff;
+    font-family: var(--font-en), sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .fee-fn-popover-label {
+    flex: 1;
+    color: #4570b6;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .fee-fn-popover-close {
+    border: none;
+    background: #f6fafd;
+    color: #4570b6;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fee-fn-popover-body {
+    white-space: pre-line;
+    color: #333333;
+    font-size: 13px;
+    font-weight: 400;
+    margin: 0;
+
+    @media screen and (min-width: 992px) {
+      font-size: 14px;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 5. 全 8 項收費總覽折疊表（保留完整靜態語意與 SEO/AI 索引）
+// --------------------------------------------------------------------------
+.fee-full-catalog {
+  margin-top: 22px;
+  margin-bottom: 24px;
+
+  @media screen and (min-width: 992px) {
+    margin-top: 30px;
+  }
+
+  .fee-full-catalog-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 18px;
+    background: #fff;
+    border: 1.5px solid #4570b6;
+    border-radius: 12px;
+    color: #4570b6;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s ease;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: #eaf2ff;
+    }
+
+    &::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    @media screen and (min-width: 992px) {
+      padding: 16px 24px;
+      font-size: 18px;
+    }
+  }
+
+  &[open] .fee-full-catalog-summary {
+    border-radius: 12px 12px 0 0;
+    border-bottom-color: #d0d0d0;
+    background: #f6fafd;
+
+    &::after {
+      content: "−";
+    }
+  }
+
+  .fee-full-catalog-body {
+    border: 1.5px solid #4570b6;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    overflow-x: auto;
+    background: #fff;
+  }
+}
+
+// 完整表格共用樣式（供折疊總表與老花表格復用）
+.custom-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  th,
+  td {
+    border-bottom: 1px solid #d0d0d0;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  thead th {
+    border-bottom: none;
+    color: #fff;
+    font-family: "Poppins", var(--font-hk), sans-serif;
+    font-weight: 700;
+    text-align: center;
+    padding: 12px 8px;
+    font-size: 13px;
+    line-height: 1.3;
+
+    @media screen and (min-width: 992px) {
+      height: 136px;
+      font-size: 19px;
+      padding: 16px 10px;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+
+      @media screen and (min-width: 992px) {
+        font-size: 22px;
+      }
+    }
+  }
+
+  tbody tr td {
+    color: #60605f;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    padding: 14px 8px;
+
+    @media screen and (min-width: 992px) {
+      font-size: 20px;
+      padding: 22px 12px;
+    }
+
+    img {
+      margin: 0 auto;
+      width: 22px;
+      height: 22px;
+
+      @media screen and (min-width: 992px) {
+        width: 26px;
+        height: 26px;
+      }
+    }
+  }
+
+  tbody tr > td:nth-child(1) {
+    color: #4570b6;
+    font-weight: 700;
+  }
+}
+
+.fee-full-table {
+  min-width: 860px;
+
+  thead tr > th:nth-child(1) {
+    background: #f6fafd;
+    color: #4570b6;
+    font-weight: 500;
+    min-width: 120px;
+  }
+
+  thead tr > th:nth-child(2) {
+    background: #8cb4f0;
+  }
+
+  thead tr > th:nth-child(3) {
+    background: #719ad8;
+  }
+
+  thead tr > th:nth-child(4) {
+    background: #3c76cd;
+  }
+
+  thead tr > th:nth-child(5) {
+    background: #41609e;
+  }
+
+  thead tr > th:nth-child(6) {
+    background: #4bc0ab;
+  }
+
+  thead tr > th:nth-child(7) {
+    background: #86d2c4;
+  }
+
+  thead tr > th:nth-child(8) {
+    background: #8fd3ea;
+  }
+
+  thead tr > th:nth-child(9) {
+    background: #d8bb71;
+  }
+
+  tbody tr > td:nth-child(2) {
+    background: #f1f5fc;
+  }
+
+  tbody tr > td:nth-child(3) {
+    background: #e3edff;
+  }
+
+  tbody tr > td:nth-child(4) {
+    background: #e7f1ff;
+  }
+
+  tbody tr > td:nth-child(5) {
+    background: #d1e0f6;
+  }
+
+  tbody tr > td:nth-child(6) {
+    background: #dffff9;
+  }
+
+  tbody tr > td:nth-child(7) {
+    background: #f1fcf9;
+  }
+
+  tbody tr > td:nth-child(8) {
+    background: #e2f8ff;
+  }
+
+  tbody tr > td:nth-child(9) {
+    background: #fbfcf1;
+  }
+
+  tbody tr:first-child td:not(:first-child) {
+    color: #4570b6;
+    font-weight: 800;
+
+    @media screen and (min-width: 992px) {
+      font-size: 22px;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 6. 獨立板塊：SMILE XTRA 角膜膠原交聯術
+// --------------------------------------------------------------------------
+.smile-xtra-section {
+  position: relative;
+  z-index: 2;
+
+  .smile-xtra-box {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #d0d0d0;
+  }
+
+  .smile-xtra-header {
+    background: #8fd3ea;
+    color: #fff;
+    text-align: center;
+    font-family: "Poppins", var(--font-hk), sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 22px 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .smile-xtra-title {
+    position: relative;
+    display: inline-block;
+    padding-left: 56px;
+
+    &::after {
+      content: attr(data-badge);
+      position: absolute;
+      left: 0;
+      top: -14px;
+      background: #fff;
+      padding: 4px 6px;
+      border-radius: 5px;
+      color: #4570b6;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      transform: rotate(-15deg);
+      white-space: nowrap;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 44px;
+      top: 4px;
+      width: 0;
+      height: 0;
+      transform: rotate(-15deg);
+      border-left: 8px solid transparent;
+      border-top: 8px solid #fff;
+    }
+  }
+
+  .smile-xtra-sub {
+    background: #e2f8ff;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    text-align: center;
+    min-height: 36px;
+    padding: 8px 0;
+    color: #4570b6;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 2px;
+  }
+
+  .smile-xtra-prices {
+    background: #fff;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    text-align: center;
+    min-height: 56px;
+    padding: 12px 0;
+    color: #4570b6;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0.7px;
+  }
+
+  @media screen and (min-width: 992px) {
+    .smile-xtra-header {
+      height: 112px;
+      padding: 0 16px;
+      font-size: 22px;
+    }
+
+    .smile-xtra-title {
+      padding-left: 0;
+
+      &::after {
+        left: -86px;
+        top: -22px;
+        padding: 6px 8px;
+        font-size: 15px;
+        line-height: 1.3;
+      }
+
+      &::before {
+        left: -26px;
+        top: 2px;
+        border-left-width: 14px;
+        border-top-width: 14px;
+      }
+    }
+
+    .smile-xtra-sub {
+      height: 56px;
+      padding: 0;
+      font-size: 20px;
+      letter-spacing: 3px;
+    }
+
+    .smile-xtra-prices {
+      height: 78px;
+      padding: 0;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 7. 老花矯視 Bowtie 式 Tab 切換區塊 (#table2，嚴格沿用粉紫/暖橘/青綠原色)
+// --------------------------------------------------------------------------
+.smilepro-difference-two {
+  margin-top: 56px;
+  scroll-margin-top: 72px;
+
+  @media screen and (min-width: 992px) {
+    margin-top: 96px;
+    scroll-margin-top: 128px;
+  }
+}
+
+.presby-tabs-wrap {
+  .presby-tabs-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+    margin-bottom: 14px;
+
+    @media screen and (min-width: 992px) {
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+  }
+
+  .presby-tab-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1.5px solid #d0d0d0;
+    border-top: 5px solid var(--tab-accent, #4570b6);
+    border-radius: 12px;
+    background: #fff;
+    color: #60605f;
+    padding: 10px 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      background: var(--tab-surface, #f6fafd);
+    }
+
+    &[aria-selected="true"] {
+      background: var(--tab-surface, #f6fafd);
+      border-color: var(--tab-accent, #4570b6);
+      box-shadow: 0 8px 20px -8px rgba(69, 112, 182, 0.28);
+    }
+
+    @media screen and (min-width: 992px) {
+      padding: 18px 16px;
+      border-radius: 14px;
+    }
+  }
+
+  .presby-tab-clear {
+    --tab-accent: #cca9dd;
+    --tab-surface: #fbf4ff;
+    --tab-pill-bg: #f5e1ff;
+  }
+
+  .presby-tab-lbv {
+    --tab-accent: #f89b03;
+    --tab-surface: #fff7e0;
+    --tab-pill-bg: #fff7e0;
+  }
+
+  .presby-tab-viva {
+    --tab-accent: #a9ddd7;
+    --tab-surface: #e8fffc;
+    --tab-pill-bg: #e8fffc;
+  }
+
+  .presby-tab-name {
+    font-family: "Poppins", var(--font-hk), sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #4570b6;
+
+    @media screen and (min-width: 600px) {
+      font-size: 16px;
+    }
+
+    @media screen and (min-width: 992px) {
+      font-size: 21px;
+    }
+  }
+
+  .presby-tab-sub {
+    margin-top: 3px;
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #60605f;
+
+    @media screen and (min-width: 600px) {
+      font-size: 12px;
+    }
+
+    @media screen and (min-width: 992px) {
+      font-size: 15px;
+      margin-top: 4px;
+    }
+  }
+
+  .presby-tab-badge {
+    margin-top: 6px;
+    display: inline-block;
+    max-width: 100%;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--tab-pill-bg, #f6fafd);
+    border: 1px solid var(--tab-accent, #d0d0d0);
+    color: #4570b6;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+
+    @media screen and (min-width: 600px) {
+      padding: 3px 10px;
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+
+    @media screen and (min-width: 992px) {
+      margin-top: 10px;
+      padding: 4px 14px;
+      font-size: 17px;
+    }
+  }
+
+  .presby-tab-panels {
+    border: 1px solid #d0d0d0;
+    border-radius: 14px;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .presby-tab-panel {
+    display: none;
+
+    &.is-active {
+      display: block;
+    }
+  }
+
+  .presby-show-all-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+  }
+
+  .presby-show-all-btn {
+    border: none;
+    background: transparent;
+    color: #4570b6;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 4px 2px;
+
+    @media screen and (min-width: 992px) {
+      font-size: 16px;
+    }
+  }
+
+  &.is-show-all {
+    .presby-tab-panels {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 16px;
+      background: #f6fafd;
+    }
+
+    .presby-tab-panel {
+      display: block;
+      border: 1px solid #d0d0d0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+  }
+}
+
+.presby-table {
+  width: 100%;
+
+  thead th:first-child {
+    background: #f6fafd;
+    color: #4570b6;
+    font-weight: 500;
+    width: 27%;
+
+    @media screen and (min-width: 992px) {
+      width: 24%;
+      font-size: 18px;
+      height: 124px;
+    }
+  }
+
+  thead th h3 {
+    font-size: 16px;
+    line-height: 1.35;
+
+    @media screen and (min-width: 992px) {
+      font-size: 22px;
+    }
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  // 老花價錢大字號凸顯 + EPS 橘色標記
+  tbody td.fee-price-cell {
+    font-size: 15px;
+    font-weight: 800;
+    color: #4570b6;
+
+    @media screen and (min-width: 600px) {
+      font-size: 18px;
+    }
+
+    @media screen and (min-width: 992px) {
+      font-size: 26px;
+      padding-block: 24px;
+    }
+  }
+
+  tbody td.fee-eps-cell {
+    color: #ff7e36;
+
+    @media screen and (min-width: 992px) {
+      font-size: 22px;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 8. 總預約 CTA & 底部條款與符號腳註清單
+// --------------------------------------------------------------------------
+.fee-cta-wrap {
+  margin-top: 38px;
+  text-align: center;
+
+  @media screen and (min-width: 992px) {
+    margin-top: clamp(52px, 5vw, 88px);
+  }
+
+  .meal-btn {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    margin: 0 auto;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    background: #4570b6;
+    border-radius: 999px;
+    padding: 12px 34px;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(69, 112, 182, 0.28);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+      background: #3c76cd;
+      transform: translateY(-1px);
+    }
+
+    svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    @media screen and (min-width: 992px) {
+      font-size: 32px;
+      letter-spacing: 4px;
+      gap: 14px;
+      padding: 22px 48px;
+
+      svg {
+        width: 26px;
+        height: 26px;
+      }
+    }
+  }
+}
+
+.ellipse_explain_bg {
+  box-sizing: border-box;
+  padding: 40px 0;
+  margin-bottom: 48px;
+
+  @media screen and (min-width: 992px) {
+    padding-top: clamp(64px, 6.2vw, 110px);
+    margin-bottom: 4.5vw;
+  }
+}
+
+.ellipse_explain {
+  position: relative;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: 151px;
+    height: 672px;
+    background: url("https://static.cmermedical.com.hk/smile/assets/cph-hk/newFee/ellipse_explain_bgMb.avif") no-repeat;
+    background-size: 100% auto;
+    bottom: 0;
+    right: -30px;
+    z-index: -1;
+
+    @media screen and (min-width: 992px) {
+      width: 872px;
+      height: 196px;
+      background: url("https://static.cmermedical.com.hk/smile/assets/cph-hk/newFee/ellipse_explain_bgPc.avif") no-repeat;
+      background-size: 100% auto;
+      bottom: -60px;
+      right: -36px;
+    }
+  }
+
+  .fee-fn-lead {
+    margin: 0 0 12px;
+    color: #4570b6;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .fee-fn-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 8px;
+      align-items: start;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #60605f;
+    }
+
+    .fn-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 20px;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: rgba(69, 112, 182, 0.12);
+      color: #4570b6;
+      font-family: var(--font-en), sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .fn-body {
+      display: block;
+      text-align: left;
+    }
+  }
+
+  .fee-fn-extra {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(69, 112, 182, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #6d6e71;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .fee-fn-lead {
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .fee-fn-list {
+      gap: 10px;
+
+      li {
+        grid-template-columns: 44px 1fr;
+        gap: 12px;
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .fn-mark {
+        font-size: 13px;
+        min-height: 24px;
+      }
+    }
+
+    .fee-fn-extra {
+      margin-top: 18px;
+      padding-top: 14px;
+      gap: 8px;
+
+      p {
+        font-size: 14px;
+        line-height: 1.75;
+      }
+    }
+  }
+}
+
+.custom-comparison-table span,
+.ellipse_explain span {
+  display: inline;
+}
+
+.custom-comparison-table span.block {
+  display: block;
+}
+
+.custom-comparison-table span.whitespace-nowrap {
+  white-space: nowrap;
+}
