@@ -1,0 +1,621 @@
+// ==========================================================================
+// 希瑪微笑矯視中心 - LASIK 激光矯視 V2 專頁樣式表
+// 對齊線上 vision-correction-lasikV2 + .site-container + 獨立 SCSS 模組防 Vite Dev 虛擬樣式快取回退
+// ==========================================================================
+
+.page-lasik {
+  .title-normal {
+    color: #4570b6;
+    font-size: 20px;
+    font-weight: 900;
+  }
+
+  /* 覆寫 comm.css 移動端 span/p 統一字號限制以精確還原 V2 視覺字階 */
+  .banner {
+    position: relative;
+
+    .banner-hero-heading {
+      .banner-lasik-en {
+        font-size: 2.25rem;
+        line-height: 1;
+      }
+
+      .banner-lasik-zh {
+        font-size: 1.5rem;
+        line-height: 2rem;
+      }
+    }
+
+    .banner-subtitle {
+      font-size: clamp(0.75rem, 0.65rem + 0.5vw, 0.9375rem);
+    }
+
+    .banner-bg::before {
+      left: clamp(7.5rem, 3.026rem + 22.37vw, 13.75rem);
+      rotate: -10deg;
+      top: -8px;
+    }
+  }
+
+  .intro-section {
+    padding-block: 8px;
+  }
+
+  .intro {
+    align-items: center;
+    aspect-ratio: 390 / 505;
+    background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/lasik-intro-bg-m.avif");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border: 1px solid #e3edf8;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+
+    .intro-main {
+      align-items: center;
+      aspect-ratio: 1 / 1;
+      border: 2px solid #4570b6;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      max-width: 350px;
+      position: relative;
+      width: 92%;
+    }
+
+    .intro-glass {
+      align-items: center;
+      backdrop-filter: blur(2px);
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.48) 72%,
+        rgba(255, 255, 255, 0.22) 100%
+      );
+      border-radius: 50%;
+      display: flex;
+      height: 88%;
+      justify-content: center;
+      position: relative;
+      width: 88%;
+    }
+
+    .intro-crosshair {
+      inset: 0;
+      pointer-events: none;
+      position: absolute;
+
+      &::before {
+        background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/lasik-intro-crosshair-m.svg");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        content: "";
+        inset: 0;
+        position: absolute;
+      }
+    }
+
+    .intro-content {
+      position: relative;
+      width: 80%;
+      z-index: 10;
+    }
+
+    .intro-title {
+      padding-bottom: 8px;
+      text-align: center;
+    }
+
+    .intro-desc {
+      color: #333333;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.65;
+      text-align: justify;
+    }
+
+    .intro-main::before,
+    .intro-main::after {
+      background-repeat: no-repeat;
+      background-size: contain;
+      content: "";
+      left: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    .intro-main::before {
+      background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjMiIGhlaWdodD0iNzYzIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgNzYzIDc2MyI+PHBhdGggZmlsbD0iIzQ1NzBiNiIgZD0ibTM4MS4yNTEgMC0yOS43OSAxNS42OGg1OS41N3pNMzgxLjI1MSA3NjIuNDlsLTI5Ljc5LTE1LjY3aDU5LjU3ek0wIDM4MS4yNWwxNS42OCAyOS43OHYtNTkuNTd6TTc2Mi41IDM4MS4yNWwtMTUuNjggMjkuNzh2LTU5LjU3eiIvPjwvc3ZnPg==");
+      height: 107%;
+      width: 107%;
+    }
+
+    .intro-main::after {
+      background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NzQiIGhlaWdodD0iNjc0IiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgNjc0IDY3NCI+PHBhdGggZmlsbD0iIzQ1NzBiNiIgZD0iTTM2Ni42MzEgMGgtNTkuNTd2NC45M2g1OS41N3pNMzY2LjYzMSA2NjguNzZoLTU5LjU3djQuOTNoNTkuNTd6TTAgMzA3LjA3djU5LjU3aDQuOTN2LTU5LjU3ek02NjguNzcgMzA3LjA2djU5LjU3aDQuOTN2LTU5LjU3eiIvPjwvc3ZnPg==");
+      height: 95%;
+      width: 95%;
+    }
+  }
+
+  .principle {
+    .principle-item .principle-num {
+      font-size: clamp(2.125rem, 4.5vw, 3.5rem);
+      font-weight: 700;
+      -webkit-text-stroke-color: #4570b6;
+      -webkit-text-stroke-width: 1px;
+      color: transparent;
+      line-height: 1;
+    }
+
+    .principle-desc {
+      max-width: 76ch;
+    }
+  }
+
+  .suitable {
+    .suitable-intro {
+      position: relative;
+
+      &::before,
+      &::after {
+        background-repeat: no-repeat;
+        background-size: contain;
+        content: "";
+        position: absolute;
+        pointer-events: none;
+      }
+
+      &::before {
+        background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/playing-basketball.svg");
+        height: clamp(135px, 36vw, 200px);
+        left: -10%;
+        top: -14%;
+        width: clamp(68px, 18vw, 100px);
+        z-index: 1;
+      }
+
+      &::after {
+        background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/basketball-stick.svg");
+        height: clamp(120px, 34vw, 190px);
+        left: 4%;
+        top: -36px;
+        width: clamp(56px, 16vw, 90px);
+        z-index: -1;
+      }
+
+      #lasik-suitable-heading {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+      }
+
+      .suitable-desc {
+        position: relative;
+        z-index: 2;
+        max-width: 340px;
+        margin-inline: auto;
+      }
+    }
+
+    .suitable-list {
+      position: relative;
+      z-index: 3;
+
+      &::before,
+      &::after {
+        background-repeat: no-repeat;
+        background-size: contain;
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        z-index: 12;
+      }
+
+      &::before {
+        background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/optometry.svg");
+        bottom: 4%;
+        height: 16vw;
+        left: -14px;
+        max-height: 140px;
+        max-width: 210px;
+        rotate: 18deg;
+        width: 28vw;
+      }
+
+      &::after {
+        background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/reading.svg");
+        bottom: 24%;
+        height: 24vw;
+        max-height: 160px;
+        max-width: 120px;
+        right: 12px;
+        rotate: 5deg;
+        width: 18vw;
+      }
+    }
+
+    .suitable-item {
+      align-items: center;
+      aspect-ratio: 1 / 1;
+      background-color: #fff;
+      border: 1px solid #4570b6;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      width: 50%;
+    }
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .page-lasik {
+    .benefits {
+      .benefits-item:nth-child(-n + 2) {
+        border-bottom: 1px solid #4570b6;
+      }
+
+      .benefits-item:nth-child(odd) {
+        border-right: 1px solid #4570b6;
+      }
+    }
+
+    .principle {
+      .principle-item:nth-child(3) {
+        order: 4;
+      }
+
+      .principle-item:nth-child(4) {
+        order: 3;
+      }
+
+      .principle-item:nth-child(-n + 3)::before {
+        background: url("https://static.cmermedical.com.hk/smile/assets/patient-info/section-last-toright.svg") no-repeat center / contain;
+        content: "";
+        height: 20px;
+        pointer-events: none;
+        position: absolute;
+        width: 12px;
+      }
+
+      .principle-item:first-child::before {
+        left: calc(100% + 6px);
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .principle-item:nth-child(2)::before {
+        bottom: -26px;
+        left: 50%;
+        transform: translateX(-50%) rotate(90deg);
+      }
+
+      .principle-item:nth-child(3)::before {
+        right: calc(100% + 6px);
+        top: 50%;
+        transform: translateY(-50%) rotate(180deg);
+      }
+    }
+
+    .suitable {
+      .suitable-item:nth-child(2) {
+        margin-left: -8%;
+        z-index: 10;
+      }
+
+      .suitable-item:nth-child(3) {
+        margin-right: -8%;
+      }
+
+      .suitable-item:nth-child(3),
+      .suitable-item:nth-child(4) {
+        margin-top: -8%;
+      }
+
+      .suitable-item:nth-child(5) {
+        margin-top: -6%;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .page-lasik {
+    .banner .banner-subtitle {
+      line-height: 1.35;
+      max-width: clamp(138px, 46vw, 220px);
+    }
+  }
+}
+
+@media screen and (min-width: 600px) and (max-width: 767px) {
+  .page-lasik {
+    .banner .banner-subtitle {
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .intro {
+      aspect-ratio: auto;
+      padding-block: 36px;
+
+      .intro-main {
+        max-width: none;
+        width: 400px;
+      }
+
+      .intro-desc {
+        font-size: 16px;
+      }
+    }
+
+    .suitable {
+      .suitable-intro {
+        margin-bottom: -76px;
+        padding-top: 52px;
+        width: 310px;
+      }
+
+      .suitable-list {
+        gap: 14px;
+
+        &::after {
+          bottom: 18%;
+          right: clamp(20px, 6vw, 68px);
+        }
+      }
+
+      .suitable-item {
+        margin: 0;
+        width: 175px;
+
+        &:nth-child(n + 2) {
+          margin: 0;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .page-lasik {
+    .title-normal {
+      font-size: 30px;
+      letter-spacing: 0.1em;
+    }
+
+    .banner {
+      .banner-hero-heading {
+        .banner-lasik-en {
+          font-size: clamp(64px, 8vw, 136px);
+          line-height: 1;
+        }
+
+        .banner-lasik-zh {
+          font-size: clamp(2.25rem, 3.8vw, 4.5rem);
+          line-height: 1;
+        }
+      }
+
+      .banner-subtitle {
+        font-size: clamp(1rem, 1.4vw, 1.875rem);
+      }
+
+      .banner-bg::before {
+        left: auto;
+        right: 20%;
+        top: 16px;
+      }
+    }
+
+    .intro-section {
+      padding-block: 16px;
+    }
+
+    .intro {
+      aspect-ratio: 30 / 13;
+      background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/lasik-intro-bg-pc.avif");
+      border-radius: 16px;
+      justify-content: flex-end;
+      min-height: 460px;
+
+      .intro-main {
+        margin-right: 4%;
+        max-width: none;
+        width: 420px;
+      }
+
+      .intro-glass {
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.52) 0%,
+          rgba(255, 255, 255, 0.28) 72%,
+          rgba(255, 255, 255, 0.08) 100%
+        );
+      }
+
+      .intro-crosshair::before {
+        background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/lasik-intro-crosshair-pc.svg");
+      }
+
+      .intro-title {
+        padding-bottom: 16px;
+      }
+
+      .intro-desc {
+        font-size: 16px;
+      }
+    }
+
+    .benefits {
+      .benefits-item:not(:last-child) {
+        border-right: 2px solid #4570b6;
+      }
+    }
+
+    .principle {
+      .principle-item:not(:last-child)::after {
+        background: url("https://static.cmermedical.com.hk/smile/assets/patient-info/section-last-toright.svg") no-repeat center / contain;
+        content: "";
+        height: 24px;
+        pointer-events: none;
+        position: absolute;
+        right: -23px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        z-index: 2;
+      }
+
+      .principle-item .principle-num {
+        font-size: clamp(2.35rem, 3.2vw, 3.75rem);
+        -webkit-text-stroke-width: 1px;
+      }
+    }
+
+    .suitable {
+      .suitable-intro::before {
+        height: clamp(160px, 16vw, 215px);
+        left: -34px;
+        top: -32px;
+        width: clamp(80px, 8vw, 110px);
+        z-index: 10;
+      }
+
+      .suitable-intro::after {
+        height: clamp(150px, 15vw, 195px);
+        left: 3%;
+        top: -42px;
+        width: clamp(68px, 7vw, 92px);
+        z-index: -1;
+      }
+
+      .suitable-list {
+        margin-inline: auto;
+        padding-bottom: clamp(64px, 6.2vw, 96px);
+      }
+
+      .suitable-list::before {
+        bottom: 4%;
+        height: clamp(80px, 8vw, 120px);
+        left: 2%;
+        width: clamp(140px, 14vw, 210px);
+      }
+
+      .suitable-list::after {
+        bottom: auto;
+        height: clamp(120px, 12.5vw, 185px);
+        left: auto;
+        max-height: none;
+        max-width: none;
+        right: 19%;
+        rotate: 2deg;
+        top: clamp(-131px, -11.5vw, -165px);
+        width: clamp(100px, 10vw, 148px);
+      }
+
+      .suitable-item {
+        border-width: 2px;
+        flex-shrink: 0;
+        width: clamp(148px, 18.2vw, 248px);
+
+        &:nth-child(2n) {
+          margin: 0 clamp(-10px, -1.1vw, -16px);
+        }
+
+        &:first-child {
+          transform: translate(18%, -36%);
+          z-index: 10;
+        }
+
+        &:nth-child(5) {
+          transform: translate(-18%, -36%);
+          z-index: 10;
+        }
+
+        &:nth-child(2) {
+          transform: translateY(12%);
+          z-index: 8;
+        }
+
+        &:nth-child(4) {
+          transform: translateY(12%);
+          z-index: 8;
+        }
+
+        &:nth-child(3) {
+          transform: translateY(34%);
+          z-index: 6;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .page-lasik {
+    .intro {
+      aspect-ratio: auto;
+      min-height: 460px;
+      padding-block: 28px;
+    }
+
+    .principle .principle-item:not(:last-child)::after {
+      height: 20px;
+      right: -18px;
+      width: 12px;
+    }
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .page-lasik {
+    .banner .banner-bg::before {
+      top: 48px;
+    }
+
+    .intro {
+      min-height: 520px;
+
+      .intro-main {
+        margin-right: 5%;
+        width: 460px;
+      }
+
+      .intro-desc {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .page-lasik .intro .intro-main {
+    width: 480px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .page-lasik .suitable .suitable-desc {
+    letter-spacing: 0.08em;
+    margin-top: -8px;
+  }
+}
+
+@media screen and (min-width: 1920px) {
+  .page-lasik .suitable .suitable-list::before {
+    left: -4%;
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  .page-lasik .suitable::before {
+    top: -4vw;
+  }
+}

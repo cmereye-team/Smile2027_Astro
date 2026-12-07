@@ -8,8 +8,12 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SchemaProcedure from "@/components/seo/SchemaProcedure.astro";
 import SchemaBreadcrumb from "@/components/seo/SchemaBreadcrumb.astro";
+import SchemaFAQ from "@/components/seo/SchemaFAQ.astro";
+import ServiceFAQ from "@/components/views/ServiceFAQ.astro";
 import { i18nPaths, getLangFromUrl } from "@/i18n/utils";
 import { LASIK_ZH_HK, LASIK_ZH_CN } from "@/data/lasikData";
+import { getFaqSchemaItems } from "@/data/faqData";
+import "@/styles/pages/lasik.scss";
 
 export function getStaticPaths() {
   return [...i18nPaths];
@@ -18,6 +22,7 @@ export function getStaticPaths() {
 const lang = getLangFromUrl(Astro.url);
 const isCn = lang === "zh-cn";
 const content = isCn ? LASIK_ZH_CN : LASIK_ZH_HK;
+const lasikFaqs = getFaqSchemaItems("faq-lasik", lang);
 const currentUrl = isCn
   ? "/cn/vision-correction-lasik"
   : "/vision-correction-lasik";
@@ -41,8 +46,9 @@ const currentUrl = isCn
       },
     ]}
   />
+  <SchemaFAQ faqs={lasikFaqs} />
 
-  <div class="page-lasik font-hk text-[#6d6e71] relative overflow-x-clip">
+  <div class="page-lasik font-hk text-[#333333] relative overflow-x-clip">
     {/* 1. 頂部橫幅 Hero Banner + 可矯正度數範圍 + 麵包屑 */}
     <section
       class="banner site-container relative pb-4 md:pb-7 px-5 flex justify-between items-end"
@@ -64,7 +70,7 @@ const currentUrl = isCn
         </div>
         <nav
           aria-label={isCn ? "面包屑导航" : "麵包屑導航"}
-          class="banner-breadcrumb tracking-wide text-[#6d6e71] text-xs md:text-xl font-light leading-[3] md:leading-loose whitespace-nowrap"
+          class="banner-breadcrumb tracking-wide text-[#333333] text-xs md:text-xl font-normal leading-[3] md:leading-loose whitespace-nowrap"
         >
           <a
             href={isCn ? "/cn/" : "/"}
@@ -90,26 +96,23 @@ const currentUrl = isCn
       </div>
     </section>
 
-    {/* 2. 圓形視軸中心介紹 (含唯一 <h1>) */}
+    {/* 2. 圓形視軸中心介紹 (含唯一 <h1>，語意化 SCSS 響應式結構) */}
     <section
-      class="intro overflow-hidden aspect-[77/100] md:aspect-[30/13] flex justify-center items-center md:justify-end bg-[url(https://static.cmermedical.com.hk/smile/assets/lasik/lasik-intro-bg-m.avif)] md:bg-[url(https://static.cmermedical.com.hk/smile/assets/lasik/lasik-intro-bg-pc.avif)] bg-no-repeat bg-cover"
+      class="intro-section"
       aria-labelledby="lasik-intro-heading"
     >
-      <div class="site-container flex justify-center items-center md:justify-end h-full">
-        <div class="intro-main relative size-[110vw] md:size-[35vw] aspect-square md:min-w-[440px] md:min-h-[440px] lg:min-w-[480px] lg:min-h-[480px] md:mr-[8%] border-primary border-[2px] rounded-full flex justify-center items-center">
-          <div class="size-[88%] bg-white rounded-full relative flex justify-center items-center">
-            <div
-              class="size-full absolute before:absolute before:size-full before:content-[''] before:bg-[url(https://static.cmermedical.com.hk/smile/assets/lasik/lasik-intro-crosshair-m.svg)] md:before:bg-[url(https://static.cmermedical.com.hk/smile/assets/lasik/lasik-intro-crosshair-pc.svg)] before:bg-no-repeat before:bg-cover before:bg-center"
-              aria-hidden="true"
-            />
-            <div class="w-[65%] z-10">
+      <div class="intro site-container">
+        <div class="intro-main">
+          <div class="intro-glass">
+            <div class="intro-crosshair" aria-hidden="true" />
+            <div class="intro-content">
               <h1
                 id="lasik-intro-heading"
-                class="title-normal text-center pb-2 md:pb-4"
+                class="title-normal intro-title"
               >
                 {content.intro.title}
               </h1>
-              <p class="text-[#6d6e71] text-justify text-base lg:text-xl leading-relaxed font-light">
+              <p class="intro-desc">
                 {content.intro.desc}
               </p>
             </div>
@@ -120,40 +123,42 @@ const currentUrl = isCn
 
     {/* 3. LASIK 激光矯視原理四步驟 */}
     <section
-      class="principle bg-[#F6FAFD] pt-10 pb-8 md:py-[72px] mb-16"
+      class="principle bg-[#F6FAFD] py-10 md:py-16 mt-8 md:mt-12 mb-12 md:mb-16"
       aria-labelledby="lasik-principle-heading"
     >
-      <div class="site-container px-6 xl:px-3 2xl:px-0">
-        <h2 id="lasik-principle-heading" class="title-normal">
+      <div class="site-container">
+        <h2 id="lasik-principle-heading" class="title-normal text-center md:text-left mb-7 md:mb-10">
           {content.principle.title}
         </h2>
         <div
           role="list"
-          class="grid grid-cols-2 sm:grid-cols-4 mb-5 md:mb-12 gap-4 sm:gap-4 md:gap-[4%] max-w-3xl mx-auto"
+          class="principle-grid grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 md:gap-6 lg:gap-8 mb-7 md:mb-10"
         >
           {
             content.principle.steps.map((step) => (
               <div
                 role="listitem"
-                class="principle-item relative flex flex-col justify-between w-full max-w-[130px] sm:max-w-[140px] md:max-w-[160px] mx-auto"
+                class="principle-item relative bg-white border border-[#dce7f5] rounded-2xl px-4 py-5 md:px-6 md:py-7 shadow-[0_6px_20px_rgba(69,112,182,0.06)] flex flex-col justify-between items-center w-full"
               >
-                <span class="principle-num font-en">{step.num}</span>
-                <img
-                  src={step.img}
-                  alt={step.alt}
-                  title={step.alt}
-                  width={step.width}
-                  height={step.height}
-                  draggable="false"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full max-w-[90px] sm:max-w-[100px] md:max-w-[115px] lg:max-w-[130px] mx-auto object-contain"
-                />
+                <span class="principle-num font-en self-start">{step.num}</span>
+                <div class="h-[88px] sm:h-[104px] md:h-[124px] w-full flex items-end justify-center mt-2">
+                  <img
+                    src={step.img}
+                    alt={step.alt}
+                    title={step.alt}
+                    width={step.width}
+                    height={step.height}
+                    draggable="false"
+                    loading="lazy"
+                    decoding="async"
+                    class="max-h-full w-auto max-w-[96px] sm:max-w-[110px] md:max-w-[126px] object-contain"
+                  />
+                </div>
               </div>
             ))
           }
         </div>
-        <p class="w-full md:w-2/3 mx-auto text-[#6d6e71] text-base md:text-xl leading-relaxed font-light tracking-[0.05em] md:tracking-[0.3em]">
+        <p class="principle-desc mx-auto bg-white/80 border border-[#e3edf8] rounded-xl px-5 py-4 md:px-8 md:py-6 text-[#333333] text-base md:text-[18px] leading-[1.85] font-normal tracking-[0.04em] md:tracking-[0.06em]">
           {content.principle.desc}
         </p>
       </div>
@@ -162,18 +167,18 @@ const currentUrl = isCn
     {/* 4. LASIK 激光矯視的好處 */}
     <section
       id="lasik-benefits"
-      class="benefits site-container"
+      class="benefits site-container mb-8 md:mb-12"
       aria-labelledby="lasik-benefits-heading"
     >
-      <h2 id="lasik-benefits-heading" class="title-normal mb-7 md:mb-[52px]">
+      <h2 id="lasik-benefits-heading" class="title-normal mb-7 md:mb-10">
         {content.benefits.title}
       </h2>
-      <ul class="grid grid-cols-2 sm:grid-cols-4 border-[#4570B6] border md:border-2 max-w-4xl mx-auto">
+      <ul class="benefits-grid grid grid-cols-2 md:grid-cols-4 border-[#4570B6] border md:border-2 bg-white">
         {
           content.benefits.items.map((item) => (
-            <li class="benefits-item aspect-square flex justify-center items-center flex-col">
-              <figure>
-                <div class="size-[68px] md:size-[4.792vw] flex justify-center items-center mb-3 md:mb-[0.625vw] mx-auto">
+            <li class="benefits-item flex justify-center items-center flex-col py-6 px-3 sm:py-8 sm:px-4 md:py-10 md:px-4 lg:py-12 lg:px-6">
+              <figure class="w-full">
+                <div class="size-[56px] sm:size-[64px] md:size-[68px] lg:size-[78px] flex justify-center items-center mb-3 md:mb-4 mx-auto">
                   <img
                     src={item.icon}
                     alt={item.title}
@@ -187,12 +192,12 @@ const currentUrl = isCn
                   />
                 </div>
                 <figcaption>
-                  <h3 class="mb-2 md:mb-[0.625vw] tracking-widest md:tracking-[0.35em] text-lg md:text-[clamp(1.25rem,0.833rem_+_0.87vw,1.875rem)] text-primary font-bold text-center">
+                  <h3 class="mb-2 md:mb-3 tracking-[0.12em] lg:tracking-[0.2em] text-[17px] sm:text-xl md:text-[20px] lg:text-[24px] xl:text-[26px] text-primary font-bold text-center whitespace-nowrap">
                     {item.title}
                   </h3>
-                  <p class="text-[14px] sm:text-[15px] md:text-[clamp(1rem,0.667rem_+_0.69vw,1.5rem)] font-light text-[#6d6e71] text-center tracking-normal sm:tracking-[0.08em] md:tracking-[0.2em] leading-snug md:leading-normal">
+                  <p class="text-[13px] sm:text-[14px] md:text-[14px] lg:text-[16px] xl:text-[18px] font-normal text-[#333333] text-center tracking-[0.02em] lg:tracking-[0.08em] leading-relaxed">
                     {item.lines.map((line) => (
-                      <span class="block whitespace-nowrap">{line}</span>
+                      <span class="block min-[400px]:whitespace-nowrap">{line}</span>
                     ))}
                   </p>
                 </figcaption>
@@ -206,30 +211,30 @@ const currentUrl = isCn
     {/* 5 & 6. 合適對象與預約諮詢 CTA */}
     <section
       id="lasik-suitable"
-      class="suitable overflow-hidden pt-20 md:pt-40 xl:pt-[220px] pb-12 lg:pb-0 lg:mb-[152px] relative before:absolute before:bg-[url(https://static.cmermedical.com.hk/smile/assets/lasik/line-animate-m.svg)] md:before:bg-[url(https://static.cmermedical.com.hk/smile/assets/lasik/line-animate-pc.svg)] before:w-[120vw] before:h-[80vw] before:bg-no-repeat before:bg-contain before:rotate-[2deg] md:before:-rotate-[10deg] before:-left-0 md:before:w-[120vw] before:-z-[1] md:before:-left-[12vw] md:before:top-[5%]"
+      class="suitable overflow-hidden pt-12 pb-12 md:pt-14 md:pb-16 lg:pt-16 lg:pb-20 relative before:absolute before:bg-[url(https://static.cmermedical.com.hk/smile/assets/lasik/line-animate-m.svg)] md:before:bg-[url(https://static.cmermedical.com.hk/smile/assets/lasik/line-animate-pc.svg)] before:w-[120vw] before:h-[80vw] before:bg-no-repeat before:bg-contain before:rotate-[2deg] md:before:-rotate-[4deg] before:-left-0 md:before:w-[120vw] before:-z-[1] md:before:-left-[10vw] md:before:top-[6%]"
       aria-labelledby="lasik-suitable-heading"
     >
-      <div class="suitable-bg site-container text-base md:text-xl font-light mb-8 md:mb-[clamp(15rem,-2.391rem_+_36.23vw,27.5rem)] relative after:absolute after:bg-[url(https://static.cmermedical.com.hk/smile/assets/lasik/tumbling-e.svg)] after:bg-contain after:bg-no-repeat after:size-[22.564vw] md:after:size-[9.375vw] after:-rotate-[42deg] md:after:-rotate-[15deg] after:-top-20 after:right-1 md:after:-top-24 after:max-w-[180px] after:max-h-[180px]">
-        <div class="suitable-intro border-primary border md:border-[2px] bg-[linear-gradient(210deg,#FFF_13.8%,#F2F7FF_70.44%)] rounded-full aspect-square h-auto w-[80vw] sm:w-[340px] md:w-[400px] lg:w-[450px] pt-[24%] sm:pt-[70px] md:pt-[8%] xl:pt-[15%] -mb-[30%] sm:-mb-[90px] mx-auto">
-          <h2 id="lasik-suitable-heading" class="title-normal mb-0 text-center">
+      <div class="suitable-bg site-container text-base md:text-lg font-light mb-6 md:mb-8 relative after:absolute after:bg-[url(https://static.cmermedical.com.hk/smile/assets/lasik/tumbling-e.svg)] after:bg-contain after:bg-no-repeat after:size-[20vw] md:after:size-[100px] lg:after:size-[130px] after:-rotate-[35deg] md:after:-rotate-[15deg] after:-top-10 after:right-2 md:after:top-0 md:after:right-4">
+        <div class="suitable-intro border-primary border md:border-[2px] bg-[linear-gradient(210deg,#FFF_13.8%,#F2F7FF_70.44%)] rounded-full aspect-square h-auto w-[78vw] sm:w-[330px] md:w-[330px] lg:w-[380px] xl:w-[410px] pt-[18%] sm:pt-[58px] md:pt-[48px] lg:pt-[54px] xl:pt-[60px] -mb-[26%] sm:-mb-[60px] md:-mb-[175px] lg:-mb-[210px] xl:-mb-[228px] mx-auto">
+          <h2 id="lasik-suitable-heading" class="title-normal mb-1 md:mb-2 text-center">
             {content.suitable.title}
           </h2>
-          <p class="suitable-desc whitespace-pre-line text-primary text-center tracking-[0.15em] md:tracking-[0.25em]">
+          <p class="suitable-desc whitespace-pre-line text-primary text-center tracking-[0.04em] md:tracking-[0.06em] leading-relaxed">
             {content.suitable.desc}
           </p>
         </div>
 
         <ul
           role="list"
-          class="suitable-list flex flex-wrap justify-center px-3"
+          class="suitable-list flex flex-wrap md:flex-nowrap justify-center px-2 md:px-0"
         >
           {
             content.suitable.items.map((item) => {
               const suitableLabel = item.pcText.join(" ");
               return (
                 <li role="listitem" class="suitable-item">
-                  <figure>
-                    <div class="flex justify-center items-center size-[16.41vw] md:size-[6.25vw] md:max-w-[120px] md:max-h-[120px] mx-auto mb-2 md:mb-2">
+                  <figure class="px-2">
+                    <div class="flex justify-center items-center size-[13vw] sm:size-[46px] md:size-[42px] lg:size-[52px] xl:size-[60px] mx-auto mb-1.5 md:mb-2">
                       <img
                         src={item.icon}
                         alt={suitableLabel}
@@ -244,7 +249,7 @@ const currentUrl = isCn
                       />
                     </div>
                     <figcaption>
-                      <p class="text-[#6d6e71] text-center leading-[1.1] lg:leading-relaxed">
+                      <p class="text-[#333333] text-center text-[12px] sm:text-[13px] md:text-[11.5px] lg:text-[15px] xl:text-[18px] leading-[1.35] lg:leading-[1.45] font-normal">
                         <span class="hidden lg:inline">
                           {item.pcText.map((line, i) => (
                             <>
@@ -277,7 +282,7 @@ const currentUrl = isCn
         rel="noopener noreferrer"
         title={content.appointment.btn}
         data-cta="whatsapp-w07"
-        class="lasik-cta-btn smile-pro-btn flex justify-center items-center gap-2 md:gap-4 bg-primary hover:bg-primary-hover text-white text-xl md:text-4xl w-fit mx-auto rounded-[100px] md:rounded-[180px] py-3 px-8 md:py-7 md:px-14 transition-colors duration-[var(--dur)] ease-[var(--ease-out)]"
+        class="lasik-cta-btn smile-pro-btn flex justify-center items-center gap-2 md:gap-4 bg-primary hover:bg-primary-hover text-white text-xl md:text-3xl lg:text-4xl w-fit mx-auto rounded-full py-3.5 px-9 md:py-5 md:px-14 transition-colors duration-[var(--dur)] ease-[var(--ease-out)]"
       >
         <span>{content.appointment.btn}</span>
         <svg
@@ -304,452 +309,13 @@ const currentUrl = isCn
         </svg>
       </a>
     </section>
+
+    {/* 7. LASIK 激光矯視常見問題 (單一真值讀取 faqData.ts) */}
+    <ServiceFAQ
+      sectionId="faq-lasik"
+      lang={lang}
+      id="faq-lasik"
+      className="pt-8 pb-16 md:pt-12 md:pb-24 lg:pb-36"
+    />
   </div>
 </BaseLayout>
-
-<style lang="scss">
-  .page-lasik {
-    .title-normal {
-      color: #4570b6;
-      font-size: 20px;
-      font-weight: 900;
-    }
-
-    /* 覆寫 comm.css 移動端 span/p 統一字號限制以精確還原 V2 視覺字階 */
-    .banner {
-      position: relative;
-
-      .banner-hero-heading {
-        .banner-lasik-en {
-          font-size: 2.25rem;
-          line-height: 1;
-        }
-
-        .banner-lasik-zh {
-          font-size: 1.5rem;
-          line-height: 2rem;
-        }
-      }
-
-      .banner-subtitle {
-        font-size: clamp(0.75rem, 0.65rem + 0.5vw, 0.9375rem);
-      }
-
-      .banner-bg::before {
-        left: clamp(7.5rem, 3.026rem + 22.37vw, 13.75rem);
-        rotate: -10deg;
-        top: -8px;
-      }
-    }
-
-    .intro {
-      .intro-main::before,
-      .intro-main::after {
-        background-repeat: no-repeat;
-        background-size: contain;
-        content: "";
-        left: 50%;
-        position: absolute;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 1;
-      }
-
-      .intro-main::before {
-        background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjMiIGhlaWdodD0iNzYzIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgNzYzIDc2MyI+PHBhdGggZmlsbD0iIzQ1NzBiNiIgZD0ibTM4MS4yNTEgMC0yOS43OSAxNS42OGg1OS41N3pNMzgxLjI1MSA3NjIuNDlsLTI5Ljc5LTE1LjY3aDU5LjU3ek0wIDM4MS4yNWwxNS42OCAyOS43OHYtNTkuNTd6TTc2Mi41IDM4MS4yNWwtMTUuNjggMjkuNzh2LTU5LjU3eiIvPjwvc3ZnPg==");
-        height: 107%;
-        width: 107%;
-      }
-
-      .intro-main::after {
-        background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NzQiIGhlaWdodD0iNjc0IiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgNjc0IDY3NCI+PHBhdGggZmlsbD0iIzQ1NzBiNiIgZD0iTTM2Ni42MzEgMGgtNTkuNTd2NC45M2g1OS41N3pNMzY2LjYzMSA2NjguNzZoLTU5LjU3djQuOTNoNTkuNTd6TTAgMzA3LjA3djU5LjU3aDQuOTN2LTU5LjU3ek02NjguNzcgMzA3LjA2djU5LjU3aDQuOTN2LTU5LjU3eiIvPjwvc3ZnPg==");
-        height: 95%;
-        width: 95%;
-      }
-    }
-
-    .benefits {
-      .benefits-item:nth-child(-n + 2) {
-        border-bottom: 1px solid #4570b6;
-      }
-
-      .benefits-item:nth-child(odd) {
-        border-right: 1px solid #4570b6;
-      }
-    }
-
-    .principle {
-      .principle-item:nth-child(3) {
-        order: 4;
-      }
-
-      .principle-item:nth-child(4) {
-        order: 3;
-      }
-
-      .principle-item .principle-num {
-        font-size: 12.308vw;
-        font-weight: 700;
-        -webkit-text-stroke-color: #4570b6;
-        -webkit-text-stroke-width: 0.5px;
-        color: transparent;
-        line-height: 1;
-      }
-    }
-
-    .suitable {
-      .suitable-intro {
-        position: relative;
-
-        &::before,
-        &::after {
-          background-repeat: no-repeat;
-          background-size: contain;
-          content: "";
-          position: absolute;
-        }
-
-        &::before {
-          background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/playing-basketball.svg");
-          height: 51.282vw;
-          left: -12%;
-          top: -18%;
-          width: 25.641vw;
-          max-width: 140px;
-          max-height: 280px;
-          pointer-events: none;
-          z-index: 1;
-        }
-
-        &::after {
-          background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/basketball-stick.svg");
-          height: 55.385vw;
-          left: 18%;
-          top: -68px;
-          width: 20vw;
-          z-index: -1;
-        }
-
-        #lasik-suitable-heading {
-          position: relative;
-          z-index: 2;
-          text-align: center;
-        }
-
-        .suitable-desc {
-          position: relative;
-          z-index: 2;
-          max-width: 240px;
-          margin-inline: auto;
-        }
-      }
-
-      .suitable-list {
-        position: relative;
-
-        &::before,
-        &::after {
-          background-repeat: no-repeat;
-          background-size: contain;
-          content: "";
-          position: absolute;
-          z-index: 10;
-        }
-
-        &::before {
-          background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/optometry.svg");
-          bottom: 8%;
-          height: 18.462vw;
-          left: -30px;
-          max-height: 300px;
-          max-width: 388px;
-          rotate: 22deg;
-          width: 34.872vw;
-        }
-
-        &::after {
-          background-image: url("https://static.cmermedical.com.hk/smile/assets/lasik/reading.svg");
-          bottom: 22%;
-          height: 28.718vw;
-          right: 18px;
-          rotate: 5deg;
-          width: 21.538vw;
-        }
-      }
-
-      .suitable-item {
-        align-items: center;
-        aspect-ratio: 1 / 1;
-        background-color: #fff;
-        border: 1px solid #4570b6;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        width: 54%;
-      }
-    }
-  }
-
-  @media screen and (max-width: 767px) {
-    .page-lasik {
-      .principle {
-        .principle-item::before {
-          background-repeat: no-repeat;
-          background-size: contain;
-          content: "";
-          height: 3.077vw;
-          position: absolute;
-          width: 27.692vw;
-        }
-
-        .principle-item:first-child::before {
-          background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTAiIGhlaWdodD0iMTMiIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCAxMTAgMTMiPjxwYXRoIHN0cm9rZT0iIzQ1NzBiNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9Ii40NjgiIGQ9Ik0xMDguODc1IDEyLjM5OCA5Ni43MTEuMjM0Ii8+PHBhdGggc3Ryb2tlPSIjNDU3MGI2IiBzdHJva2Utd2lkdGg9Ii40NjgiIGQ9Ik0wIDEyLjQwNmgxMDguODc2Ii8+PC9zdmc+");
-          left: 100%;
-          top: 60%;
-        }
-
-        .principle-item:nth-child(2)::before {
-          background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNCIgaGVpZ2h0PSI3MyIgZmlsbD0ibm9uZSIgdmlld0JveD0iMCAwIDE0IDczIj48cGF0aCBzdHJva2U9IiM0NTcwYjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIuNDY4IiBkPSJNMS4xNTMgNzIuMjEzIDEyLjExIDU4Ljk1Ii8+PHBhdGggc3Ryb2tlPSIjNDU3MGI2IiBzdHJva2Utd2lkdGg9Ii40NjgiIGQ9Ik0uNzAzIDB2NzIuNTE5Ii8+PC9zdmc+");
-          bottom: -20vw;
-          height: 18.462vw;
-          right: 35%;
-          width: 3.59vw;
-        }
-
-        .principle-item:nth-child(3)::before {
-          background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDUiIGhlaWdodD0iMTMiIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCAxMDUgMTMiPjxwYXRoIHN0cm9rZT0iIzQ1NzBiNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9Ii40NjgiIGQ9Ik0uMjM0IDEyLjM5OCAxMi4zOTguMjM0Ii8+PHBhdGggc3Ryb2tlPSIjNDU3MGI2IiBzdHJva2Utd2lkdGg9Ii40NjgiIGQ9Ik0uMjM0IDEyLjYzMkgxMDQuNzkiLz48L3N2Zz4=");
-          right: 90%;
-          top: 55%;
-        }
-      }
-
-      .suitable {
-        .suitable-item:nth-child(2) {
-          margin-left: -8%;
-          z-index: 10;
-        }
-
-        .suitable-item:nth-child(3) {
-          margin-right: -8%;
-        }
-
-        .suitable-item:nth-child(3),
-        .suitable-item:nth-child(4) {
-          margin-top: -8%;
-        }
-
-        .suitable-item:nth-child(5) {
-          margin-top: -6%;
-        }
-      }
-    }
-  }
-
-  @media screen and (min-width: 600px) and (max-width: 767px) {
-    .page-lasik {
-      .banner .banner-subtitle {
-        font-size: 15px;
-        line-height: 1.45;
-      }
-
-      .intro {
-        aspect-ratio: auto;
-        padding-block: 36px;
-
-        .intro-main {
-          height: 420px;
-          width: 420px;
-        }
-      }
-
-      .suitable {
-        .suitable-intro {
-          margin-bottom: 24px;
-          padding-top: 72px;
-          width: 360px;
-        }
-
-        .suitable-list {
-          gap: 16px;
-        }
-
-        .suitable-item {
-          margin: 0;
-          width: 190px;
-
-          &:nth-child(n + 2) {
-            margin: 0;
-          }
-        }
-      }
-    }
-  }
-
-  @media screen and (min-width: 768px) {
-    .page-lasik {
-      .title-normal {
-        font-size: 30px;
-        letter-spacing: 0.1em;
-      }
-
-      .banner {
-        .banner-hero-heading {
-          .banner-lasik-en {
-            font-size: clamp(64px, 8vw, 136px);
-            line-height: 1;
-          }
-
-          .banner-lasik-zh {
-            font-size: clamp(2.25rem, 3.8vw, 4.5rem);
-            line-height: 1;
-          }
-        }
-
-        .banner-subtitle {
-          font-size: clamp(1rem, 1.4vw, 1.875rem);
-        }
-
-        .banner-bg::before {
-          left: auto;
-          right: 20%;
-          top: 16px;
-        }
-      }
-
-      .benefits {
-        .benefits-item {
-          border-width: 0;
-
-          &:not(:last-child) {
-            border-right: 2px solid #4570b6;
-          }
-        }
-      }
-
-      .principle {
-        .principle-item:nth-child(3) {
-          order: 3;
-        }
-
-        .principle-item:nth-child(4) {
-          order: 4;
-        }
-
-        .principle-item .principle-num {
-          font-size: clamp(2.5rem, 3.5vw, 6.25rem);
-          -webkit-text-stroke-width: 1px;
-        }
-      }
-
-      .suitable {
-        .suitable-intro::before {
-          height: 26vw;
-          left: -44px;
-          max-height: 333px;
-          max-width: 166px;
-          top: -80px;
-          width: 16vw;
-          z-index: 10;
-        }
-
-        .suitable-intro::after {
-          height: 30vw;
-          max-height: 364px;
-          max-width: 132px;
-          width: 14vw;
-          z-index: -1;
-        }
-
-        .suitable-list::before {
-          bottom: -60%;
-          height: 9.531vw;
-          left: -12px;
-          max-height: 182px;
-          max-width: 344px;
-          width: 17.969vw;
-        }
-
-        .suitable-list::after {
-          bottom: -10%;
-          height: 20vw;
-          max-height: 288px;
-          max-width: 232px;
-          right: 27%;
-          rotate: 2deg;
-          width: 16vw;
-        }
-
-        .suitable-item {
-          border-width: 2px;
-          width: 27%;
-
-          &:nth-child(2n) {
-            margin: 0 -9%;
-            z-index: 10;
-          }
-
-          &:first-child {
-            transform: translate(5%);
-          }
-
-          &:nth-child(5) {
-            transform: translate(-5%);
-          }
-
-          &:nth-child(2) {
-            transform: translate(-15%, 75%);
-          }
-
-          &:nth-child(4) {
-            transform: translate(15%, 75%);
-          }
-
-          &:nth-child(3) {
-            transform: translateY(100%);
-          }
-        }
-      }
-    }
-  }
-
-  @media screen and (min-width: 768px) and (max-width: 1023px) {
-    .page-lasik {
-      .intro {
-        aspect-ratio: auto;
-        min-height: 480px;
-        padding-block: 32px;
-      }
-    }
-  }
-
-  @media screen and (min-width: 1024px) {
-    .page-lasik {
-      .banner .banner-bg::before {
-        top: 48px;
-      }
-
-      .suitable .suitable-intro::after {
-        top: -100px;
-      }
-    }
-  }
-
-  @media screen and (max-width: 359px) {
-    .page-lasik .suitable .suitable-desc {
-      letter-spacing: 0.1em;
-      margin-top: -12px;
-    }
-  }
-
-  @media screen and (min-width: 1920px) {
-    .page-lasik .suitable .suitable-list::before {
-      left: -15%;
-    }
-  }
-
-  @media screen and (min-width: 2560px) {
-    .page-lasik .suitable::before {
-      top: -8vw;
-    }
-  }
-</style>
