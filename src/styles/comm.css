@@ -9,11 +9,11 @@
 
 :root {
   /* 全域字體與數字變量控制 (Single Source of Truth) */
-  /* 英文與數字優先使用本地 Poppins，中文字符自動優雅回退至香港在地字體 PingFang HK / Noto Sans HK */
+  /* 英文與數字優先使用本地 Poppins，繁中回退至在地字體；簡中頁面於 html[lang="zh-cn"] 完全覆寫為純系統默認字體 */
   --font-en: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-number: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "DIN Alternate", "Helvetica Neue", sans-serif;
   --font-hk: "Poppins", -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei", "微軟正黑體", sans-serif;
-  --font-sc: "Poppins", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "微软雅黑", sans-serif;
+  --font-sc: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* 核心品牌色系 (Single Source of Truth) */
   --color-primary: #4570b6;
@@ -82,10 +82,10 @@
   --spacing-15: 3.75rem; /* 60px */
   --spacing-18: 4.5rem;  /* 72px */
 
-  /* 英文與數字優先使用本地 Poppins，中文字符自動優雅回退至在地高清晰字體 (平滑相容 iOS / Android / Windows) */
+  /* 英文與數字優先使用本地 Poppins，中文字符自動優雅回退至在地高清晰字體；簡中環境僅使用系統默認字體 */
   --font-en: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-hk: "Poppins", -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei", "微軟正黑體", sans-serif;
-  --font-sc: "Poppins", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "微软雅黑", sans-serif;
+  --font-sc: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* 微動效動畫 */
   --animate-shake: shake 0.5s ease-in-out;
@@ -157,7 +157,10 @@ html[lang="zh-tw"] {
 }
 html[lang="zh"],
 html[lang="zh-cn"] {
-  font-family: var(--font-sc), sans-serif;
+  /* 簡體版頁面漢字全面覆寫為僅使用系統默認字體，不加載任何繁體字體 */
+  --font-hk: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sc: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sc);
 }
 
 /* 高亮選區美化 */
@@ -306,7 +309,7 @@ img {
   padding-bottom: 32px;
   margin-bottom: 20px;
   color: #4570b6;
-  font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+  font-family: var(--font-hk), sans-serif;
   font-size: 30px;
   font-style: normal;
   font-weight: 500;
@@ -619,7 +622,7 @@ summary.faq-header::before {
 
 .page-banner-content .page-banner-title {
   color: var(--color-primary);
-  font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+  font-family: var(--font-hk), sans-serif;
   font-size: clamp(22px, 2.5vw, 30px);
   font-weight: 700;
   line-height: 1.35;
@@ -707,7 +710,7 @@ summary.faq-header::before {
 }
 
 html[lang="zh-cn"] .page-banner-content .page-banner-title {
-  font-family: var(--font-sc), "Noto Sans SC", sans-serif;
+  font-family: var(--font-sc);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -806,7 +809,7 @@ html[lang="zh-cn"] .page-banner-content .page-banner-title {
 
 .media-card .media-card-title {
   color: var(--color-primary);
-  font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+  font-family: var(--font-hk), sans-serif;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.4;
@@ -825,7 +828,7 @@ html[lang="zh-cn"] .page-banner-content .page-banner-title {
 
 .media-card .media-card-excerpt {
   color: var(--color-desc);
-  font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+  font-family: var(--font-hk), sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.6;
@@ -920,7 +923,7 @@ html[lang="zh-cn"] .page-banner-content .page-banner-title {
 
 html[lang="zh-cn"] .media-card .media-card-title,
 html[lang="zh-cn"] .media-card .media-card-excerpt {
-  font-family: var(--font-sc), "Noto Sans SC", sans-serif;
+  font-family: var(--font-sc);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -945,7 +948,7 @@ html[lang="zh-cn"] .media-card .media-card-excerpt {
 
 .blog-heading span {
   color: #4570b6;
-  font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+  font-family: var(--font-hk), sans-serif;
   font-style: normal;
   font-weight: 500;
 }
@@ -1017,7 +1020,7 @@ html[lang="zh-cn"] .media-card .media-card-excerpt {
 }
 
 html[lang="zh-cn"] .blog-heading span {
-  font-family: var(--font-sc), "Noto Sans SC", sans-serif;
+  font-family: var(--font-sc);
 }
 
 /* -------------------------------------------------------------------------- */

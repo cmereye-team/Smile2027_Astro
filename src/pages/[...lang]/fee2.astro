@@ -695,7 +695,11 @@ const comparePayload = {
                 >
                   <span class="presby-tab-name">CMER CLEAR-Vision</span>
                   <span class="presby-tab-sub">{isCn ? "人工晶体置换术" : "人工晶體置換術"}</span>
-                  <span class="presby-tab-badge">{isCn ? "单眼 HK$25,000 起" : "單眼 HK$25,000 起"}</span>
+                  <span class="presby-tab-badge">
+                    <span class="presby-tab-badge-note">{isCn ? "单眼" : "單眼"}</span>
+                    {" HK$25,000 "}
+                    <span class="presby-tab-badge-note">{isCn ? "起" : "起"}</span>
+                  </span>
                 </label>
 
                 <label

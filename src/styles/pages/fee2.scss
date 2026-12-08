@@ -6,7 +6,7 @@
 .fee {
   --fee-sticky-top: 55px;
 
-  font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+  font-family: var(--font-hk), sans-serif;
   // 必須為 clip 而非 hidden，避免截斷內部 position: sticky 價錢置頂列
   overflow-x: clip;
   position: relative;
@@ -34,8 +34,8 @@
 }
 
 .clear-title {
-  font-size: 22px;
-  margin-bottom: 20px;
+  font-size: 26px;
+  margin-bottom: 16px;
   text-align: center;
 
   @media screen and (min-width: 992px) {
@@ -46,8 +46,10 @@
 
 .clear-head {
   color: #4570b6 !important;
-  height: 36px !important;
-  font-weight: 700 !important;
+  height: 40px !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  padding: 8px 4px !important;
 
   @media screen and (min-width: 992px) {
     height: 58px !important;
@@ -135,7 +137,7 @@
 
         h1 {
           color: #4570b6;
-          font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+          font-family: var(--font-hk), sans-serif;
           font-size: 6vw;
           font-weight: 400;
           line-height: 109.4%;
@@ -147,7 +149,7 @@
 
           a {
             color: #6d6e71;
-            font-family: var(--font-hk), "Noto Sans HK", sans-serif;
+            font-family: var(--font-hk), sans-serif;
             font-size: 3.1vw;
             font-weight: 500;
             line-height: 1.6;
@@ -1713,7 +1715,7 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
     }
   }
 
-  // 書籤貼合式分頁標籤：選中項向下貼合表格邊框、未選中略為退縮
+  // 書籤貼合式分頁標籤：移動端針對老花受眾優化，中文療程主名置頂放大、英文退居小字，價錢徽章醒目對比
   .presby-tab-btn {
     position: relative;
     display: flex;
@@ -1727,13 +1729,17 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
     border-radius: 11px 11px 0 0;
     background: #f6fafd;
     color: #60605f;
-    padding: 8px 4px;
+    padding: 8px 2px;
     margin-top: 6px;
     cursor: pointer;
     transition: background-color 0.2s ease, border-color 0.2s ease, margin-top 0.18s ease, padding 0.18s ease;
 
     &:hover {
       background: var(--tab-surface, #f6fafd);
+    }
+
+    @media screen and (min-width: 600px) {
+      padding: 10px 8px;
     }
 
     @media screen and (min-width: 992px) {
@@ -1753,14 +1759,24 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
   #presby-radio-lbv:checked ~ .presby-tabs-nav .presby-tab-lbv,
   #presby-radio-viva:checked ~ .presby-tabs-nav .presby-tab-viva {
     margin-top: 0;
-    padding-top: 11px;
-    padding-bottom: 12px;
+    padding-top: 10px;
+    padding-bottom: 11px;
     background: var(--tab-surface, #f6fafd);
     border-color: var(--tab-accent, #4570b6);
     border-bottom-color: var(--tab-surface, #fff);
     margin-bottom: -2px;
     z-index: 3;
     box-shadow: 0 -4px 14px -6px rgba(69, 112, 182, 0.2);
+
+    .presby-tab-sub {
+      color: #4570b6;
+    }
+
+    .presby-tab-badge {
+      background: #4570b6;
+      border-color: #4570b6;
+      color: #fff;
+    }
 
     @media screen and (min-width: 992px) {
       padding-top: 18px;
@@ -1799,60 +1815,83 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
   }
 
   .presby-tab-name {
-    font-family: "Poppins", var(--font-hk), sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    line-height: 1.25;
-    color: #4570b6;
+    order: 2;
+    margin-top: 2px;
+    font-family: var(--font-en), sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #60605f;
+    letter-spacing: -0.02em;
 
     @media screen and (min-width: 600px) {
-      font-size: 16px;
+      font-size: 13px;
     }
 
     @media screen and (min-width: 992px) {
+      order: 0;
+      margin-top: 0;
       font-size: 21px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #4570b6;
+      letter-spacing: 0;
     }
   }
 
   .presby-tab-sub {
-    margin-top: 3px;
-    font-size: 10.5px;
-    font-weight: 500;
-    line-height: 1.3;
-    color: #60605f;
-
-    @media screen and (min-width: 600px) {
-      font-size: 12px;
-    }
-
-    @media screen and (min-width: 992px) {
-      font-size: 15px;
-      margin-top: 4px;
-    }
-  }
-
-  .presby-tab-badge {
-    margin-top: 6px;
-    display: inline-block;
-    max-width: 100%;
-    padding: 2px 6px;
-    border-radius: 999px;
-    background: var(--tab-pill-bg, #f6fafd);
-    border: 1px solid var(--tab-accent, #d0d0d0);
-    color: #4570b6;
-    font-size: 10px;
+    order: 1;
+    margin-top: 0;
+    font-size: 12.5px;
     font-weight: 800;
-    line-height: 1.35;
+    line-height: 1.25;
     letter-spacing: -0.02em;
-    white-space: nowrap;
+    color: #1e293b;
 
     @media screen and (min-width: 600px) {
-      padding: 3px 10px;
-      font-size: 12px;
+      font-size: 15px;
       letter-spacing: 0;
     }
 
     @media screen and (min-width: 992px) {
+      order: 0;
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #515151;
+    }
+  }
+
+  .presby-tab-badge {
+    order: 3;
+    margin-top: 5px;
+    display: inline-block;
+    max-width: 100%;
+    padding: 2px 4px;
+    border-radius: 6px;
+    background: var(--tab-pill-bg, #f6fafd);
+    border: 1px solid var(--tab-accent, #d0d0d0);
+    color: #4570b6;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+
+    .presby-tab-badge-note {
+      font-size: 0.78em;
+      font-weight: 700;
+    }
+
+    @media screen and (min-width: 600px) {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    @media screen and (min-width: 992px) {
+      order: 0;
       margin-top: 10px;
       padding: 4px 14px;
       font-size: 17px;
@@ -1885,16 +1924,25 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
   .presby-show-all-row {
     display: flex;
     justify-content: flex-end;
-    margin-top: 12px;
+    margin-top: 14px;
   }
 
   .presby-show-all-btn {
     color: #4570b6;
-    font-size: 13px;
+    background: #f6fafd;
+    border: 1.5px solid #4570b6;
+    border-radius: 999px;
+    font-size: 14.5px;
     font-weight: 700;
-    text-decoration: underline;
+    text-decoration: none;
     cursor: pointer;
-    padding: 4px 2px;
+    padding: 8px 16px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: #4570b6;
+      color: #fff;
+    }
 
     .label-collapse {
       display: none;
@@ -1902,6 +1950,7 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
 
     @media screen and (min-width: 992px) {
       font-size: 16px;
+      padding: 9px 20px;
     }
   }
 
@@ -1951,9 +2000,11 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
   thead th:first-child {
     background: #f6fafd;
     color: #4570b6;
-    font-size: 14px;
-    font-weight: 700;
-    width: 27%;
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    width: 30%;
+    padding: 12px 6px;
 
     @media screen and (min-width: 992px) {
       width: 24%;
@@ -1962,12 +2013,37 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
     }
   }
 
+  thead th:not(:first-child) {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  }
+
   thead th h3 {
-    font-size: 16px;
+    font-size: 17.5px;
+    font-weight: 800;
     line-height: 1.35;
 
     @media screen and (min-width: 992px) {
       font-size: 22px;
+    }
+  }
+
+  tbody tr td {
+    font-size: 16px;
+    line-height: 1.4;
+    padding: 15px 6px;
+
+    @media screen and (min-width: 992px) {
+      font-size: 20px;
+      padding: 22px 12px;
+    }
+  }
+
+  tbody tr > td:nth-child(1) {
+    font-size: 16px;
+    font-weight: 700;
+
+    @media screen and (min-width: 992px) {
+      font-size: 19px;
     }
   }
 
@@ -1977,12 +2053,15 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
 
   // 老花價錢大字號凸顯 + EPS 橘色標記
   tbody td.fee-price-cell {
-    font-size: 15px;
+    font-size: 17.5px;
     font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
     color: #4570b6;
 
     @media screen and (min-width: 600px) {
-      font-size: 18px;
+      font-size: 20px;
+      letter-spacing: 0;
     }
 
     @media screen and (min-width: 992px) {
@@ -1993,10 +2072,28 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
 
   tbody td.fee-eps-cell {
     color: #ff7e36;
+    font-size: 16.5px;
 
     @media screen and (min-width: 992px) {
       font-size: 22px;
     }
+  }
+}
+
+#presby-panel-lbv .presby-table tbody td.fee-price-cell,
+#presby-panel-viva .presby-table tbody td.fee-price-cell {
+  font-size: 22px;
+
+  @media screen and (min-width: 992px) {
+    font-size: 28px;
+  }
+}
+
+#presby-panel-lbv .presby-table tbody td.fee-eps-cell {
+  font-size: 18px;
+
+  @media screen and (min-width: 992px) {
+    font-size: 24px;
   }
 }
 

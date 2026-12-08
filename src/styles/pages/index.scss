@@ -166,7 +166,7 @@
           width: 100%;
           color: #fff;
           text-align: center;
-          font-family: "Noto Sans HK", sans-serif;
+          font-family: var(--font-hk), sans-serif;
           font-size: 20px;
           font-style: normal;
           font-weight: 500;
@@ -441,7 +441,7 @@
         text-align: center;
         .centerIntroBox-top-title {
           color: #4570b6;
-          font-family: "Noto Sans HK", sans-serif;
+          font-family: var(--font-hk), sans-serif;
           font-size: 24px;
           font-style: normal;
           font-weight: 700;
@@ -460,7 +460,7 @@
           width: fit-content;
           margin: 0 auto;
           color: #4570b6;
-          font-family: "Noto Sans TC", sans-serif;
+          font-family: var(--font-hk), sans-serif;
           font-size: 16px;
           font-style: normal;
           font-weight: 500;
@@ -492,7 +492,7 @@
     .centerSevice-service-title {
       text-align: center;
       color: #4570b6;
-      font-family: "Noto Sans HK", sans-serif;
+      font-family: var(--font-hk), sans-serif;
       font-size: 24px;
       font-style: normal;
       font-weight: 700;
@@ -591,7 +591,7 @@
           align-items: flex-start;
           padding: 16px 36px 16px 18px;
           color: #ffffff;
-          font-family: "Noto Sans HK", -apple-system, sans-serif;
+          font-family: var(--font-hk), sans-serif;
           font-size: 15px;
           font-style: normal;
           font-weight: 600;
@@ -664,7 +664,7 @@
         background: #4570b6;
         color: #fff;
         text-align: center;
-        font-family: "Noto Sans TC", sans-serif;
+        font-family: var(--font-hk), sans-serif;
         font-size: 16px;
         font-style: normal;
         font-weight: 700;
