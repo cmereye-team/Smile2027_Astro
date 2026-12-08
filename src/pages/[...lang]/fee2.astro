@@ -179,10 +179,9 @@ const comparePayload = {
             </div>
           </div>
 
-          <div class="fee-compare-sentinel" id="fee-compare-sentinel" aria-hidden="true" />
-
-          {/* 純 CSS Sticky 吸頂列：原版舒展高度，進入吸頂後零抖動收窄至 200px 內 */}
-          <div class="fee-compare-sticky" id="fee-compare-sticky">
+          <div class="fee-compare-scope">
+            {/* 純 CSS Sticky 吸頂列：借用全站 #site-header.is-compact 狀態自動收窄至 <200px，零多餘 Sticky JS */}
+            <div class="fee-compare-sticky" id="fee-compare-sticky">
             <div class="fee-compare-sticky-grid site-container">
               <div class="fee-compare-corner">
                 <div set:html={fee.table1.originNote} />
@@ -490,8 +489,9 @@ const comparePayload = {
               </div>
             </div>
           </div>
+          </div>
 
-          {/* 完整 8 欄價目總覽（原生 <details> 保留全表靜態 DOM 與 SEO 語意） */}
+          {/* 完整 8 欄價目總覽（移出 sticky 作用域，展開後不再被上方吸頂列遮蓋） */}
           <details class="fee-full-catalog site-container">
             <summary class="fee-full-catalog-summary">
               {isCn ? "展开全部 8 项激光 / ICL 收费完整一览表" : "展開全部 8 項激光 / ICL 收費完整一覽表"}
@@ -1127,56 +1127,8 @@ const comparePayload = {
 
       const rowsContainer = document.getElementById("fee-compare-rows");
       const diffToggleBtn = document.getElementById("fee-diff-toggle") as HTMLButtonElement | null;
-      const stickyBar = document.getElementById("fee-compare-sticky");
-      const stickySentinel = document.getElementById("fee-compare-sentinel");
-      const siteHeader = document.getElementById("site-header");
 
-      // 0. 零抖動 Sticky 高度收斂：進入吸頂才收窄至 <200px，並以 margin-bottom 精準補償差值確保文檔流高度不變 + 12px 遲滯閾值
-      if (stickyBar && stickySentinel) {
-        let isStuck = false;
-        let stuckRaf = false;
-
-        const updateStickyState = () => {
-          stuckRaf = false;
-          const headerH = siteHeader
-            ? Math.round(siteHeader.getBoundingClientRect().height)
-            : window.innerWidth >= 1024
-              ? 116
-              : 55;
-          document.documentElement.style.setProperty("--fee-sticky-top", `${headerH}px`);
-
-          const sentinelTop = stickySentinel.getBoundingClientRect().top;
-          const shouldStick = isStuck ? sentinelTop <= headerH + 12 : sentinelTop <= headerH + 2;
-
-          if (shouldStick === isStuck) return;
-
-          if (shouldStick) {
-            const unstuckH = stickyBar.offsetHeight;
-            stickyBar.classList.add("is-stuck");
-            const stuckH = stickyBar.offsetHeight;
-            const delta = Math.max(0, unstuckH - stuckH);
-            stickyBar.style.setProperty("--sticky-compensate", `${delta}px`);
-            isStuck = true;
-          } else {
-            stickyBar.classList.remove("is-stuck");
-            stickyBar.style.setProperty("--sticky-compensate", "0px");
-            isStuck = false;
-          }
-        };
-
-        const scheduleStickyCheck = () => {
-          if (!stuckRaf) {
-            stuckRaf = true;
-            window.requestAnimationFrame(updateStickyState);
-          }
-        };
-
-        updateStickyState();
-        window.addEventListener("scroll", scheduleStickyCheck, { passive: true });
-        window.addEventListener("resize", scheduleStickyCheck, { passive: true });
-      }
-
-      // 1. Dropdown 對比、智慧連動配對與自動差異凸顯
+      // 1. Dropdown 對比、智慧連動配對與自動差異凸顯（Sticky 吸頂收窄由純 CSS :has(#site-header.is-compact) 處理，零 JS 輪子）
       const selects = Array.from(
         compareSection.querySelectorAll<HTMLSelectElement>("select[data-col-select]")
       );

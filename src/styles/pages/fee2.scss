@@ -554,21 +554,20 @@
 }
 
 // 純 CSS Sticky 方案頭＋價錢＋網站原生 CTA 按鈕（透過 CSS --var 與 header 無縫對齊，零 JS 抖動）
-.fee-compare-sentinel {
-  height: 1px;
-  pointer-events: none;
+// Sticky 作用域僅包覆比較表 7 列，確保下滑至 8 欄總覽表時自動解除吸頂不遮擋
+.fee-compare-scope {
+  position: relative;
 }
 
-// 滾動前後雙態 Sticky 方案頭：未吸頂維持舒適舒展高度，進入吸頂 (.is-stuck) 收窄至 <= 200px 並補償 margin-bottom 杜絕任何抖動
+// 借用 Header 全站既有 .is-compact 狀態：未滾動維持舒展高度，滾動後純 CSS 收窄至 < 200px（零 Sticky JS、零 is-stuck 輪子）
 .fee-compare-sticky {
   position: sticky;
-  top: var(--fee-sticky-top, var(--header-height, 55px));
+  top: var(--header-height, var(--fee-sticky-top));
   z-index: 30;
   background: #fff;
   border-top: 1px solid #d0d0d0;
   border-bottom: 1px solid #d0d0d0;
   padding-block: 6px;
-  margin-bottom: var(--sticky-compensate, 0px);
 
   @media screen and (min-width: 992px) {
     padding-block: 10px;
@@ -840,60 +839,59 @@
       font-size: 15px;
     }
   }
+}
 
-  // 進入吸頂態：快速精簡收窄至 < 200px，不加入高度過渡以避免捲動回彈
-  &.is-stuck {
-    padding-block: 4px;
-    box-shadow: 0 10px 24px -10px rgba(69, 112, 182, 0.26);
+body:has(#site-header.is-compact) .fee-compare-sticky {
+  padding-block: 4px;
+  box-shadow: 0 10px 24px -10px rgba(69, 112, 182, 0.24);
 
-    .fee-col-price-tag {
-      display: none;
+  .fee-col-price-tag {
+    display: none;
+  }
+
+  @media screen and (min-width: 992px) {
+    padding-block: 5px;
+
+    .fee-compare-corner {
+      padding: 6px 8px;
+      font-size: 18px;
+
+      span {
+        font-size: 13px;
+        margin-top: 2px;
+      }
     }
 
-    @media screen and (min-width: 992px) {
-      padding-block: 5px;
+    .fee-col-select-band {
+      padding: 5px 10px;
+    }
 
-      .fee-compare-corner {
-        padding: 6px 8px;
-        font-size: 18px;
+    .fee-compare-select {
+      padding: 4px 28px 4px 9px;
+      font-size: 15px;
+      line-height: 1.2;
+    }
 
-        span {
-          font-size: 13px;
-          margin-top: 2px;
-        }
-      }
+    .fee-col-price-stage {
+      padding: 6px 10px 7px;
+      gap: 3px;
+    }
 
-      .fee-col-select-band {
-        padding: 5px 10px;
-      }
+    .fee-col-price-main {
+      font-size: clamp(24px, 2vw, 29px);
+      line-height: 1.05;
+    }
 
-      .fee-compare-select {
-        padding: 4px 28px 4px 9px;
-        font-size: 15px;
-        line-height: 1.2;
-      }
+    .fee-col-price-sub {
+      min-height: 16px;
+      margin-top: 1px;
+      font-size: 13px;
+      line-height: 1.15;
+    }
 
-      .fee-col-price-stage {
-        padding: 6px 10px 7px;
-        gap: 3px;
-      }
-
-      .fee-col-price-main {
-        font-size: clamp(24px, 2vw, 29px);
-        line-height: 1.05;
-      }
-
-      .fee-col-price-sub {
-        min-height: 16px;
-        margin-top: 1px;
-        font-size: 13px;
-        line-height: 1.15;
-      }
-
-      .fee-col-book-btn {
-        padding: 5px 15px;
-        font-size: 14px;
-      }
+    .fee-col-book-btn {
+      padding: 5px 15px;
+      font-size: 14px;
     }
   }
 }
@@ -1330,6 +1328,10 @@
     border-radius: 0 0 12px 12px;
     overflow-x: auto;
     background: #fff;
+
+    @media screen and (min-width: 1024px) {
+      overflow-x: visible;
+    }
   }
 }
 
@@ -1404,13 +1406,71 @@
 }
 
 .fee-full-table {
-  min-width: 860px;
+  min-width: 780px;
 
   thead tr > th:nth-child(1) {
     background: #f6fafd;
     color: #4570b6;
     font-weight: 500;
-    min-width: 120px;
+    min-width: 110px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    min-width: 0;
+    table-layout: fixed;
+    width: 100%;
+
+    thead tr > th:nth-child(1) {
+      width: 11.5%;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    thead th:not(:first-child) {
+      height: 118px;
+      font-size: 15px;
+      padding: 12px 4px;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    tbody tr td {
+      font-size: 14.5px;
+      padding: 16px 4px;
+      overflow-wrap: break-word;
+    }
+
+    tbody tr > td:nth-child(1) {
+      font-size: 14.5px;
+      padding-inline: 6px;
+    }
+
+    .whitespace-nowrap {
+      white-space: normal;
+      font-size: 12.5px;
+      line-height: 1.25;
+    }
+  }
+
+  @media screen and (min-width: 1310px) {
+    thead th:not(:first-child) {
+      font-size: 17px;
+      padding: 14px 6px;
+    }
+
+    tbody tr td {
+      font-size: 16.5px;
+      padding: 18px 6px;
+    }
+
+    tbody tr > td:nth-child(1) {
+      font-size: 16px;
+    }
+
+    .whitespace-nowrap {
+      font-size: 13.5px;
+    }
   }
 
   thead tr > th:nth-child(2) {
