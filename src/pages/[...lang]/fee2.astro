@@ -8,13 +8,16 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SchemaFeeCatalog from "@/components/seo/SchemaFeeCatalog.astro";
 import SchemaBreadcrumb from "@/components/seo/SchemaBreadcrumb.astro";
+import SchemaFAQ from "@/components/seo/SchemaFAQ.astro";
 import { i18nPaths, getLangFromUrl } from "@/i18n/utils";
 import { FEE_ZH_HK, FEE_ZH_CN } from "@/data/feeData";
+import { toSchemaFaqs } from "@/data/faqData";
 import {
   getFeeComparePlans,
   getFeeComparePresets,
   getFeeComparePairingMap,
   getFeeFootnoteMap,
+  getFeeRelatedFaqs,
   withInteractiveFootnotes,
   formatCountHtml,
   type FeeComparePlan,
@@ -42,6 +45,8 @@ const comparePlans: FeeComparePlan[] = rawComparePlans.map((plan) => ({
 const comparePresets = getFeeComparePresets(lang);
 const comparePairingMap = getFeeComparePairingMap();
 const footnoteMap = getFeeFootnoteMap(fee);
+const feeRelatedFaqs = getFeeRelatedFaqs(lang);
+const feeSchemaFaqs = toSchemaFaqs(feeRelatedFaqs);
 
 const defaultColIds: [string, string, string] = [
   "pro2-care",
@@ -91,6 +96,7 @@ const comparePayload = {
       { name: fee.breadcrumb.current, url: isCn ? "/cn/fee2/" : "/fee2/" },
     ]}
   />
+  <SchemaFAQ faqs={feeSchemaFaqs} />
 
   <div class="fee">
     <div class="fee-wrap">
@@ -649,13 +655,38 @@ const comparePayload = {
               {fee.table2.title}
             </h2>
 
-            <div class="presby-tabs-wrap" id="presby-tabs-wrap" data-active-tab="clear-vision">
+            {/* 純 CSS :checked 控制分頁與全展切換（支援跨代 iOS / Android WebView，0 JS 依賴） */}
+            <div class="presby-tabs-wrap" id="presby-tabs-wrap">
+              <input
+                type="radio"
+                name="presby-tab"
+                id="presby-radio-clear"
+                class="presby-state-input sr-only"
+                checked
+              />
+              <input
+                type="radio"
+                name="presby-tab"
+                id="presby-radio-lbv"
+                class="presby-state-input sr-only"
+              />
+              <input
+                type="radio"
+                name="presby-tab"
+                id="presby-radio-viva"
+                class="presby-state-input sr-only"
+              />
+              <input
+                type="checkbox"
+                id="presby-show-all-check"
+                class="presby-state-input sr-only"
+              />
+
               <div class="presby-tabs-nav" role="tablist" aria-label={fee.table2.title}>
-                <button
-                  type="button"
+                <label
+                  for="presby-radio-clear"
                   role="tab"
                   id="presby-tab-clear"
-                  aria-selected="true"
                   aria-controls="presby-panel-clear"
                   data-presby-tab="clear-vision"
                   class="presby-tab-btn presby-tab-clear"
@@ -663,37 +694,33 @@ const comparePayload = {
                   <span class="presby-tab-name">CMER CLEAR-Vision</span>
                   <span class="presby-tab-sub">{isCn ? "人工晶体置换术" : "人工晶體置換術"}</span>
                   <span class="presby-tab-badge">{isCn ? "单眼 HK$25,000 起" : "單眼 HK$25,000 起"}</span>
-                </button>
+                </label>
 
-                <button
-                  type="button"
+                <label
+                  for="presby-radio-lbv"
                   role="tab"
                   id="presby-tab-lbv"
-                  aria-selected="false"
                   aria-controls="presby-panel-lbv"
                   data-presby-tab="lbv"
-                  tabindex="-1"
                   class="presby-tab-btn presby-tab-lbv"
                 >
                   <span class="presby-tab-name">Presbyond LBV</span>
                   <span class="presby-tab-sub">{isCn ? "视觉融合老花激光" : "視覺融合老花激光"}</span>
                   <span class="presby-tab-badge">HK$48,000※</span>
-                </button>
+                </label>
 
-                <button
-                  type="button"
+                <label
+                  for="presby-radio-viva"
                   role="tab"
                   id="presby-tab-viva"
-                  aria-selected="false"
                   aria-controls="presby-panel-viva"
                   data-presby-tab="icl-viva"
-                  tabindex="-1"
                   class="presby-tab-btn presby-tab-viva"
                 >
                   <span class="presby-tab-name">ICL Viva V6</span>
                   <span class="presby-tab-sub">{isCn ? "植入式隐形眼镜" : "植入式隱形眼鏡"}</span>
                   <span class="presby-tab-badge">HK$80,000</span>
-                </button>
+                </label>
               </div>
 
               <div class="presby-tab-panels">
@@ -703,7 +730,7 @@ const comparePayload = {
                   id="presby-panel-clear"
                   aria-labelledby="presby-tab-clear"
                   data-presby-panel="clear-vision"
-                  class="presby-tab-panel is-active"
+                  class="presby-tab-panel"
                 >
                   <table class="table table-clear custom-comparison-table presby-table">
                     <caption class="sr-only">
@@ -862,14 +889,18 @@ const comparePayload = {
               </div>
 
               <div class="presby-show-all-row">
-                <button
-                  type="button"
+                <label
+                  for="presby-show-all-check"
                   class="presby-show-all-btn"
                   id="presby-show-all-btn"
-                  aria-pressed="false"
                 >
-                  {isCn ? "展开同时查看全部 3 款老花方案" : "展開同時查看全部 3 款老花方案"}
-                </button>
+                  <span class="label-expand">
+                    {isCn ? "展开同时查看全部 3 款老花方案" : "展開同時查看全部 3 款老花方案"}
+                  </span>
+                  <span class="label-collapse">
+                    {isCn ? "收起为分页切换" : "收起為分頁切換"}
+                  </span>
+                </label>
               </div>
             </div>
           </div>
@@ -910,6 +941,52 @@ const comparePayload = {
             </svg>
           </a>
         </div>
+
+        {/* 收費與方案對比相關常見問題（直接複用 faqData.ts 官方條目 + FAQPage 雙軌結構化數據） */}
+        {
+          feeRelatedFaqs.length > 0 && (
+            <section
+              id="fee-faq"
+              class="faq-section site-container"
+              aria-labelledby="fee-faq-heading"
+            >
+              <h2 id="fee-faq-heading" class="section-title">
+                {isCn ? "收费及方案对比常见问题" : "收費及方案對比常見問題"}
+              </h2>
+              <div class="faq-accordion-list">
+                {feeRelatedFaqs.map((item, idx) => (
+                  <details
+                    id={item.id}
+                    name="fee-related-faq"
+                    class="faq-item"
+                    open={idx === 0}
+                    itemscope
+                    itemtype="https://schema.org/Question"
+                  >
+                    <summary class="faq-header">
+                      <div class="faq-header-text" itemprop="name">
+                        {item.title}
+                      </div>
+                      <span class="faq-toggle-indicator" aria-hidden="true" />
+                    </summary>
+                    <div
+                      class="faq-content"
+                      itemscope
+                      itemprop="acceptedAnswer"
+                      itemtype="https://schema.org/Answer"
+                    >
+                      <div
+                        class="faq-answer"
+                        itemprop="text"
+                        set:html={item.content}
+                      />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
+        }
 
         {/* 底部註釋與細則說明（100% 保留官方原始文案與符號對照） */}
         <div class="ellipse_explain_bg">
@@ -1434,67 +1511,17 @@ const comparePayload = {
         });
       }
 
-      // 4. 老花矯視 Bowtie 式 Tab 切換與「同時查看全部」展開切換
-      const presbyWrap = document.getElementById("presby-tabs-wrap");
-      if (presbyWrap) {
-        const tabBtns = Array.from(
-          presbyWrap.querySelectorAll<HTMLButtonElement>("[data-presby-tab]")
-        );
-        const panels = Array.from(
-          presbyWrap.querySelectorAll<HTMLElement>("[data-presby-panel]")
-        );
-        const showAllBtn = document.getElementById("presby-show-all-btn") as HTMLButtonElement | null;
-
-        const setPresbyTab = (tabId: string) => {
-          presbyWrap.classList.remove("is-show-all");
-          presbyWrap.dataset.activeTab = tabId;
-          if (showAllBtn) {
-            showAllBtn.setAttribute("aria-pressed", "false");
-            showAllBtn.textContent = payload.labels.showAllPresby;
-          }
-          tabBtns.forEach((btn) => {
-            const active = btn.dataset.presbyTab === tabId;
-            btn.setAttribute("aria-selected", active ? "true" : "false");
-            btn.tabIndex = active ? 0 : -1;
-          });
-          panels.forEach((panel) => {
-            panel.classList.toggle("is-active", panel.dataset.presbyPanel === tabId);
-          });
-        };
-
-        tabBtns.forEach((btn, idx) => {
-          btn.addEventListener("click", () => {
-            const tabId = btn.dataset.presbyTab;
-            if (tabId) setPresbyTab(tabId);
-          });
-          btn.addEventListener("keydown", (e) => {
-            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-            e.preventDefault();
-            const nextIdx =
-              e.key === "ArrowRight"
-                ? (idx + 1) % tabBtns.length
-                : (idx - 1 + tabBtns.length) % tabBtns.length;
-            const nextBtn = tabBtns[nextIdx];
-            if (nextBtn?.dataset.presbyTab) {
-              setPresbyTab(nextBtn.dataset.presbyTab);
-              nextBtn.focus();
-            }
-          });
-        });
-
-        showAllBtn?.addEventListener("click", () => {
-          const nextShowAll = !presbyWrap.classList.contains("is-show-all");
-          presbyWrap.classList.toggle("is-show-all", nextShowAll);
-          showAllBtn.setAttribute("aria-pressed", nextShowAll ? "true" : "false");
-          showAllBtn.textContent = nextShowAll
-            ? payload.labels.collapsePresby
-            : payload.labels.showAllPresby;
-        });
-
-        const hash = window.location.hash.replace("#", "");
-        if (hash === "clear-vision" || hash === "lbv" || hash === "icl-viva") {
-          setPresbyTab(hash);
-        }
+      // 4. 老花矯視已改用純 CSS :checked 控制；僅處理網址 Hash 錨點預設選取
+      const hash = window.location.hash.replace("#", "");
+      if (hash === "clear-vision") {
+        const el = document.getElementById("presby-radio-clear") as HTMLInputElement | null;
+        if (el) el.checked = true;
+      } else if (hash === "lbv") {
+        const el = document.getElementById("presby-radio-lbv") as HTMLInputElement | null;
+        if (el) el.checked = true;
+      } else if (hash === "icl-viva") {
+        const el = document.getElementById("presby-radio-viva") as HTMLInputElement | null;
+        if (el) el.checked = true;
       }
     }
 

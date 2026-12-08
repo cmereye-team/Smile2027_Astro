@@ -565,7 +565,7 @@
   box-shadow: 0 8px 20px -12px rgba(69, 112, 182, 0.22);
 
   @media screen and (min-width: 992px) {
-    padding-block: 10px;
+    padding-block: 6px;
   }
 
   .fee-compare-sticky-grid {
@@ -592,18 +592,18 @@
       color: #4570b6;
       font-size: clamp(20px, 1.5vw, 24px);
       font-weight: 800;
-      line-height: 1.4;
-      padding: 14px 12px;
+      line-height: 1.35;
+      padding: 8px 10px;
       background: #f4fafc;
       border: 1px solid #d0d0d0;
       border-radius: 12px;
 
       span {
-        font-size: clamp(14px, 1vw, 16px);
+        font-size: clamp(14px, 1vw, 15.5px);
         font-weight: 600;
         color: #333333;
-        margin-top: 6px;
-        line-height: 1.45;
+        margin-top: 4px;
+        line-height: 1.4;
       }
     }
   }
@@ -637,7 +637,7 @@
     padding: 5px;
 
     @media screen and (min-width: 992px) {
-      padding: 10px 14px;
+      padding: 6px 10px;
     }
   }
 
@@ -658,9 +658,9 @@
       pointer-events: none;
 
       @media screen and (min-width: 992px) {
-        right: 12px;
-        width: 8px;
-        height: 8px;
+        right: 11px;
+        width: 7px;
+        height: 7px;
       }
     }
   }
@@ -689,18 +689,19 @@
     @media screen and (min-width: 600px) {
       font-size: 14px;
       letter-spacing: 0;
-      padding: 7px 28px 7px 10px;
+      padding: 6px 28px 6px 10px;
     }
 
     @media screen and (min-width: 992px) {
       border-radius: 8px;
-      font-size: 17px;
-      padding: 9px 34px 9px 12px;
+      font-size: 16px;
+      line-height: 1.25;
+      padding: 5px 28px 5px 10px;
     }
   }
 
   .fee-col-price-stage {
-    padding: 6px 5px 8px;
+    padding: 5px 5px 7px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -709,8 +710,8 @@
     flex: 1;
 
     @media screen and (min-width: 992px) {
-      padding: 12px 14px 14px;
-      gap: 8px;
+      padding: 7px 10px 8px;
+      gap: 4px;
     }
   }
 
@@ -724,9 +725,10 @@
     @media screen and (min-width: 992px) {
       display: block;
       color: #60605f;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      margin-bottom: 2px;
+      line-height: 1.1;
+      margin-bottom: 1px;
     }
   }
 
@@ -736,26 +738,26 @@
     font-family: var(--font-en), var(--font-hk), sans-serif;
     font-size: clamp(20px, 5.4vw, 25px);
     font-weight: 900;
-    line-height: 1.15;
+    line-height: 1.08;
     letter-spacing: -0.01em;
 
     @media screen and (min-width: 992px) {
-      font-size: clamp(28px, 2.35vw, 36px);
+      font-size: clamp(27px, 2.2vw, 33px);
     }
   }
 
   // EPS 優惠價 / 散光附加：橘色重點提醒 (#ff7e36)
   .fee-col-price-sub {
-    min-height: 20px;
-    margin-top: 4px;
+    min-height: 18px;
+    margin-top: 2px;
     font-size: 12px;
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.2;
     color: #ff7e36;
 
     @media screen and (min-width: 992px) {
-      min-height: 24px;
-      font-size: 16px;
+      min-height: 18px;
+      font-size: 14px;
     }
   }
 
@@ -803,13 +805,13 @@
     }
 
     @media screen and (min-width: 992px) {
-      padding: 10px 22px;
-      font-size: 16px;
-      gap: 7px;
+      padding: 7px 16px;
+      font-size: 14.5px;
+      gap: 6px;
 
       .fee-btn-arrow {
-        width: 12px;
-        height: 12px;
+        width: 11px;
+        height: 11px;
       }
     }
   }
@@ -1038,6 +1040,42 @@
 .fee-count-unit {
   font-size: 0.92em;
   font-weight: 700;
+}
+
+// 純 CSS 十字十字準星高亮（Hover 任一格同步凸出所在整行與整欄＋欄頭）
+@media (hover: hover) {
+  .fee-compare-rows .fee-compare-row:hover {
+    background: rgba(69, 112, 182, 0.04);
+
+    .fee-row-label {
+      background: #eaf2ff;
+      color: #3c76cd;
+    }
+
+    .fee-row-cell {
+      box-shadow: inset 0 1.5px 0 rgba(69, 112, 182, 0.5), inset 0 -1.5px 0 rgba(69, 112, 182, 0.5);
+      background-image: linear-gradient(rgba(69, 112, 182, 0.05), rgba(69, 112, 182, 0.05));
+    }
+  }
+
+  .fee-compare:has([data-col="0"]:hover) .fee-row-cell[data-col="0"],
+  .fee-compare:has([data-col="1"]:hover) .fee-row-cell[data-col="1"],
+  .fee-compare:has([data-col="2"]:hover) .fee-row-cell[data-col="2"] {
+    box-shadow: inset 2px 0 0 rgba(69, 112, 182, 0.72), inset -2px 0 0 rgba(69, 112, 182, 0.72);
+    background-image: linear-gradient(rgba(69, 112, 182, 0.06), rgba(69, 112, 182, 0.06));
+  }
+
+  .fee-compare:has([data-col="0"]:hover) .fee-compare-col-head[data-col="0"],
+  .fee-compare:has([data-col="1"]:hover) .fee-compare-col-head[data-col="1"],
+  .fee-compare:has([data-col="2"]:hover) .fee-compare-col-head[data-col="2"] {
+    border-color: #4570b6;
+    box-shadow: 0 8px 22px -6px rgba(69, 112, 182, 0.35);
+  }
+
+  .fee-compare .fee-compare-rows .fee-row-cell:hover {
+    box-shadow: inset 0 0 0 2px #4570b6;
+    background-image: linear-gradient(rgba(69, 112, 182, 0.12), rgba(69, 112, 182, 0.12));
+  }
 }
 
 // --------------------------------------------------------------------------
@@ -1534,16 +1572,9 @@
   }
 }
 
+// 純 CSS :checked 相鄰兄弟選擇器控制（跨代 iOS / Android WebView 原生零 JS 支援）
 .presby-tabs-wrap {
   --panel-accent: #cca9dd;
-
-  &[data-active-tab="lbv"] {
-    --panel-accent: #f89b03;
-  }
-
-  &[data-active-tab="icl-viva"] {
-    --panel-accent: #a9ddd7;
-  }
 
   .presby-tabs-nav {
     display: grid;
@@ -1583,27 +1614,48 @@
       background: var(--tab-surface, #f6fafd);
     }
 
-    &[aria-selected="true"] {
-      margin-top: 0;
-      padding-top: 11px;
-      padding-bottom: 12px;
-      background: var(--tab-surface, #f6fafd);
-      border-color: var(--tab-accent, #4570b6);
-      border-bottom-color: var(--tab-surface, #fff);
-      margin-bottom: -2px;
-      z-index: 3;
-      box-shadow: 0 -4px 14px -6px rgba(69, 112, 182, 0.2);
-    }
-
     @media screen and (min-width: 992px) {
       padding: 15px 14px;
       border-radius: 16px 16px 0 0;
-
-      &[aria-selected="true"] {
-        padding-top: 18px;
-        padding-bottom: 20px;
-      }
     }
+  }
+
+  #presby-radio-clear:focus-visible ~ .presby-tabs-nav .presby-tab-clear,
+  #presby-radio-lbv:focus-visible ~ .presby-tabs-nav .presby-tab-lbv,
+  #presby-radio-viva:focus-visible ~ .presby-tabs-nav .presby-tab-viva {
+    outline: 2px solid #4570b6;
+    outline-offset: 2px;
+  }
+
+  #presby-radio-clear:checked ~ .presby-tabs-nav .presby-tab-clear,
+  #presby-radio-lbv:checked ~ .presby-tabs-nav .presby-tab-lbv,
+  #presby-radio-viva:checked ~ .presby-tabs-nav .presby-tab-viva {
+    margin-top: 0;
+    padding-top: 11px;
+    padding-bottom: 12px;
+    background: var(--tab-surface, #f6fafd);
+    border-color: var(--tab-accent, #4570b6);
+    border-bottom-color: var(--tab-surface, #fff);
+    margin-bottom: -2px;
+    z-index: 3;
+    box-shadow: 0 -4px 14px -6px rgba(69, 112, 182, 0.2);
+
+    @media screen and (min-width: 992px) {
+      padding-top: 18px;
+      padding-bottom: 20px;
+    }
+  }
+
+  #presby-radio-clear:checked ~ .presby-tab-panels {
+    --panel-accent: #cca9dd;
+  }
+
+  #presby-radio-lbv:checked ~ .presby-tab-panels {
+    --panel-accent: #f89b03;
+  }
+
+  #presby-radio-viva:checked ~ .presby-tab-panels {
+    --panel-accent: #a9ddd7;
   }
 
   .presby-tab-clear {
@@ -1700,10 +1752,12 @@
 
   .presby-tab-panel {
     display: none;
+  }
 
-    &.is-active {
-      display: block;
-    }
+  #presby-radio-clear:checked ~ .presby-tab-panels #presby-panel-clear,
+  #presby-radio-lbv:checked ~ .presby-tab-panels #presby-panel-lbv,
+  #presby-radio-viva:checked ~ .presby-tab-panels #presby-panel-viva {
+    display: block;
   }
 
   .presby-show-all-row {
@@ -1713,8 +1767,6 @@
   }
 
   .presby-show-all-btn {
-    border: none;
-    background: transparent;
     color: #4570b6;
     font-size: 13px;
     font-weight: 700;
@@ -1722,28 +1774,47 @@
     cursor: pointer;
     padding: 4px 2px;
 
+    .label-collapse {
+      display: none;
+    }
+
     @media screen and (min-width: 992px) {
       font-size: 16px;
     }
   }
 
-  &.is-show-all {
-    .presby-tab-panels {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      padding: 16px;
-      background: #f6fafd;
-    }
-
-    .presby-tab-panel {
-      display: block;
-      border: 1px solid #d0d0d0;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-    }
+  #presby-show-all-check:focus-visible ~ .presby-show-all-row .presby-show-all-btn {
+    outline: 2px solid #4570b6;
+    outline-offset: 2px;
   }
+
+  #presby-show-all-check:checked ~ .presby-tab-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px;
+    background: #f6fafd;
+  }
+
+  #presby-show-all-check:checked ~ .presby-tab-panels .presby-tab-panel {
+    display: block;
+    border: 1px solid #d0d0d0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  #presby-show-all-check:checked ~ .presby-show-all-row .label-expand {
+    display: none;
+  }
+
+  #presby-show-all-check:checked ~ .presby-show-all-row .label-collapse {
+    display: inline;
+  }
+}
+
+#fee-faq {
+  margin-top: 48px;
 }
 
 .presby-table {

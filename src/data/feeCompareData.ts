@@ -2,6 +2,7 @@
  * @Description: /fee2/、/fee3/、/fee4/ 實驗對比版共用數據轉換模組（直接由 feeData 真值派生，刪除實驗頁時可一併整檔移除）
  */
 import type { FeeData } from "@/data/feeData";
+import { FAQ_ZH_HK, FAQ_ZH_CN, type FAQItem } from "@/data/faqData";
 import { buildWhatsAppUrl } from "@/utils/whatsapp";
 import { getLocalizedHref } from "@/i18n/utils";
 
@@ -311,4 +312,25 @@ export function formatCountHtml(rawHtml: string): string {
     '<span class="fee-count-num">$1</span><span class="fee-count-unit">次</span>'
   );
 }
+
+/**
+ * 由既有 faqData.ts 真值抽取出與收費方案對比、Xtra 及老花相關之 FAQ（0 新增或篡改文案）
+ */
+const FEE_FAQ_IDS = [
+  "faq-icl-5",
+  "faq-smile-4",
+  "faq-smile-14",
+  "faq-lasik-14",
+  "faq-presbyopia-1",
+  "faq-presbyopia-3",
+] as const;
+
+export function getFeeRelatedFaqs(lang: string): FAQItem[] {
+  const dict = lang === "zh-cn" ? FAQ_ZH_CN : FAQ_ZH_HK;
+  const allItems = dict.sections.flatMap((s) => s.items);
+  return FEE_FAQ_IDS.map((id) => allItems.find((item) => item.id === id)).filter(
+    (item): item is FAQItem => Boolean(item)
+  );
+}
+
 
