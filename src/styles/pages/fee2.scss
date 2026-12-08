@@ -4,11 +4,17 @@
 // ==========================================================================
 
 .fee {
+  --fee-sticky-top: 55px;
+
   font-family: var(--font-hk), "Noto Sans HK", sans-serif;
   // 必須為 clip 而非 hidden，避免截斷內部 position: sticky 價錢置頂列
   overflow-x: clip;
   position: relative;
   width: 100%;
+
+  @media screen and (min-width: 1024px) {
+    --fee-sticky-top: 116px;
+  }
 }
 
 .bt-d0d0d0 {
@@ -87,14 +93,14 @@
 
   .fee-Banner {
     position: relative;
-    height: 300px;
+    height: 224px;
     z-index: 3;
 
     &::after {
       position: absolute;
       content: "";
-      width: 20.51vw;
-      height: 28.21vw;
+      width: 18vw;
+      height: 24vw;
       background: url("https://static.cmermedical.com.hk/smile/assets/feeV2/fee-Banner-after.avif") no-repeat;
       background-size: 100% auto;
       right: -8.72vw;
@@ -105,24 +111,24 @@
       content: "";
       position: absolute;
       left: -28px;
-      top: 112px;
-      width: 20.51vw;
-      height: 28.21vw;
+      top: 86px;
+      width: 18vw;
+      height: 24vw;
       background: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzgiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA3OCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJtMTUuODgyIDE3LjI1LjAwNi0uMDA1LS4wMzEtLjAzNCAzLjA2MS0yLjc0Ni40MzEuNDhjOS4yMTMtNC4zODUgMjMuMzY4LjMzOCAzMy43NTggMTEuOTIzczEzLjU1IDI2LjE3IDguMTkyIDM0Ljg1MmwuMzcuNDEzLTIuMjE4IDEuOTg5cS0uMzkyLjQxMi0uODIxLjc5NmMtOC43NTMgNy44NS0yNS40MiAzLjU0NC0zNy4yMjQtOS42MThDOS42MDEgNDIuMTM3IDcuMTI4IDI1LjEwMiAxNS44ODIgMTcuMjVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM0NTcwYjYiIHN0cm9rZS13aWR0aD0iLjczIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiLz48cGF0aCBkPSJNNjEuOTgzIDYxLjg4MmM4Ljc1NC03Ljg1MSA2LjI4LTI0Ljg4Ni01LjUyNC0zOC4wNDlTMjcuOTg3IDYuMzY1IDE5LjIzMyAxNC4yMTZzLTYuMjggMjQuODg2IDUuNTI1IDM4LjA0OCAyOC40NzEgMTcuNDY5IDM3LjIyNSA5LjYxOFoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzQ1NzBiNiIgc3Ryb2tlLXdpZHRoPSIuNzMiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIvPjxwYXRoIGQ9Ik01OS4wNzQgNTguNjM3YzcuNTYyLTYuNzgyIDUuNDI1LTIxLjQ5Ny00Ljc3My0zMi44NjgtMTAuMTk4LTExLjM3LTI0LjU5NS0xNS4wOS0zMi4xNTYtOC4zMDgtNy41NjIgNi43ODEtNS40MjUgMjEuNDk3IDQuNzczIDMyLjg2N3MyNC41OTQgMTUuMDkgMzIuMTU2IDguMzA5WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjNDU3MGI2IiBzdHJva2Utd2lkdGg9Ii43MyIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIi8+PHBhdGggZD0iTTUwLjg4NyA0OC45MDFjLTIuMDkxIDEuNTktNC45MDMgMS43NjUtNy4wNSAxLjQ1OGwtLjIwNy0xLjNjMi4wOTQuMjk2IDQuODAzLjIxMyA2Ljc3Ny0xLjU1OCAyLjQ1Ni0yLjIwMyAyLjEyMi01LjIyMS0uMjY3LTcuODg1LTYuNTEyLTcuMjYxLTEyLjY3OCAyLjE2LTE5LjEwNS01LjAwNi0yLjYxNi0yLjkxNy0yLjg1MS02LjUzOS0uODUtOC43OTJsLTMuMS0zLjQ1Ni44Ni0uNzcyIDMuMDcxIDMuNDI1YzEuOTY1LTEuNDc2IDMuOTQxLTEuMzYgNS45ODgtLjk2M2wuMDcgMS4yNTFjLTIuMjMyLS40MDItMy43NzgtLjQ0NS01LjU3NSAxLjE2Ny0yIDEuNzk0LTEuNzE3IDQuODU3LjM4OCA3LjIwNCA1Ljc3MyA2LjQzNyAxMS44NTQtMy4wOCAxOS4xMzMgNS4wMzggMi45NTggMy4yOTcgMi45MzMgNy4wMzguNzI4IDkuNDE3bDMuMSAzLjQ1Ni0uODYuNzcxeiIgZmlsbD0iIzQ1NzBiNiIvPjwvc3ZnPg==") no-repeat;
     }
 
     .fee-Banner-Box {
-      padding-top: 9.74vw;
+      padding-top: 6vw;
 
       .fee-Banner-Box-Title {
-        padding-left: 8.21vw;
+        padding-left: 6vw;
 
         span {
           margin-bottom: 0;
           text-align: left;
           color: #4570b6;
           font-family: "Poppins", sans-serif;
-          font-size: 11.66vw;
+          font-size: 10.8vw;
           font-weight: 700;
           line-height: 109.4%;
         }
@@ -130,21 +136,21 @@
         h1 {
           color: #4570b6;
           font-family: var(--font-hk), "Noto Sans HK", sans-serif;
-          font-size: 6.29vw;
+          font-size: 6vw;
           font-weight: 400;
           line-height: 109.4%;
         }
 
         p {
-          margin-top: 23.08vw;
-          height: 11.28vw;
+          margin-top: 9vw;
+          height: auto;
 
           a {
             color: #6d6e71;
             font-family: var(--font-hk), "Noto Sans HK", sans-serif;
-            font-size: 3.08vw;
+            font-size: 3.1vw;
             font-weight: 500;
-            line-height: 362.5%;
+            line-height: 1.6;
             letter-spacing: 0.09vw;
           }
 
@@ -159,9 +165,9 @@
   .fee-img {
     background: url("https://static.cmermedical.com.hk/smile/assets/feeV2/fee-banner-m-v1.webp") no-repeat center / cover;
     width: 100%;
-    height: 332px;
+    height: 245px;
     position: absolute;
-    top: 2px;
+    top: 0;
     z-index: -1;
 
     .fee-img-Box-image {
@@ -170,10 +176,10 @@
 
       .fee-img-Box-image-tip {
         position: absolute;
-        bottom: 64px;
+        bottom: 24px;
         right: 12px;
         width: fit-content;
-        padding: 8px 12px;
+        padding: 6px 10px;
         border-radius: 5px;
         display: flex;
         justify-content: center;
@@ -181,9 +187,9 @@
         background: #4570b6;
         color: #fff;
         text-align: center;
-        font-size: 3.59vw;
+        font-size: 3.3vw;
         font-weight: 400;
-        letter-spacing: 0.9vw;
+        letter-spacing: 0.6vw;
       }
     }
   }
@@ -373,16 +379,16 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  padding-top: 20px;
-  padding-bottom: 10px;
+  padding-top: 10px;
+  padding-bottom: 6px;
 
   .fee-quick-link {
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 10px 12px;
-    border-radius: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
     border: 1.5px solid #4570b6;
     background: #fff;
     color: #4570b6;
@@ -418,25 +424,27 @@
 // 3. Ads 高轉化方案對比器 (#compare)：原版色帶 + 大字號價錢置頂 + 差異凸顯
 // --------------------------------------------------------------------------
 .fee-compare {
-  padding-top: 10px;
-  padding-bottom: 28px;
+  padding-top: 6px;
+  padding-bottom: 18px;
   position: relative;
-  scroll-margin-top: 72px;
+  scroll-margin-top: 64px;
 
   @media screen and (min-width: 992px) {
+    padding-top: 10px;
+    padding-bottom: 28px;
     scroll-margin-top: 128px;
   }
 
   .fee-compare-header {
     text-align: center;
-    margin-bottom: 14px;
+    margin-bottom: 8px;
 
     h2 {
       color: #4570b6;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 900;
-      line-height: 1.3;
-      margin: 0 0 6px;
+      line-height: 1.25;
+      margin: 0 0 4px;
 
       @media screen and (min-width: 992px) {
         font-size: 34px;
@@ -447,8 +455,8 @@
 
     p {
       color: #60605f;
-      font-size: 13px;
-      line-height: 1.5;
+      font-size: 12px;
+      line-height: 1.4;
       margin: 0;
 
       @media screen and (min-width: 992px) {
@@ -461,8 +469,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 6px;
+    margin-bottom: 8px;
 
     @media screen and (min-width: 992px) {
       flex-direction: row;
@@ -543,45 +551,31 @@
       font-size: 15px;
     }
   }
-
-  .fee-compare-sentinel {
-    height: 1px;
-    pointer-events: none;
-  }
 }
 
-// Sticky 方案頭＋價錢＋強轉化按鈕（嚴格複用各方案專屬色帶）
+// 純 CSS Sticky 方案頭＋價錢＋網站原生 CTA 按鈕（透過 CSS --var 與 header 無縫對齊，零 JS 抖動）
 .fee-compare-sticky {
   position: sticky;
-  top: var(--fee-sticky-top, 64px);
+  top: var(--header-height, var(--fee-sticky-top));
   z-index: 30;
   background: #fff;
   border-top: 1px solid #d0d0d0;
   border-bottom: 1px solid #d0d0d0;
-  padding-block: 8px;
-  transition: box-shadow 0.2s ease, padding 0.2s ease;
-
-  &.is-stuck {
-    box-shadow: 0 10px 24px -8px rgba(69, 112, 182, 0.22);
-    padding-block: 6px;
-  }
+  padding-block: 5px;
+  box-shadow: 0 8px 20px -12px rgba(69, 112, 182, 0.22);
 
   @media screen and (min-width: 992px) {
-    padding-block: 12px;
-
-    &.is-stuck {
-      padding-block: 8px;
-    }
+    padding-block: 10px;
   }
 
   .fee-compare-sticky-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 6px;
     align-items: stretch;
 
     @media screen and (min-width: 992px) {
-      grid-template-columns: 200px repeat(3, minmax(0, 1fr));
+      grid-template-columns: 220px repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
   }
@@ -596,18 +590,20 @@
       align-items: center;
       text-align: center;
       color: #4570b6;
-      font-size: 18px;
-      font-weight: 500;
-      line-height: 1.5;
-      padding: 12px;
+      font-size: clamp(20px, 1.5vw, 24px);
+      font-weight: 800;
+      line-height: 1.4;
+      padding: 14px 12px;
       background: #f4fafc;
       border: 1px solid #d0d0d0;
       border-radius: 12px;
 
       span {
-        font-size: 13px;
-        color: #6d6e71;
+        font-size: clamp(14px, 1vw, 16px);
+        font-weight: 600;
+        color: #333333;
         margin-top: 6px;
+        line-height: 1.45;
       }
     }
   }
@@ -615,12 +611,16 @@
   .fee-compare-col-head {
     background: var(--col-bg, #f1f5fc);
     border: 1px solid #d0d0d0;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     min-width: 0;
+
+    @media screen and (min-width: 992px) {
+      border-radius: 12px;
+    }
 
     &[data-col="2"] {
       display: none;
@@ -634,10 +634,10 @@
   // 上半部使用方案原色條（#3c76cd / #41609e / #8cb4f0 / #719ad8 / #4bc0ab / #86d2c4 / #8fd3ea / #d8bb71）
   .fee-col-select-band {
     background: var(--col-accent, #4570b6);
-    padding: 8px;
+    padding: 5px;
 
     @media screen and (min-width: 992px) {
-      padding: 12px 14px;
+      padding: 10px 14px;
     }
   }
 
@@ -648,14 +648,20 @@
     &::after {
       content: "";
       position: absolute;
-      right: 10px;
+      right: 7px;
       top: 50%;
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       border-right: 2px solid #4570b6;
       border-bottom: 2px solid #4570b6;
       transform: translateY(-65%) rotate(45deg);
       pointer-events: none;
+
+      @media screen and (min-width: 992px) {
+        right: 12px;
+        width: 8px;
+        height: 8px;
+      }
     }
   }
 
@@ -664,13 +670,14 @@
     width: 100%;
     background: #fff;
     border: 1px solid #fff;
-    border-radius: 8px;
+    border-radius: 7px;
     color: #4570b6;
     font-family: var(--font-en), var(--font-hk), sans-serif;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
-    line-height: 1.35;
-    padding: 7px 26px 7px 8px;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    padding: 5px 18px 5px 6px;
     cursor: pointer;
     text-overflow: ellipsis;
 
@@ -681,27 +688,29 @@
 
     @media screen and (min-width: 600px) {
       font-size: 14px;
-      padding: 8px 30px 8px 10px;
+      letter-spacing: 0;
+      padding: 7px 28px 7px 10px;
     }
 
     @media screen and (min-width: 992px) {
+      border-radius: 8px;
       font-size: 17px;
-      padding: 10px 34px 10px 12px;
+      padding: 9px 34px 9px 12px;
     }
   }
 
   .fee-col-price-stage {
-    padding: 10px 8px 10px;
+    padding: 6px 5px 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 4px;
     flex: 1;
 
     @media screen and (min-width: 992px) {
-      padding: 14px 14px 16px;
-      gap: 10px;
+      padding: 12px 14px 14px;
+      gap: 8px;
     }
   }
 
@@ -763,26 +772,45 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 5px;
     background: #4570b6;
     color: #fff;
     border-radius: 999px;
-    padding: 7px 14px;
-    font-size: 13px;
+    padding: 6px 12px;
+    font-size: 12.5px;
     font-weight: 800;
     line-height: 1.2;
     text-decoration: none;
     white-space: nowrap;
     box-shadow: 0 4px 12px rgba(69, 112, 182, 0.28);
-    transition: background-color 0.2s ease, transform 0.15s ease;
+    transition: background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+
+    .fee-btn-arrow {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-out);
+    }
 
     &:hover {
       background: #3c76cd;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(60, 118, 205, 0.36);
+
+      .fee-btn-arrow {
+        transform: translate(2px, -2px);
+      }
     }
 
     @media screen and (min-width: 992px) {
-      padding: 10px 24px;
+      padding: 10px 22px;
       font-size: 16px;
+      gap: 7px;
+
+      .fee-btn-arrow {
+        width: 12px;
+        height: 12px;
+      }
     }
   }
 
@@ -806,31 +834,9 @@
   }
 }
 
-// 吸頂時微收窄內邊距，保持價格與 CTA 仍清晰顯眼
-.fee-compare-sticky.is-stuck {
-  .fee-col-price-tag {
-    display: none;
-  }
-
-  @media screen and (min-width: 992px) {
-    .fee-col-select-band {
-      padding: 8px 12px;
-    }
-
-    .fee-col-price-stage {
-      padding: 8px 12px 10px;
-      gap: 6px;
-    }
-
-    .fee-col-price-main {
-      font-size: clamp(24px, 2vw, 30px);
-    }
-  }
-}
-
 // 對比明細列：與上方色帶嚴格對齊，並標註差異列
 .fee-compare-rows {
-  margin-top: 8px;
+  margin-top: 4px;
 
   @media screen and (min-width: 992px) {
     margin-top: 10px;
@@ -849,7 +855,7 @@
 
     @media screen and (min-width: 992px) {
       display: grid;
-      grid-template-columns: 200px repeat(3, minmax(0, 1fr));
+      grid-template-columns: 220px repeat(3, minmax(0, 1fr));
       column-gap: 14px;
       align-items: stretch;
     }
@@ -858,18 +864,24 @@
   .fee-row-label {
     background: #f6fafd;
     color: #4570b6;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.35;
     text-align: center;
-    padding: 9px 10px;
-    border-radius: 8px;
-    margin-top: 8px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    margin-top: 4px;
+
+    @media screen and (max-width: 991px) {
+      br {
+        display: none;
+      }
+    }
 
     .fee-row-note {
       display: inline-block;
-      margin-left: 6px;
-      font-size: 12px;
+      margin-left: 5px;
+      font-size: 11.5px;
       font-weight: 500;
       color: #6d6e71;
     }
@@ -937,7 +949,7 @@
   .fee-row-cells {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 6px;
 
     @media screen and (min-width: 992px) {
       display: contents;
@@ -951,13 +963,24 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 13px 8px;
-    font-size: 15px;
+    padding: 6px;
+    font-size: 14px;
     font-weight: 700;
-    line-height: 1.4;
-    min-height: 54px;
-    border-radius: 8px;
-    margin-block: 6px;
+    line-height: 1.35;
+    min-height: 40px;
+    border-radius: 6px;
+    margin-block: 3px 5px;
+
+    &[data-row-field="examPrice"] {
+      color: #4570b6;
+      font-family: var(--font-en), var(--font-hk), sans-serif;
+      font-size: clamp(19px, 5vw, 23px);
+      font-weight: 900;
+
+      @media screen and (min-width: 992px) {
+        font-size: clamp(24px, 1.9vw, 30px);
+      }
+    }
 
     &[data-col="2"] {
       display: none;
@@ -970,9 +993,9 @@
     @media screen and (min-width: 992px) {
       border-radius: 0;
       margin-block: 0;
-      padding: 22px 14px;
-      font-size: 20px;
-      min-height: 84px;
+      padding: 20px 14px;
+      font-size: 19px;
+      min-height: 82px;
     }
 
     .text-desc {
@@ -999,6 +1022,22 @@
       }
     }
   }
+}
+
+// 次數數字強調（比漢字大 2-3 倍）
+.fee-count-num {
+  font-family: var(--font-en), sans-serif;
+  font-size: 2.35em;
+  font-weight: 900;
+  line-height: 1;
+  color: #4570b6;
+  margin-right: 2px;
+  vertical-align: -0.05em;
+}
+
+.fee-count-unit {
+  font-size: 0.92em;
+  font-weight: 700;
 }
 
 // --------------------------------------------------------------------------
@@ -1496,19 +1535,32 @@
 }
 
 .presby-tabs-wrap {
+  --panel-accent: #cca9dd;
+
+  &[data-active-tab="lbv"] {
+    --panel-accent: #f89b03;
+  }
+
+  &[data-active-tab="icl-viva"] {
+    --panel-accent: #a9ddd7;
+  }
+
   .presby-tabs-nav {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    align-items: stretch;
-    margin-bottom: 14px;
+    gap: 4px;
+    align-items: end;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 2;
 
     @media screen and (min-width: 992px) {
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 10px;
+      padding-inline: 14px;
     }
   }
 
+  // 書籤貼合式分頁標籤：選中項向下貼合表格邊框、未選中略為退縮
   .presby-tab-btn {
     position: relative;
     display: flex;
@@ -1518,26 +1570,39 @@
     text-align: center;
     border: 1.5px solid #d0d0d0;
     border-top: 5px solid var(--tab-accent, #4570b6);
-    border-radius: 12px;
-    background: #fff;
+    border-bottom: 1.5px solid #d0d0d0;
+    border-radius: 11px 11px 0 0;
+    background: #f6fafd;
     color: #60605f;
-    padding: 10px 4px;
+    padding: 8px 4px;
+    margin-top: 6px;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, margin-top 0.18s ease, padding 0.18s ease;
 
     &:hover {
       background: var(--tab-surface, #f6fafd);
     }
 
     &[aria-selected="true"] {
+      margin-top: 0;
+      padding-top: 11px;
+      padding-bottom: 12px;
       background: var(--tab-surface, #f6fafd);
       border-color: var(--tab-accent, #4570b6);
-      box-shadow: 0 8px 20px -8px rgba(69, 112, 182, 0.28);
+      border-bottom-color: var(--tab-surface, #fff);
+      margin-bottom: -2px;
+      z-index: 3;
+      box-shadow: 0 -4px 14px -6px rgba(69, 112, 182, 0.2);
     }
 
     @media screen and (min-width: 992px) {
-      padding: 18px 16px;
-      border-radius: 14px;
+      padding: 15px 14px;
+      border-radius: 16px 16px 0 0;
+
+      &[aria-selected="true"] {
+        padding-top: 18px;
+        padding-bottom: 20px;
+      }
     }
   }
 
@@ -1621,10 +1686,16 @@
   }
 
   .presby-tab-panels {
-    border: 1px solid #d0d0d0;
-    border-radius: 14px;
+    position: relative;
+    z-index: 1;
+    border: 1.5px solid var(--panel-accent, #cca9dd);
+    border-radius: 0 0 14px 14px;
     background: #fff;
     overflow: hidden;
+
+    @media screen and (min-width: 992px) {
+      border-radius: 14px;
+    }
   }
 
   .presby-tab-panel {
@@ -1681,12 +1752,13 @@
   thead th:first-child {
     background: #f6fafd;
     color: #4570b6;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 700;
     width: 27%;
 
     @media screen and (min-width: 992px) {
       width: 24%;
-      font-size: 18px;
+      font-size: 21px;
       height: 124px;
     }
   }
@@ -1757,16 +1829,22 @@
     padding: 12px 34px;
     text-decoration: none;
     box-shadow: 0 8px 24px rgba(69, 112, 182, 0.28);
-    transition: background-color 0.2s ease, transform 0.15s ease;
+    transition: background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 
     &:hover {
       background: #3c76cd;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(60, 118, 205, 0.36);
+
+      svg {
+        transform: translate(3px, -3px);
+      }
     }
 
     svg {
       width: 17px;
       height: 17px;
+      transition: transform 0.2s var(--ease-out);
     }
 
     @media screen and (min-width: 992px) {

@@ -13,8 +13,10 @@ import { FEE_ZH_HK, FEE_ZH_CN } from "@/data/feeData";
 import {
   getFeeComparePlans,
   getFeeComparePresets,
+  getFeeComparePairingMap,
   getFeeFootnoteMap,
   withInteractiveFootnotes,
+  formatCountHtml,
   type FeeComparePlan,
 } from "@/data/feeCompareData";
 import "@/styles/pages/fee2.scss";
@@ -32,10 +34,13 @@ const comparePlans: FeeComparePlan[] = rawComparePlans.map((plan) => ({
   ...plan,
   priceMainHtml: withInteractiveFootnotes(plan.priceMainHtml, lang),
   priceSubHtml: withInteractiveFootnotes(plan.priceSubHtml, lang),
-  followupHtml: withInteractiveFootnotes(plan.followupHtml, lang),
+  hydration: typeof plan.hydration === "string" ? formatCountHtml(plan.hydration) : plan.hydration,
+  ipl: typeof plan.ipl === "string" ? formatCountHtml(plan.ipl) : plan.ipl,
+  followupHtml: formatCountHtml(withInteractiveFootnotes(plan.followupHtml, lang)),
 }));
 
 const comparePresets = getFeeComparePresets(lang);
+const comparePairingMap = getFeeComparePairingMap();
 const footnoteMap = getFeeFootnoteMap(fee);
 
 const defaultColIds: [string, string, string] = [
@@ -63,6 +68,7 @@ function renderCheckAlt(included: boolean) {
 const comparePayload = {
   plans: comparePlans,
   presets: comparePresets,
+  pairingMap: comparePairingMap,
   footnotes: footnoteMap,
   labels: {
     included: includeAlt,
@@ -167,9 +173,7 @@ const comparePayload = {
             </div>
           </div>
 
-          <div class="fee-compare-sentinel" aria-hidden="true" />
-
-          {/* Sticky 吸頂列：原方案色條下拉選單 + 特大字號價錢 + EPS 醒目提示 + 預約 CTA */}
+          {/* 純 CSS Sticky 吸頂列：原方案色條下拉選單 + 特大字號價錢 + EPS 醒目提示 + 網站動效預約 CTA */}
           <div class="fee-compare-sticky" id="fee-compare-sticky">
             <div class="fee-compare-sticky-grid site-container">
               <div class="fee-compare-corner">
@@ -222,12 +226,34 @@ const comparePayload = {
                           href={plan.whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="fee-col-book-btn"
+                          class="fee-col-book-btn cta-pulse"
                           data-col-book={colIdx}
                           data-cta="fee-whatsapp"
                           data-gtm-cta={plan.whatsappCta}
                         >
-                          {isCn ? "立即预约" : "立即預約"}
+                          <span>{isCn ? "立即预约" : "立即預約"}</span>
+                          <svg
+                            class="fee-btn-arrow"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="13"
+                            height="13"
+                            viewBox="0 0 30 29"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M3.19922 26.0597L25.8278 3.43115"
+                              stroke="currentColor"
+                              stroke-width="4.5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              d="M6.49609 2.71118H26.5987V22.1512"
+                              stroke="currentColor"
+                              stroke-width="4.5"
+                              stroke-linecap="round"
+                            />
+                          </svg>
                         </a>
                         <a
                           href={plan.detailUrl}
@@ -285,7 +311,7 @@ const comparePayload = {
                         style={`--col-bg: ${plan.bodyBg};`}
                       >
                         {typeof plan.hydration === "string" ? (
-                          plan.hydration
+                          <span class="fee-cell-inline" set:html={plan.hydration} />
                         ) : (
                           <img
                             src={renderCheckIcon(plan.hydration)}
@@ -320,7 +346,7 @@ const comparePayload = {
                         style={`--col-bg: ${plan.bodyBg};`}
                       >
                         {typeof plan.ipl === "string" ? (
-                          plan.ipl
+                          <span class="fee-cell-inline" set:html={plan.ipl} />
                         ) : (
                           <img
                             src={renderCheckIcon(plan.ipl)}
@@ -623,7 +649,7 @@ const comparePayload = {
               {fee.table2.title}
             </h2>
 
-            <div class="presby-tabs-wrap" id="presby-tabs-wrap">
+            <div class="presby-tabs-wrap" id="presby-tabs-wrap" data-active-tab="clear-vision">
               <div class="presby-tabs-nav" role="tablist" aria-label={fee.table2.title}>
                 <button
                   type="button"
@@ -757,11 +783,11 @@ const comparePayload = {
                       </tr>
                       <tr>
                         <td set:html={fee.table2.lbv.hydrationTitle} />
-                        <td colspan="2" class="bg-lbv-body">{fee.table2.lbv.hydrationTimes}</td>
+                        <td colspan="2" class="bg-lbv-body" set:html={formatCountHtml(fee.table2.lbv.hydrationTimes)} />
                       </tr>
                       <tr>
                         <td set:html={fee.table2.lbv.iplTitle} />
-                        <td colspan="2" class="bg-lbv-body">{fee.table2.lbv.iplTimes}</td>
+                        <td colspan="2" class="bg-lbv-body" set:html={formatCountHtml(fee.table2.lbv.iplTimes)} />
                       </tr>
                       <tr>
                         <td set:html={fee.table2.lbv.doctorExamTitle} />
@@ -780,7 +806,7 @@ const comparePayload = {
                         <td
                           colspan="2"
                           class="bg-lbv-body"
-                          set:html={withInteractiveFootnotes(fee.table2.lbv.followupTimes, lang)}
+                          set:html={formatCountHtml(withInteractiveFootnotes(fee.table2.lbv.followupTimes, lang))}
                         />
                       </tr>
                       <tr>
@@ -849,10 +875,10 @@ const comparePayload = {
           </div>
         </section>
 
-        {/* WhatsApp 總轉化預約按鈕 (W-14 追蹤代碼) */}
+        {/* WhatsApp 總轉化預約按鈕 (W-14 追蹤代碼 + 全站 CTA 脈衝高光動效) */}
         <div class="fee-cta-wrap site-container">
           <a
-            class="meal-btn"
+            class="meal-btn cta-pulse"
             target="_blank"
             rel="noopener noreferrer"
             href={fee.cta.whatsappUrl}
@@ -994,6 +1020,7 @@ const comparePayload = {
     interface ClientPayload {
       plans: ClientComparePlan[];
       presets: ClientComparePreset[];
+      pairingMap: Record<string, [string, string, string]>;
       footnotes: Record<string, string>;
       labels: {
         included: string;
@@ -1019,36 +1046,10 @@ const comparePayload = {
         payload.plans.map((p) => [p.id, p])
       );
 
-      const stickyBar = document.getElementById("fee-compare-sticky");
-      const sentinel = compareSection.querySelector<HTMLElement>(".fee-compare-sentinel");
-      const headerEl = document.getElementById("site-header");
       const rowsContainer = document.getElementById("fee-compare-rows");
       const diffToggleBtn = document.getElementById("fee-diff-toggle") as HTMLButtonElement | null;
 
-      // 1. 動態同步頂部導航高度，Sticky 價錢置頂列零縫隙貼合
-      const syncStickyTop = () => {
-        const h = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 70;
-        document.documentElement.style.setProperty("--fee-sticky-top", `${h}px`);
-      };
-      syncStickyTop();
-      if ("ResizeObserver" in window && headerEl) {
-        const ro = new ResizeObserver(syncStickyTop);
-        ro.observe(headerEl);
-      }
-      window.addEventListener("scroll", syncStickyTop, { passive: true });
-
-      if (sentinel && stickyBar && "IntersectionObserver" in window) {
-        const stickyObs = new IntersectionObserver(
-          (entries) => {
-            const topOut = entries[0] ? !entries[0].isIntersecting : false;
-            stickyBar.classList.toggle("is-stuck", topOut);
-          },
-          { threshold: 0 }
-        );
-        stickyObs.observe(sentinel);
-      }
-
-      // 2. Dropdown 對比與自動差異凸顯
+      // 1. Dropdown 對比、智慧連動配對與自動差異凸顯（Sticky 改採純 CSS var 零 JS 抖動）
       const selects = Array.from(
         compareSection.querySelectorAll<HTMLSelectElement>("select[data-col-select]")
       );
@@ -1064,7 +1065,7 @@ const comparePayload = {
 
       const renderCheckCell = (cellEl: HTMLElement, value: string | boolean) => {
         if (typeof value === "string") {
-          cellEl.textContent = value;
+          cellEl.innerHTML = `<span class="fee-cell-inline">${value}</span>`;
           return;
         }
         const img = document.createElement("img");
@@ -1229,10 +1230,28 @@ const comparePayload = {
 
       selects.forEach((sel, idx) => {
         sel.addEventListener("change", () => {
-          selectedIds[idx] = sel.value;
-          renderColumn(idx, sel.value);
-          syncDiffHighlights();
-          syncPresetHighlight();
+          const picked = sel.value;
+          const companions = payload.pairingMap[picked] || [picked, "pro1", "pro2-care"];
+
+          // 主欄（第 1 欄）改變時自動配齊第 2 欄（與 PC 第 3 欄）推薦對比方案；其餘欄位則避開重複
+          if (idx === 0) {
+            applyCompareIds([...companions]);
+            return;
+          }
+
+          const nextIds: [string, string, string] = [...selectedIds] as [string, string, string];
+          nextIds[idx] = picked;
+          const pool = [
+            ...companions,
+            ...payload.plans.map((p) => p.id),
+          ];
+          for (let other = 0; other < nextIds.length; other++) {
+            if (other !== idx && nextIds[other] === picked) {
+              const replacement = pool.find((cand) => cand !== picked && !nextIds.some((id, k) => k !== other && id === cand));
+              if (replacement) nextIds[other] = replacement;
+            }
+          }
+          applyCompareIds(nextIds);
         });
       });
 
@@ -1253,7 +1272,6 @@ const comparePayload = {
       window.addEventListener(
         "resize",
         () => {
-          syncStickyTop();
           syncDiffHighlights();
           syncPresetHighlight();
         },
@@ -1429,6 +1447,7 @@ const comparePayload = {
 
         const setPresbyTab = (tabId: string) => {
           presbyWrap.classList.remove("is-show-all");
+          presbyWrap.dataset.activeTab = tabId;
           if (showAllBtn) {
             showAllBtn.setAttribute("aria-pressed", "false");
             showAllBtn.textContent = payload.labels.showAllPresby;

@@ -285,3 +285,30 @@ export function getFeeComparePresets(lang: string): FeeComparePreset[] {
     },
   ];
 }
+
+/**
+ * 智慧連動配對字典：選擇主方案時自動帶出最佳對比項目，避免重複欄位或多次手動點選
+ */
+export function getFeeComparePairingMap(): Record<string, [string, string, string]> {
+  return {
+    "pro2-care": ["pro2-care", "pro2", "pro1-care"],
+    pro2: ["pro2", "pro1", "pro2-care"],
+    "pro1-care": ["pro1-care", "pro2-care", "pro1"],
+    pro1: ["pro1", "pro2", "pro1-care"],
+    "icl-v5": ["icl-v5", "icl-v4c", "pro2-care"],
+    "icl-v4c": ["icl-v4c", "icl-v5", "pro2-care"],
+    smile: ["smile", "pro2", "lasik"],
+    lasik: ["lasik", "smile", "pro1"],
+  };
+}
+
+/**
+ * 凸顯療程次數中的數字（如 1次、5次、3次、6次），將數字放大為中文字的 2-3 倍
+ */
+export function formatCountHtml(rawHtml: string): string {
+  return rawHtml.replace(
+    /(\d+)次/g,
+    '<span class="fee-count-num">$1</span><span class="fee-count-unit">次</span>'
+  );
+}
+
