@@ -380,6 +380,9 @@ summary.faq-header::marker {
 }
 
 summary.faq-header .faq-header-text {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
   font-weight: 800;
   letter-spacing: 3px;
   background-image: linear-gradient(to top, #81dbec, #4570b6);

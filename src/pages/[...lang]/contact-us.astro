@@ -97,7 +97,12 @@ const initialMapSrc = content.maps.smileList[0]?.src ?? "";
               <div class="hotline-row hotline-body-row">
                 <div class="hotline-cell-center">{row.center}</div>
                 <div class="hotline-col-channels hotline-body-channels">
-                  <div class="hotline-channel-item hotline-phone-cell">
+                  <a
+                    href={row.phoneHref}
+                    class="hotline-channel-item hotline-phone-cell hotline-channel-link"
+                    aria-label={`${row.center} ${content.hotline.headers.phone} ${row.phone}`}
+                    data-cta="contact-phone"
+                  >
                     <div class="hotline-phone-icon" aria-hidden="true">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -112,9 +117,16 @@ const initialMapSrc = content.maps.smileList[0]?.src ?? "";
                         ></path>
                       </svg>
                     </div>
-                    <div class="hotline-number">{row.phone}</div>
-                  </div>
-                  <div class="hotline-channel-item hotline-wa-cell">
+                    <span class="hotline-number">{row.phone}</span>
+                  </a>
+                  <a
+                    href={row.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hotline-channel-item hotline-wa-cell hotline-channel-link"
+                    aria-label={`${row.center} ${content.hotline.headers.whatsapp} ${row.whatsapp}`}
+                    data-cta="contact-whatsapp"
+                  >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="41"
@@ -133,8 +145,8 @@ const initialMapSrc = content.maps.smileList[0]?.src ?? "";
                         fill="#85A6D7"
                       ></path>
                     </svg>
-                    <div class="hotline-number">{row.whatsapp}</div>
-                  </div>
+                    <span class="hotline-number">{row.whatsapp}</span>
+                  </a>
                 </div>
               </div>
             ))
@@ -456,6 +468,24 @@ const initialMapSrc = content.maps.smileList[0]?.src ?? "";
       align-items: center;
     }
 
+    .hotline-channel-link {
+      color: inherit;
+      text-decoration: none;
+      width: 100%;
+      height: 100%;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        background-color: #f3f7fd;
+
+        .hotline-number {
+          color: #2958a3;
+          text-decoration: underline;
+        }
+      }
+    }
+
     .hotline-phone-head {
       background: #8cdbcc;
     }
@@ -478,8 +508,9 @@ const initialMapSrc = content.maps.smileList[0]?.src ?? "";
 
     .hotline-number {
       margin-left: 15px;
+      min-width: 170px;
       color: #4570b6;
-      text-align: center;
+      text-align: left;
       font-family: var(--font-hk), sans-serif;
       font-size: 30px;
       font-style: normal;
@@ -663,13 +694,14 @@ const initialMapSrc = content.maps.smileList[0]?.src ?? "";
     }
 
     .hotline-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 44% 56%;
+      align-items: stretch;
     }
 
     .hotline-col-center,
     .hotline-cell-center,
     .hotline-col-channels {
-      flex: 1;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -680,7 +712,7 @@ const initialMapSrc = content.maps.smileList[0]?.src ?? "";
     }
 
     .hotline-header {
-      border-radius: 30px 30px 0 0;
+      border-radius: 26px 26px 0 0;
       overflow: hidden;
     }
 
@@ -689,11 +721,12 @@ const initialMapSrc = content.maps.smileList[0]?.src ?? "";
       color: #fff;
       text-align: center;
       font-family: var(--font-hk), sans-serif;
-      font-size: 20px;
+      font-size: 18px;
       font-style: normal;
       font-weight: 600;
-      line-height: 3;
+      line-height: 1.3;
       letter-spacing: 1px;
+      padding: 12px 8px;
       border-right: 1px solid #5b7bb0;
     }
 
@@ -702,11 +735,12 @@ const initialMapSrc = content.maps.smileList[0]?.src ?? "";
       color: #fff;
       text-align: center;
       font-family: var(--font-hk), sans-serif;
-      font-size: 20px;
+      font-size: 18px;
       font-style: normal;
       font-weight: 600;
-      line-height: 1.1;
-      letter-spacing: 2px;
+      line-height: 1.25;
+      letter-spacing: 1.5px;
+      padding: 10px 8px;
     }
 
     .hotline-body-row {
@@ -718,39 +752,56 @@ const initialMapSrc = content.maps.smileList[0]?.src ?? "";
       color: #4570b6;
       text-align: center;
       font-family: var(--font-hk), sans-serif;
-      font-size: 16px;
+      font-size: 15.5px;
       font-style: normal;
       font-weight: 600;
-      line-height: 20px;
-      letter-spacing: 0.8px;
+      line-height: 1.4;
+      letter-spacing: 0.4px;
+      padding: 12px 8px;
       border-right: 1px solid #e2eaf7;
     }
 
     .hotline-body-channels {
       color: #4570b6;
-      text-align: center;
+      text-align: left;
       font-family: var(--font-hk), sans-serif;
-      font-size: 16px;
+      font-size: 15.5px;
       font-style: normal;
-      font-weight: 400;
-      line-height: 20px;
-      letter-spacing: 0.8px;
-      padding: 5px 0;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: 0.3px;
+      padding: 10px 8px;
+      gap: 4px;
     }
 
-    .hotline-channel-item {
-      display: flex;
+    .hotline-channel-link {
+      display: grid;
+      grid-template-columns: 20px 88px;
       align-items: center;
-      justify-content: center;
+      column-gap: 8px;
+      min-height: 30px;
+      color: #4570b6;
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      &:active {
+        background-color: #eef5fc;
+      }
     }
 
     .hotline-number {
-      margin-left: 15px;
+      margin-left: 0;
+      display: block;
+      text-align: left;
     }
 
     .hotline-phone-icon {
       width: 15px;
       height: 17px;
+      justify-self: center;
 
       svg {
         width: 100%;
@@ -765,6 +816,7 @@ const initialMapSrc = content.maps.smileList[0]?.src ?? "";
     .hotline-wa-icon {
       width: 19px;
       height: 19px;
+      justify-self: center;
 
       path {
         fill: #86d7ca;

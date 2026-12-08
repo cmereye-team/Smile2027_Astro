@@ -3,10 +3,14 @@
  * 對應舊版：smile2024/pages/new-page/contact-us.vue + lang/zhHK.js + lang/zhCN.js
  */
 
+import { buildWhatsAppUrl } from "@/utils/whatsapp";
+
 export interface HotlineRow {
   center: string;
   phone: string;
+  phoneHref: string;
   whatsapp: string;
+  whatsappHref: string;
 }
 
 export interface ClinicMapItem {
@@ -137,17 +141,23 @@ export const CONTACT_US_ZH_HK: ContactUsContent = {
       {
         center: "希瑪眼科中心",
         phone: "3956 2026",
+        phoneHref: "tel:39562026",
         whatsapp: "9345 1508",
+        whatsappHref: buildWhatsAppUrl("我想查詢/預約 希瑪眼科中心服務", "85293451508"),
       },
       {
         center: "希瑪微笑矯視中心",
         phone: "3892 5099",
+        phoneHref: "tel:38925099",
         whatsapp: "6940 8569",
+        whatsappHref: buildWhatsAppUrl("我想查詢/預約 希瑪微笑矯視中心服務", "85269408569"),
       },
       {
         center: "希瑪眼科視光中心",
         phone: "3892 5089",
+        phoneHref: "tel:38925089",
         whatsapp: "6918 0511",
+        whatsappHref: buildWhatsAppUrl("我想查詢/預約 希瑪眼科視光中心服務", "85269180511"),
       },
     ],
   },
@@ -201,17 +211,23 @@ export const CONTACT_US_ZH_CN: ContactUsContent = {
       {
         center: "希玛眼科中心",
         phone: "3956 2026",
+        phoneHref: "tel:39562026",
         whatsapp: "9345 1508",
+        whatsappHref: buildWhatsAppUrl("我想查询/预约 希玛眼科中心服务", "85293451508"),
       },
       {
         center: "希玛微笑矫视中心",
         phone: "3892 5099",
+        phoneHref: "tel:38925099",
         whatsapp: "6940 8569",
+        whatsappHref: buildWhatsAppUrl("我想查询/预约 希玛微笑矫视中心服务", "85269408569"),
       },
       {
         center: "希玛眼科视光中心",
         phone: "3892 5089",
+        phoneHref: "tel:38925089",
         whatsapp: "6918 0511",
+        whatsappHref: buildWhatsAppUrl("我想查询/预约 希玛眼科视光中心服务", "85269180511"),
       },
     ],
   },

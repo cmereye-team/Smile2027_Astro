@@ -35,7 +35,11 @@ export function toSchemaFaqs(
 ): Array<{ question: string; answer: string }> {
   return items.map((item) => ({
     question: item.title,
-    answer: item.content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+    answer: item.content
+      .replace(/<br\s*\/?>/gi, " ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim(),
   }));
 }
 
