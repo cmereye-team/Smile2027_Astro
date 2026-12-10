@@ -61,6 +61,42 @@ const defaultPlans: FeeComparePlan[] = defaultColIds.map(
   (id) => comparePlans.find((p) => p.id === id) || comparePlans[0]
 );
 
+const matrixMetaById: Record<string, { group: "pro" | "icl" | "laser"; title: string; sub: string }> = {
+  "pro2-care": { group: "pro", title: "SMILE Pro 2.0 Care", sub: "" },
+  pro2: { group: "pro", title: "SMILE Pro 2.0", sub: "" },
+  "pro1-care": { group: "pro", title: "SMILE Pro 1.0 Care", sub: "" },
+  pro1: { group: "pro", title: "SMILE Pro 1.0", sub: "" },
+  "icl-v5": { group: "icl", title: "ICL V5", sub: isCn ? "植入式隐形眼镜" : "植入式隱形眼鏡" },
+  "icl-v4c": { group: "icl", title: "ICL V4C", sub: isCn ? "植入式隐形眼镜" : "植入式隱形眼鏡" },
+  smile: { group: "laser", title: "SMILE", sub: "" },
+  lasik: { group: "laser", title: "LASIK / TPRK", sub: isCn ? "经上皮激光角膜切削手术" : "經上皮激光角膜切削手術" },
+};
+
+function formatMatrixPriceHtml(rawHtml: string, moveHkdBottomRight = false) {
+  if (moveHkdBottomRight) {
+    return rawHtml
+      .replace(/HK\$(\d[\d,]*)/g, '<span class="matrix-amt">$1</span><span class="matrix-cur">HK$</span>')
+      .replace(/\$(\d[\d,]*)/g, '<span class="matrix-cur">$</span><span class="matrix-amt">$1</span>');
+  }
+  return rawHtml.replace(
+    /(HK\$|\$)(\d[\d,]*)/g,
+    '<span class="matrix-cur">$1</span><span class="matrix-amt">$2</span>'
+  );
+}
+
+const matrixPlans = comparePlans.map((plan) => ({
+  ...plan,
+  matrixGroup: matrixMetaById[plan.id]?.group ?? "laser",
+  matrixTitle: matrixMetaById[plan.id]?.title ?? plan.selectLabel,
+  matrixSub: matrixMetaById[plan.id]?.sub ?? "",
+  matrixPriceMainHtml: formatMatrixPriceHtml(plan.priceMainHtml, true),
+  matrixPriceSubHtml: formatMatrixPriceHtml(plan.priceSubHtml, true),
+  matrixExamPriceHtml: formatMatrixPriceHtml(plan.examPrice, true),
+}));
+
+const matrixXtraSingleHtml = formatMatrixPriceHtml(fee.table1.rows.xtraSinglePrice, true);
+const matrixXtraBothHtml = formatMatrixPriceHtml(fee.table1.rows.xtraBothPrice, true);
+
 const successIcon = "https://static.cmermedical.com.hk/smile/assets/feeV2/success.svg";
 const errorIcon = "https://static.cmermedical.com.hk/smile/assets/feeV2/error.svg";
 const includeAlt = "包括";
@@ -645,6 +681,325 @@ const comparePayload = {
             </div>
           </div>
         </div>
+
+        {/* 審美對比新增板塊：Clarity 式各方案收費一覽（獨立 ID 與樣式隔離，便於對比與整塊抽離） */}
+        <section
+          id="fee-all-plans-matrix"
+          class="scroll-mt-20 md:scroll-mt-32"
+          aria-labelledby="fee-all-plans-heading"
+        >
+          <div class="site-container">
+            <header class="matrix-head">
+              <div class="matrix-head-title">
+                <p class="matrix-eyebrow">{isCn ? "收费一览" : "收費一覽"}</p>
+                <h2 id="fee-all-plans-heading">
+                  {isCn ? "各方案收费一览" : "各方案收費一覽"}
+                </h2>
+              </div>
+              <div class="matrix-head-lead">
+                <p>
+                  {isCn
+                    ? "此为香港价钱，以上为非指定医生价钱；点击方案名称可前往查看该方案详情，点击符号图标可即时展开条款细则。"
+                    : "此為香港價錢，以上為非指定醫生價錢；點擊方案名稱可前往查看該方案詳情，點擊符號圖標可即時展開條款細則。"}
+                </p>
+              </div>
+            </header>
+
+            {/* 純 CSS 分組篩選：全部 8 項並排或聚焦指定系列（零 JS 依賴） */}
+            <input
+              type="radio"
+              name="matrix-filter"
+              id="matrix-filter-all"
+              class="matrix-filter-input sr-only"
+              checked
+            />
+            <input
+              type="radio"
+              name="matrix-filter"
+              id="matrix-filter-pro"
+              class="matrix-filter-input sr-only"
+            />
+            <input
+              type="radio"
+              name="matrix-filter"
+              id="matrix-filter-icl"
+              class="matrix-filter-input sr-only"
+            />
+            <input
+              type="radio"
+              name="matrix-filter"
+              id="matrix-filter-laser"
+              class="matrix-filter-input sr-only"
+            />
+
+            <div
+              class="matrix-filters"
+              role="group"
+              aria-label={isCn ? "筛选矫视方案分类" : "篩選矯視方案分類"}
+            >
+              <label for="matrix-filter-all" class="matrix-filter-pill" data-filter="all">
+                {isCn ? "全部 8 项方案" : "全部 8 項方案"}
+              </label>
+              <label for="matrix-filter-pro" class="matrix-filter-pill" data-filter="pro">
+                SMILE Pro (4)
+              </label>
+              <label for="matrix-filter-icl" class="matrix-filter-pill" data-filter="icl">
+                {isCn ? "ICL 植入式 (2)" : "ICL 植入式 (2)"}
+              </label>
+              <label for="matrix-filter-laser" class="matrix-filter-pill" data-filter="laser">
+                SMILE / LASIK (2)
+              </label>
+            </div>
+
+            <div class="matrix-shell">
+              <div
+                class="matrix-scroll"
+                role="region"
+                aria-labelledby="fee-all-plans-heading"
+                tabindex="0"
+              >
+                <table class="matrix-table">
+                  <caption class="sr-only">
+                    {isCn ? "各方案收费一览（香港价钱）" : "各方案收費一覽（香港價錢）"}
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" class="matrix-corner">
+                        <span class="sr-only">
+                          {isCn ? "收费方案" : "收費方案"}
+                        </span>
+                      </th>
+                      {
+                        matrixPlans.map((plan) => (
+                          <th
+                            scope="col"
+                            class="matrix-col-th"
+                            data-plan-group={plan.matrixGroup}
+                            style={`--plan-accent: ${plan.accentColor}; --plan-tint: ${plan.bodyBg};`}
+                          >
+                            <a href={plan.detailUrl} class="matrix-col-link">
+                              <span class="matrix-col-title">{plan.matrixTitle}</span>
+                              {plan.matrixSub && (
+                                <span class="matrix-col-sub">{plan.matrixSub}</span>
+                              )}
+                            </a>
+                          </th>
+                        ))
+                      }
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr class="matrix-row-price">
+                      <th scope="row">{fee.table1.rows.priceTitle}</th>
+                      {
+                        matrixPlans.map((plan) => (
+                          <td data-plan-group={plan.matrixGroup} class="matrix-price-cell">
+                            <span class="matrix-price-main" set:html={plan.matrixPriceMainHtml} />
+                            {plan.matrixPriceSubHtml && (
+                              <span
+                                class={`matrix-price-sub ${plan.priceSubHtml.includes("EPS") ? "is-eps" : ""}`}
+                                set:html={plan.matrixPriceSubHtml}
+                              />
+                            )}
+                          </td>
+                        ))
+                      }
+                    </tr>
+
+                    <tr>
+                      <th scope="row" set:html={fee.table1.rows.examTitle} />
+                      {
+                        matrixPlans.map((plan) => (
+                          <td data-plan-group={plan.matrixGroup} class="matrix-num-cell" set:html={plan.matrixExamPriceHtml} />
+                        ))
+                      }
+                    </tr>
+
+                    <tr>
+                      <th scope="row" set:html={fee.table1.rows.hydrationTitle} />
+                      {
+                        matrixPlans.map((plan) => (
+                          <td data-plan-group={plan.matrixGroup}>
+                            {typeof plan.hydration === "string" ? (
+                              <span class="matrix-count-cell" set:html={plan.hydration} />
+                            ) : (
+                              <span class="matrix-status-excluded">{excludeAlt}</span>
+                            )}
+                          </td>
+                        ))
+                      }
+                    </tr>
+
+                    <tr>
+                      <th scope="row" set:html={fee.table1.rows.iplTitle} />
+                      {
+                        matrixPlans.map((plan) => (
+                          <td data-plan-group={plan.matrixGroup}>
+                            {typeof plan.ipl === "string" ? (
+                              <span class="matrix-count-cell" set:html={plan.ipl} />
+                            ) : (
+                              <span class="matrix-status-excluded">{excludeAlt}</span>
+                            )}
+                          </td>
+                        ))
+                      }
+                    </tr>
+
+                    <tr>
+                      <th scope="row" set:html={fee.table1.rows.doctorExamTitle} />
+                      {
+                        matrixPlans.map((plan) => (
+                          <td data-plan-group={plan.matrixGroup}>
+                            {plan.doctorExam ? (
+                              <span class="matrix-status-included">{includeAlt}</span>
+                            ) : (
+                              <span class="matrix-status-excluded">{excludeAlt}</span>
+                            )}
+                          </td>
+                        ))
+                      }
+                    </tr>
+
+                    <tr>
+                      <th scope="row">
+                        <span>
+                          {isCn ? "一年内" : "一年內"}
+                          <br />
+                          {isCn ? "免费复诊" : "免費覆診"}
+                        </span>
+                        <span class="matrix-th-note">{fee.table1.rows.followupDoctorNote}</span>
+                      </th>
+                      {
+                        matrixPlans.map((plan) => (
+                          <td data-plan-group={plan.matrixGroup} class="matrix-followup-cell">
+                            <span set:html={plan.followupHtml} />
+                          </td>
+                        ))
+                      }
+                    </tr>
+
+                    <tr>
+                      <th scope="row">{fee.table1.rows.enhancementTitle}</th>
+                      {
+                        matrixPlans.map((plan) => (
+                          <td data-plan-group={plan.matrixGroup}>
+                            {plan.enhancement ? (
+                              <span class="matrix-status-included">{includeAlt}</span>
+                            ) : (
+                              <span class="matrix-status-excluded">{excludeAlt}</span>
+                            )}
+                          </td>
+                        ))
+                      }
+                    </tr>
+
+                    <tr>
+                      <th scope="row" set:html={fee.table1.rows.optometryTitle} />
+                      {
+                        matrixPlans.map((plan) => (
+                          <td data-plan-group={plan.matrixGroup}>
+                            {plan.optometry ? (
+                              <span class="matrix-status-included">{includeAlt}</span>
+                            ) : (
+                              <span class="matrix-status-excluded">{excludeAlt}</span>
+                            )}
+                          </td>
+                        ))
+                      }
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="matrix-xtra">
+                <div class="matrix-xtra-name">
+                  <span class="matrix-xtra-tag">{isCn ? "额外项目" : "額外項目"}</span>
+                  <strong set:html={fee.table1.rows.smileXtraTitle} />
+                </div>
+                <div class="matrix-xtra-grid">
+                  <div class="matrix-xtra-item">
+                    <span>{fee.table1.rows.singleEye}</span>
+                    <strong set:html={matrixXtraSingleHtml} />
+                  </div>
+                  <div class="matrix-xtra-item">
+                    <span>{fee.table1.rows.bothEyes}</span>
+                    <strong set:html={matrixXtraBothHtml} />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="matrix-footer">
+              <p class="matrix-note">
+                {fee.footnotes.text1}。{fee.banner.tip}。
+                <a href="#table2" class="matrix-presby-jump">
+                  {isCn ? "查看老花矫视收费" : "查看老花矯視收費"} &darr;
+                </a>
+              </p>
+
+              <div class="matrix-cta-band">
+                <p class="matrix-cta-lead">
+                  {isCn
+                    ? "了解以上收费详情后，欢迎预约眼科专科医生术前检查。"
+                    : "了解以上收費詳情後，歡迎預約眼科專科醫生術前檢查。"}
+                </p>
+                <div class="matrix-actions">
+                  <a
+                    href={fee.cta.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="matrix-primary-cta cta-pulse"
+                    data-cta="fee-whatsapp"
+                    data-gtm-cta="whatsapp-w-14"
+                  >
+                    <span>{isCn ? "预约术前检查" : "預約術前檢查"}</span>
+                    <span class="matrix-cta-disc" aria-hidden="true">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                      </svg>
+                    </span>
+                  </a>
+                  <a
+                    href={fee.cta.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="matrix-secondary-cta"
+                    data-cta="fee-whatsapp-inquiry"
+                    data-gtm-cta="whatsapp-w-14"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                    </svg>
+                    <span>{isCn ? "WhatsApp 查询" : "WhatsApp 查詢"}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* 後半區：老花矯視 Bowtie 式 Tab 切換（嚴格沿用 CLEAR-Vision、LBV、ICL V6 表格與原色） */}
         <section

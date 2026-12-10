@@ -2585,3 +2585,797 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
 .custom-comparison-table span.whitespace-nowrap {
   white-space: nowrap;
 }
+
+// ============================================================================
+// 審美對比實驗板塊：#fee-all-plans-matrix（獨立以 ID 歸類，便於整塊刪除零污染）
+// ============================================================================
+#fee-all-plans-matrix {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(69, 112, 182, 0.14);
+
+  @media screen and (min-width: 992px) {
+    margin-top: 56px;
+    padding-top: 48px;
+  }
+
+  .matrix-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+
+    @media screen and (min-width: 992px) {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+  }
+
+  .matrix-eyebrow {
+    display: inline-block;
+    margin: 0 0 6px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: #eaf2ff;
+    color: #4570b6;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+
+    @media screen and (min-width: 992px) {
+      font-size: 13px;
+    }
+  }
+
+  h2 {
+    margin: 0;
+    color: #4570b6;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+
+    @media screen and (min-width: 992px) {
+      font-size: clamp(30px, 2.4vw, 38px);
+    }
+  }
+
+  .matrix-head-lead {
+    max-width: 620px;
+
+    p {
+      margin: 0;
+      color: #4b5563;
+      font-size: 14px;
+      line-height: 1.65;
+
+      @media screen and (min-width: 992px) {
+        font-size: 16px;
+        text-align: right;
+      }
+    }
+  }
+
+  .matrix-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+
+    @media screen and (min-width: 992px) {
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+  }
+
+  .matrix-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1.5px solid #cfdced;
+    border-radius: 999px;
+    background: #fff;
+    color: #4570b6;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: #f1f5fc;
+      border-color: #4570b6;
+    }
+
+    @media screen and (min-width: 992px) {
+      min-height: 40px;
+      padding: 7px 18px;
+      font-size: 15px;
+    }
+  }
+
+  #matrix-filter-all:checked ~ .matrix-filters label[for="matrix-filter-all"],
+  #matrix-filter-pro:checked ~ .matrix-filters label[for="matrix-filter-pro"],
+  #matrix-filter-icl:checked ~ .matrix-filters label[for="matrix-filter-icl"],
+  #matrix-filter-laser:checked ~ .matrix-filters label[for="matrix-filter-laser"] {
+    background: #4570b6;
+    border-color: #4570b6;
+    color: #fff;
+  }
+
+  .matrix-filter-input:focus-visible ~ .matrix-filters .matrix-filter-pill {
+    outline: 2px solid #4570b6;
+    outline-offset: 2px;
+  }
+
+  // 純 CSS 分類隱藏非對應欄位，同時釋放寬度避免單列過擠
+  #matrix-filter-pro:checked ~ .matrix-shell [data-plan-group]:not([data-plan-group="pro"]),
+  #matrix-filter-icl:checked ~ .matrix-shell [data-plan-group]:not([data-plan-group="icl"]),
+  #matrix-filter-laser:checked ~ .matrix-shell [data-plan-group]:not([data-plan-group="laser"]) {
+    display: none;
+  }
+
+  #matrix-filter-pro:checked ~ .matrix-shell .matrix-table,
+  #matrix-filter-icl:checked ~ .matrix-shell .matrix-table,
+  #matrix-filter-laser:checked ~ .matrix-shell .matrix-table {
+    min-width: 100%;
+
+    .matrix-price-main {
+      font-size: 18px;
+
+      @media screen and (min-width: 600px) {
+        font-size: 24px;
+      }
+
+      @media screen and (min-width: 992px) {
+        font-size: 28px;
+      }
+    }
+  }
+
+  .matrix-shell {
+    background: #fff;
+    border: 1px solid rgba(69, 112, 182, 0.16);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px -20px rgba(69, 112, 182, 0.25);
+  }
+
+  .matrix-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+
+    @media screen and (min-width: 1200px) {
+      overflow-x: visible;
+    }
+  }
+
+  .matrix-table {
+    width: 100%;
+    min-width: 1040px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: #fff;
+
+    @media screen and (min-width: 1200px) {
+      min-width: 100%;
+    }
+  }
+
+  .matrix-table thead th {
+    vertical-align: top;
+    text-align: left;
+    padding: 14px 8px 12px;
+    border-bottom: 2px solid #4570b6;
+    background: #fff;
+    transition: background-color 0.2s ease;
+
+    @media screen and (min-width: 1200px) {
+      padding: 16px 9px 14px;
+    }
+
+    &.matrix-corner {
+      vertical-align: middle;
+      text-align: left;
+      background: #f6fafd;
+      width: 96px;
+      padding: 12px 8px;
+
+      @media screen and (min-width: 992px) {
+        width: 136px;
+        padding: 16px 12px;
+      }
+
+      @media screen and (min-width: 1200px) {
+        width: 144px;
+      }
+
+      @media screen and (min-width: 1310px) {
+        width: 152px;
+      }
+    }
+
+    &.matrix-col-th {
+      box-shadow: inset 0 5px 0 var(--plan-accent, #4570b6), inset 1px 0 0 rgba(69, 112, 182, 0.08);
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--plan-tint, #f6fafd);
+        }
+      }
+    }
+  }
+
+  .matrix-col-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+    color: #2f3b52;
+
+    &:focus-visible {
+      outline: 2px solid #4570b6;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .matrix-col-title {
+      font-family: "Poppins", var(--font-hk), sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #2b4a7d;
+      text-decoration: underline;
+      text-decoration-color: rgba(69, 112, 182, 0.38);
+      text-underline-offset: 4px;
+
+      @media screen and (min-width: 992px) {
+        font-size: 17px;
+      }
+
+      @media screen and (min-width: 1200px) {
+        font-size: 19px;
+      }
+
+      @media screen and (min-width: 1310px) {
+        font-size: 20px;
+      }
+    }
+
+    &:hover .matrix-col-title {
+      color: #3c76cd;
+      text-decoration-color: #3c76cd;
+    }
+
+    .matrix-col-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #5b6472;
+
+      @media screen and (min-width: 992px) {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .matrix-table tbody th {
+    text-align: left;
+    vertical-align: middle;
+    padding: 13px 8px;
+    color: #2f3b52;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    background: #fff;
+    border-bottom: 1px solid rgba(69, 112, 182, 0.12);
+
+    @media screen and (min-width: 992px) {
+      padding: 16px 12px;
+      font-size: 16px;
+    }
+
+    @media screen and (min-width: 1200px) {
+      font-size: 17.5px;
+    }
+
+    @media screen and (min-width: 1310px) {
+      font-size: 18.5px;
+    }
+
+    @media screen and (max-width: 991px) {
+      br {
+        display: none;
+      }
+    }
+
+    .matrix-th-note {
+      display: block;
+      margin-top: 2px;
+      color: #6d6e71;
+      font-size: 12px;
+      font-weight: 500;
+
+      @media screen and (min-width: 1200px) {
+        font-size: 14px;
+      }
+    }
+  }
+
+  // 左側指標欄橫向捲動時保持凍結可見
+  .matrix-table thead th:first-child,
+  .matrix-table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    box-shadow: 4px 0 10px -6px rgba(69, 112, 182, 0.16);
+  }
+
+  .matrix-table td {
+    text-align: left;
+    vertical-align: middle;
+    padding: 13px 7px;
+    border-bottom: 1px solid rgba(69, 112, 182, 0.12);
+    box-shadow: inset 1px 0 0 rgba(69, 112, 182, 0.08);
+    color: #333333;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    background: #fff;
+    overflow-wrap: break-word;
+
+    @media screen and (min-width: 992px) {
+      padding: 16px 6px;
+      font-size: 16px;
+    }
+
+    @media screen and (min-width: 1200px) {
+      font-size: 17.5px;
+    }
+
+    @media screen and (min-width: 1310px) {
+      padding: 16px 8px;
+      font-size: 18.5px;
+    }
+  }
+
+  .matrix-table tbody tr:nth-child(even) th,
+  .matrix-table tbody tr:nth-child(even) td {
+    background: #f8fbff;
+  }
+
+  .matrix-table tbody tr.matrix-row-price th,
+  .matrix-table tbody tr.matrix-row-price td {
+    background: #f4f8ff;
+    padding-block: 16px;
+    border-bottom: 1.5px solid rgba(69, 112, 182, 0.22);
+    vertical-align: top;
+  }
+
+  .matrix-cur {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #5b6472;
+    line-height: 1;
+    margin-left: 2px;
+
+    @media screen and (min-width: 1310px) {
+      font-size: 11.5px;
+    }
+  }
+
+  .matrix-amt {
+    font-weight: 900;
+  }
+
+  .matrix-price-main {
+    display: inline-flex;
+    align-items: flex-end;
+    flex-wrap: nowrap;
+    gap: 2px;
+    font-family: var(--font-en), var(--font-hk), sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1;
+    color: #4570b6;
+    white-space: nowrap;
+
+    @media screen and (min-width: 992px) {
+      font-size: 21px;
+    }
+
+    @media screen and (min-width: 1310px) {
+      font-size: 25px;
+    }
+
+    .matrix-cur {
+      padding-bottom: 2px;
+    }
+
+    .fee-fn-trigger {
+      margin-left: 2px;
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+      align-self: center;
+    }
+  }
+
+  .matrix-price-sub {
+    display: inline-block;
+    margin-top: 7px;
+    color: #4570b6;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.35;
+
+    @media screen and (min-width: 1200px) {
+      font-size: 13.5px;
+    }
+
+    .matrix-cur {
+      font-size: 10px;
+      color: inherit;
+      margin-left: 2px;
+    }
+
+    .matrix-amt {
+      font-size: 1.25em;
+    }
+
+    &.is-eps {
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: #fff3eb;
+      color: #d95b16;
+      font-weight: 800;
+    }
+  }
+
+  .matrix-num-cell {
+    font-family: var(--font-en), var(--font-hk), sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 17px;
+    font-weight: 800;
+    color: #2f3b52;
+
+    .matrix-cur {
+      font-size: 11px;
+      margin-left: 2px;
+
+      @media screen and (min-width: 1200px) {
+        font-size: 12px;
+      }
+    }
+
+    .matrix-amt {
+      font-size: 1.2em;
+    }
+
+    @media screen and (min-width: 992px) {
+      font-size: 19px;
+    }
+
+    @media screen and (min-width: 1310px) {
+      font-size: 21px;
+    }
+  }
+
+  .matrix-count-cell .fee-count-num {
+    font-size: 1.95em;
+  }
+
+  .matrix-followup-cell .fee-count-num {
+    font-size: 1.85em;
+  }
+
+  .matrix-status-included {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #1f5f99;
+    font-weight: 800;
+
+    &::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4bc0ab;
+      flex-shrink: 0;
+    }
+  }
+
+  .matrix-status-excluded {
+    color: #8b95a5;
+    font-weight: 500;
+  }
+
+  .matrix-followup-cell .text-desc {
+    display: block;
+    margin-top: 3px;
+    color: #5b6472;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .matrix-table tbody tr:last-child th,
+  .matrix-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  @media (hover: hover) {
+    .matrix-table tbody tr:hover th,
+    .matrix-table tbody tr:hover td {
+      background: #eff5ff;
+    }
+  }
+
+  .matrix-xtra {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #f6fafd;
+    border-top: 1px solid rgba(69, 112, 182, 0.14);
+
+    @media screen and (min-width: 768px) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+    }
+  }
+
+  .matrix-xtra-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    strong {
+      color: #4570b6;
+      font-size: 17px;
+      font-weight: 800;
+
+      @media screen and (min-width: 768px) {
+        font-size: 21px;
+      }
+
+      @media screen and (min-width: 1200px) {
+        font-size: 24px;
+      }
+
+      br {
+        display: none;
+      }
+    }
+  }
+
+  .matrix-xtra-tag {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: #4570b6;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+
+    @media screen and (min-width: 992px) {
+      padding: 4px 14px;
+      font-size: 14.5px;
+    }
+  }
+
+  .matrix-xtra-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+  }
+
+  .matrix-xtra-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+
+    span {
+      color: #5b6472;
+      font-size: 15px;
+      font-weight: 600;
+
+      @media screen and (min-width: 992px) {
+        font-size: 18px;
+      }
+    }
+
+    strong {
+      display: inline-flex;
+      align-items: flex-end;
+      color: #4570b6;
+      font-family: var(--font-en), var(--font-hk), sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1;
+
+      .matrix-cur {
+        font-size: 12px;
+        margin-left: 2px;
+        padding-bottom: 1px;
+
+        @media screen and (min-width: 992px) {
+          font-size: 13px;
+        }
+      }
+
+      .matrix-amt {
+        font-size: 1.25em;
+      }
+
+      @media screen and (min-width: 992px) {
+        font-size: 25px;
+      }
+
+      @media screen and (min-width: 1310px) {
+        font-size: 27px;
+      }
+    }
+  }
+
+  .matrix-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+
+    @media screen and (min-width: 992px) {
+      gap: 16px;
+      margin-top: 20px;
+    }
+  }
+
+  .matrix-note {
+    margin: 0;
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.6;
+
+    @media screen and (min-width: 992px) {
+      font-size: 16px;
+    }
+  }
+
+  .matrix-presby-jump {
+    color: #4570b6;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-left: 4px;
+  }
+
+  // 仿清晰眼科收費表下方專屬行動條卡片：桌面與移動端皆保持單行按鈕並排
+  .matrix-cta-band {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    background: #f4f8ff;
+    border: 1px solid rgba(69, 112, 182, 0.16);
+
+    @media screen and (min-width: 992px) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 20px 26px;
+    }
+  }
+
+  .matrix-cta-lead {
+    margin: 0;
+    color: #2f3b52;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    @media screen and (min-width: 992px) {
+      font-size: 17px;
+    }
+  }
+
+  .matrix-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+
+    @media screen and (min-width: 600px) {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+  }
+
+  .matrix-primary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    background: #4570b6;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: #355a96;
+      transform: translateY(-1px);
+    }
+
+    @media screen and (min-width: 600px) {
+      padding: 11px 22px;
+      font-size: 16px;
+    }
+
+    @media screen and (min-width: 992px) {
+      padding: 12px 26px;
+      font-size: 17px;
+    }
+  }
+
+  .matrix-cta-disc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+  }
+
+  .matrix-secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 10px;
+    border: 1.5px solid #4570b6;
+    border-radius: 999px;
+    background: #fff;
+    color: #4570b6;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: #eaf2ff;
+    }
+
+    @media screen and (min-width: 600px) {
+      padding: 10px 20px;
+      font-size: 15.5px;
+    }
+
+    @media screen and (min-width: 992px) {
+      padding: 11px 24px;
+      font-size: 16px;
+    }
+  }
+}
