@@ -183,15 +183,6 @@ const comparePayload = {
                   ))
                 }
               </div>
-
-              <button
-                type="button"
-                class="fee-diff-toggle"
-                id="fee-diff-toggle"
-                aria-pressed="false"
-              >
-                {isCn ? "只看差异项目" : "只看差異項目"}
-              </button>
             </div>
           </div>
 
@@ -293,14 +284,13 @@ const comparePayload = {
             </div>
           </div>
 
-          {/* 並排對比明細列（完全沿用 fee.table1.rows 條目，自動標註差異列） */}
+          {/* 並排對比明細列（完全沿用 fee.table1.rows 條目） */}
           <div class="site-container">
             <div class="fee-compare-rows" id="fee-compare-rows" aria-live="polite">
               {/* Row 1: 術前檢查費用 */}
               <div class="fee-compare-row" data-compare-row="examPrice">
                 <div class="fee-row-label">
                   <span set:html={fee.table1.rows.examTitle} />
-                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
                 </div>
                 <div class="fee-row-cells">
                   {
@@ -322,7 +312,6 @@ const comparePayload = {
               <div class="fee-compare-row" data-compare-row="hydration">
                 <div class="fee-row-label">
                   <span set:html={fee.table1.rows.hydrationTitle} />
-                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
                 </div>
                 <div class="fee-row-cells">
                   {
@@ -354,16 +343,15 @@ const comparePayload = {
               </div>
 
               {/* Row 3: 術後眼部彩光護理 */}
-              <div class="fee-compare-row is-diff" data-compare-row="ipl">
+              <div class="fee-compare-row" data-compare-row="ipl">
                 <div class="fee-row-label">
                   <span set:html={fee.table1.rows.iplTitle} />
-                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
                 </div>
                 <div class="fee-row-cells">
                   {
                     defaultPlans.map((plan, colIdx) => (
                       <div
-                        class={`fee-row-cell ${typeof plan.ipl === "string" ? "is-standout" : ""}`}
+                        class="fee-row-cell"
                         data-col={colIdx}
                         data-row-field="ipl"
                         style={`--col-bg: ${plan.bodyBg};`}
@@ -392,7 +380,6 @@ const comparePayload = {
               <div class="fee-compare-row" data-compare-row="doctorExam">
                 <div class="fee-row-label">
                   <span set:html={fee.table1.rows.doctorExamTitle} />
-                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
                 </div>
                 <div class="fee-row-cells">
                   {
@@ -420,17 +407,16 @@ const comparePayload = {
               </div>
 
               {/* Row 5: 一年內免費覆診（由醫生進行） */}
-              <div class="fee-compare-row is-diff" data-compare-row="followupHtml">
+              <div class="fee-compare-row" data-compare-row="followupHtml">
                 <div class="fee-row-label">
                   <span set:html={fee.table1.rows.followupTitle} />
                   <span class="fee-row-note">{fee.table1.rows.followupDoctorNote}</span>
-                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
                 </div>
                 <div class="fee-row-cells">
                   {
                     defaultPlans.map((plan, colIdx) => (
                       <div
-                        class={`fee-row-cell ${plan.followupHtml.includes("5次") || plan.followupHtml.includes("6次") ? "is-standout" : ""}`}
+                        class="fee-row-cell"
                         data-col={colIdx}
                         data-row-field="followupHtml"
                         style={`--col-bg: ${plan.bodyBg};`}
@@ -446,7 +432,6 @@ const comparePayload = {
               <div class="fee-compare-row" data-compare-row="enhancement">
                 <div class="fee-row-label">
                   <span>{fee.table1.rows.enhancementTitle}</span>
-                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
                 </div>
                 <div class="fee-row-cells">
                   {
@@ -477,7 +462,6 @@ const comparePayload = {
               <div class="fee-compare-row" data-compare-row="optometry">
                 <div class="fee-row-label">
                   <span set:html={fee.table1.rows.optometryTitle} />
-                  <span class="fee-diff-badge">{isCn ? "差异" : "差異"}</span>
                 </div>
                 <div class="fee-row-cells">
                   {
@@ -1191,10 +1175,7 @@ const comparePayload = {
         payload.plans.map((p) => [p.id, p])
       );
 
-      const rowsContainer = document.getElementById("fee-compare-rows");
-      const diffToggleBtn = document.getElementById("fee-diff-toggle") as HTMLButtonElement | null;
-
-      // 1. Dropdown 對比、智慧連動配對與自動差異凸顯（Sticky 吸頂收窄由純 CSS :has(#site-header.is-compact) 處理，零 JS 輪子）
+      // 1. Dropdown 對比與智慧連動配對（Sticky 吸頂收窄由純 CSS :has(#site-header.is-compact) 處理，零 JS 輪子）
       const selects = Array.from(
         compareSection.querySelectorAll<HTMLSelectElement>("select[data-col-select]")
       );
@@ -1287,53 +1268,6 @@ const comparePayload = {
         });
       };
 
-      const getCompareKeyAndScore = (plan: ClientComparePlan, field: string) => {
-        if (field === "examPrice") {
-          const num = Number((plan.examPrice.match(/\d+/) || ["0"])[0]);
-          return { key: plan.examPrice, score: -num };
-        }
-        if (field === "hydration" || field === "ipl") {
-          const val = plan[field];
-          return {
-            key: typeof val === "string" ? val : String(val),
-            score: typeof val === "string" ? 1 : 0,
-          };
-        }
-        if (field === "doctorExam" || field === "enhancement" || field === "optometry") {
-          const val = plan[field];
-          return { key: String(val), score: val ? 1 : 0 };
-        }
-        if (field === "followupHtml") {
-          const count = Number((plan.followupHtml.match(/(\d+)/) || ["0"])[1]);
-          return { key: String(count), score: count };
-        }
-        return { key: "", score: 0 };
-      };
-
-      // 依當前顯示欄位（Mobile 2 欄、PC 3 欄）自動判別差異列並標出最高分/優選項
-      const syncDiffHighlights = () => {
-        if (!rowsContainer) return;
-        const activeCols = window.innerWidth >= 992 ? [0, 1, 2] : [0, 1];
-        const activePlans = activeCols.map((c) => planMap.get(selectedIds[c])).filter(Boolean) as ClientComparePlan[];
-        const rowEls = rowsContainer.querySelectorAll<HTMLElement>("[data-compare-row]");
-
-        rowEls.forEach((rowEl) => {
-          const field = rowEl.dataset.compareRow || "";
-          const parsed = activePlans.map((p) => getCompareKeyAndScore(p, field));
-          const uniqueKeys = new Set(parsed.map((x) => x.key));
-          const isDiff = uniqueKeys.size > 1;
-          rowEl.classList.toggle("is-diff", isDiff);
-
-          const maxScore = Math.max(...parsed.map((x) => x.score));
-          activeCols.forEach((colIdx, idx) => {
-            const cell = rowEl.querySelector<HTMLElement>(`.fee-row-cell[data-col="${colIdx}"]`);
-            if (!cell) return;
-            const isStandout = isDiff && parsed[idx] !== undefined && parsed[idx].score === maxScore;
-            cell.classList.toggle("is-standout", isStandout);
-          });
-        });
-      };
-
       const syncPresetHighlight = () => {
         presetBtns.forEach((btn) => {
           const preset = payload.presets.find((p) => p.id === btn.dataset.presetId);
@@ -1355,7 +1289,6 @@ const comparePayload = {
             renderColumn(idx, nextVal);
           }
         });
-        syncDiffHighlights();
         syncPresetHighlight();
       };
 
@@ -1369,8 +1302,6 @@ const comparePayload = {
             parts[2] || selectedIds[2],
           ]);
         }
-      } else {
-        syncDiffHighlights();
       }
 
       selects.forEach((sel, idx) => {
@@ -1407,17 +1338,9 @@ const comparePayload = {
         });
       });
 
-      diffToggleBtn?.addEventListener("click", () => {
-        if (!rowsContainer) return;
-        const nextOnly = diffToggleBtn.getAttribute("aria-pressed") !== "true";
-        diffToggleBtn.setAttribute("aria-pressed", nextOnly ? "true" : "false");
-        rowsContainer.classList.toggle("is-diff-only", nextOnly);
-      });
-
       window.addEventListener(
         "resize",
         () => {
-          syncDiffHighlights();
           syncPresetHighlight();
         },
         { passive: true }

@@ -517,7 +517,7 @@
 
     @media screen and (min-width: 992px) {
       flex-direction: row;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
       margin-bottom: 20px;
     }
@@ -530,7 +530,7 @@
     gap: 6px;
 
     @media screen and (min-width: 992px) {
-      justify-content: flex-start;
+      justify-content: center;
       gap: 10px;
     }
   }
@@ -563,37 +563,6 @@
       font-size: 16px;
     }
   }
-
-  .fee-diff-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 1.5px solid #ff7e36;
-    background: #fff;
-    color: #ff7e36;
-    border-radius: 999px;
-    padding: 5px 14px;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.35;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease;
-
-    &:hover {
-      background: #fff7e0;
-    }
-
-    &[aria-pressed="true"] {
-      background: #ff7e36;
-      color: #fff;
-    }
-
-    @media screen and (min-width: 992px) {
-      padding: 8px 18px;
-      font-size: 16px;
-    }
-  }
 }
 
 // 純 CSS Sticky 方案頭＋價錢＋網站原生 CTA 按鈕（透過 CSS --var 與 header 無縫對齊，零 JS 抖動）
@@ -608,8 +577,7 @@
   top: var(--header-height, var(--fee-sticky-top));
   z-index: 30;
   background: #fff;
-  border-top: 1px solid #d0d0d0;
-  border-bottom: 1px solid #d0d0d0;
+  border-bottom: 1px solid rgba(69, 112, 182, 0.1);
   padding-block: 6px;
 
   @media screen and (min-width: 992px) {
@@ -643,7 +611,6 @@
       line-height: 1.4;
       padding: 12px;
       background: #f4fafc;
-      border: 1px solid #d0d0d0;
       border-radius: 12px;
 
       span {
@@ -658,13 +625,13 @@
 
   .fee-compare-col-head {
     background: var(--col-bg, #f1f5fc);
-    border: 1px solid #d0d0d0;
     border-radius: 10px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     min-width: 0;
+    transition: box-shadow 0.2s ease;
 
     @media screen and (min-width: 992px) {
       border-radius: 12px;
@@ -939,7 +906,7 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
   }
 }
 
-// 對比明細列：與上方色帶嚴格對齊，並標註差異列
+// 對比明細列：與上方色帶嚴格對齊，簡化內外邊框維持清爽層次
 .fee-compare-rows {
   margin-top: 4px;
 
@@ -947,15 +914,16 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
     margin-top: 10px;
   }
 
-  &.is-diff-only .fee-compare-row:not(.is-diff) {
-    display: none;
-  }
-
   .fee-compare-row {
-    border-bottom: 1px solid #d0d0d0;
-
-    &:last-child {
+    &:last-child .fee-row-label,
+    &:last-child .fee-row-cell {
       border-bottom: none;
+    }
+
+    &:last-child .fee-row-cell {
+      @media screen and (min-width: 992px) {
+        border-radius: 0 0 12px 12px;
+      }
     }
 
     @media screen and (min-width: 992px) {
@@ -991,13 +959,10 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
       color: #6d6e71;
     }
 
-    .fee-diff-badge {
-      display: none;
-    }
-
     @media screen and (min-width: 992px) {
       background: #fff;
       border-radius: 0;
+      border-bottom: 1px solid rgba(69, 112, 182, 0.09);
       margin-top: 0;
       display: flex;
       flex-direction: column;
@@ -1013,42 +978,6 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
         font-size: 14px;
       }
     }
-  }
-
-  // 當某列在選定方案間存在差異：標出醒目橘色標記 + 提升重點可視度
-  .fee-compare-row.is-diff {
-    .fee-row-label {
-      color: #4570b6;
-
-      .fee-diff-badge {
-        display: inline-block;
-        margin-left: 6px;
-        padding: 1px 6px;
-        border-radius: 4px;
-        background: #ff7e36;
-        color: #fff;
-        font-size: 11px;
-        font-weight: 700;
-        vertical-align: middle;
-
-        @media screen and (min-width: 992px) {
-          margin-left: 0;
-          margin-top: 6px;
-          font-size: 12px;
-          padding: 2px 8px;
-        }
-      }
-    }
-
-    .fee-row-cell.is-standout {
-      color: #4570b6;
-      font-weight: 900;
-      box-shadow: inset 0 0 0 1.5px rgba(69, 112, 182, 0.35);
-    }
-  }
-
-  .fee-compare-row:not(.is-diff) .fee-row-cell {
-    color: #60605f;
   }
 
   .fee-row-cells {
@@ -1097,6 +1026,7 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
 
     @media screen and (min-width: 992px) {
       border-radius: 0;
+      border-bottom: 1px solid rgba(69, 112, 182, 0.09);
       margin-block: 0;
       padding: 20px 14px;
       font-size: 19px;
@@ -1145,18 +1075,15 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
   font-weight: 700;
 }
 
-// 純 CSS 十字十字準星高亮（Hover 任一格同步凸出所在整行與整欄＋欄頭）
+// 純 CSS 十字十字準星高亮（Hover 任一格同步柔和襯底凸出所在行與欄，無生硬方框線）
 @media (hover: hover) {
   .fee-compare-rows .fee-compare-row:hover {
-    background: rgba(69, 112, 182, 0.04);
-
     .fee-row-label {
       background: #eaf2ff;
       color: #3c76cd;
     }
 
     .fee-row-cell {
-      box-shadow: inset 0 1.5px 0 rgba(69, 112, 182, 0.5), inset 0 -1.5px 0 rgba(69, 112, 182, 0.5);
       background-image: linear-gradient(rgba(69, 112, 182, 0.05), rgba(69, 112, 182, 0.05));
     }
   }
@@ -1164,19 +1091,16 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
   .fee-compare:has([data-col="0"]:hover) .fee-row-cell[data-col="0"],
   .fee-compare:has([data-col="1"]:hover) .fee-row-cell[data-col="1"],
   .fee-compare:has([data-col="2"]:hover) .fee-row-cell[data-col="2"] {
-    box-shadow: inset 2px 0 0 rgba(69, 112, 182, 0.72), inset -2px 0 0 rgba(69, 112, 182, 0.72);
     background-image: linear-gradient(rgba(69, 112, 182, 0.06), rgba(69, 112, 182, 0.06));
   }
 
   .fee-compare:has([data-col="0"]:hover) .fee-compare-col-head[data-col="0"],
   .fee-compare:has([data-col="1"]:hover) .fee-compare-col-head[data-col="1"],
   .fee-compare:has([data-col="2"]:hover) .fee-compare-col-head[data-col="2"] {
-    border-color: #4570b6;
-    box-shadow: 0 8px 22px -6px rgba(69, 112, 182, 0.35);
+    box-shadow: 0 8px 22px -6px rgba(69, 112, 182, 0.28);
   }
 
   .fee-compare .fee-compare-rows .fee-row-cell:hover {
-    box-shadow: inset 0 0 0 2px #4570b6;
     background-image: linear-gradient(rgba(69, 112, 182, 0.12), rgba(69, 112, 182, 0.12));
   }
 }
@@ -1393,7 +1317,7 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
 
   th,
   td {
-    border-bottom: 1px solid #d0d0d0;
+    border-bottom: 1px solid rgba(69, 112, 182, 0.12);
     text-align: center;
     vertical-align: middle;
   }
@@ -2035,7 +1959,7 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
 
   #presby-show-all-check:checked ~ .presby-tab-panels .presby-tab-panel {
     display: block;
-    border: 1px solid #d0d0d0;
+    border: 1px solid rgba(69, 112, 182, 0.16);
     border-radius: 12px;
     overflow: hidden;
     background: #fff;
@@ -2167,13 +2091,20 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
 // 8. 總預約 CTA & 底部條款與符號腳註清單
 // --------------------------------------------------------------------------
 .fee-cta-wrap {
-  margin-top: 32px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 8px;
   text-align: center;
+
+  @media screen and (min-width: 600px) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+  }
 
   @media screen and (min-width: 992px) {
     margin-top: clamp(44px, 4.5vw, 72px);
@@ -2182,19 +2113,20 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
 
   .meal-btn {
     display: inline-flex;
-    gap: 10px;
+    gap: 6px;
     align-items: center;
     justify-content: center;
     width: max-content;
     margin: 0;
     color: #fff;
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 700;
     line-height: 1.4;
-    letter-spacing: 1px;
+    letter-spacing: 0.4px;
     background: #4570b6;
     border-radius: 999px;
-    padding: 12px 28px;
+    padding: 11px 16px;
+    white-space: nowrap;
     text-decoration: none;
     box-shadow: 0 8px 24px rgba(69, 112, 182, 0.28);
     transition: background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
@@ -2210,9 +2142,21 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
     }
 
     svg {
-      width: 17px;
-      height: 17px;
+      width: 14px;
+      height: 14px;
       transition: transform 0.2s var(--ease-out);
+    }
+
+    @media screen and (min-width: 600px) {
+      font-size: 18px;
+      letter-spacing: 1px;
+      gap: 10px;
+      padding: 12px 28px;
+
+      svg {
+        width: 17px;
+        height: 17px;
+      }
     }
 
     @media screen and (min-width: 992px) {
@@ -2232,20 +2176,28 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 24px;
+    width: 100%;
+    padding: 11px 8px;
     border-radius: 999px;
     border: 2px solid #4570b6;
     background: #fff;
     color: #4570b6;
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 700;
     line-height: 1.4;
+    white-space: nowrap;
     text-decoration: none;
     transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
 
     &:hover {
       background: #eaf2ff;
       color: #2958a3;
+    }
+
+    @media screen and (min-width: 600px) {
+      width: auto;
+      font-size: 16px;
+      padding: 12px 24px;
     }
 
     @media screen and (min-width: 992px) {
@@ -2502,8 +2454,8 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
   .fee-closing-box {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    padding: 24px 18px;
+    gap: 16px;
+    padding: 22px 14px;
     border-radius: 16px;
     background: linear-gradient(135deg, #f6fafd 0%, #e7f1ff 100%);
     border: 1.5px solid #c5daf4;
@@ -2544,20 +2496,29 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
   }
 
   .fee-closing-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
     flex-shrink: 0;
+
+    @media screen and (min-width: 600px) {
+      display: flex;
+      flex-wrap: wrap;
+      width: auto;
+      gap: 12px;
+    }
 
     .meal-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 26px;
+      width: 100%;
+      padding: 11px 6px;
       border-radius: 999px;
       background: #4570b6;
       color: #fff;
-      font-size: 16px;
+      font-size: 13px;
       font-weight: 800;
       text-decoration: none;
       white-space: nowrap;
@@ -2565,6 +2526,12 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
 
       &:hover {
         background: #3c76cd;
+      }
+
+      @media screen and (min-width: 600px) {
+        width: auto;
+        padding: 12px 26px;
+        font-size: 16px;
       }
 
       @media screen and (min-width: 992px) {
@@ -2577,18 +2544,25 @@ body:has(#site-header.is-compact) .fee-compare-sticky {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 22px;
+      width: 100%;
+      padding: 11px 6px;
       border-radius: 999px;
       border: 2px solid #4570b6;
       background: #fff;
       color: #4570b6;
-      font-size: 16px;
+      font-size: 13px;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
 
       &:hover {
         background: #eaf2ff;
+      }
+
+      @media screen and (min-width: 600px) {
+        width: auto;
+        padding: 12px 22px;
+        font-size: 16px;
       }
 
       @media screen and (min-width: 992px) {
